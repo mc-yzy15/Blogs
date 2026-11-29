@@ -1,6 +1,6 @@
 # SEO Analysis Report
 
-Generated: 2026-11-28 09:40:13
+Generated: 2026-11-29 09:42:24
 
 ## Summary
 
