@@ -18,29 +18,24 @@
     requestAnimationFrame(step);
   }
 
-  function sortByPvWithOffset(items, offsetObj, getPv, getKey) {
+  function sortByPv(items, getPv) {
     return items.slice().sort(function (a, b) {
-      var pvA = getPv(a) + (offsetObj[getKey(a)] || 0);
-      var pvB = getPv(b) + (offsetObj[getKey(b)] || 0);
-      return pvB - pvA;
+      return getPv(b) - getPv(a);
     });
   }
 
-  function renderCategories(views, offset) {
+  function renderCategories(views) {
     var container = document.getElementById('cat-bar-chart');
     if (!container) return;
-    var catOff = offset.categories || {};
-    var entries = sortByPvWithOffset(
+    var entries = sortByPv(
       Object.entries(views.categories),
-      catOff,
-      function (entry) { return entry[1].pv; },
-      function (entry) { return entry[0]; }
+      function (entry) { return entry[1].pv; }
     );
-    var maxPv = entries.length ? entries[0][1].pv + (catOff[entries[0][0]] || 0) : 1;
+    var maxPv = entries.length ? entries[0][1].pv : 1;
     var html = '';
     entries.forEach(function (entry, i) {
       var name = entry[0];
-      var pv = entry[1].pv + (catOff[name] || 0);
+      var pv = entry[1].pv;
       var pct = Math.round((pv / maxPv) * 100);
       html += '<div class="cat-bar-item">' +
         '<div class="cat-bar-header"><span class="cat-bar-name">' + name + '</span><span class="cat-bar-value">' + pv.toLocaleString() + ' PV</span></div>' +
@@ -54,19 +49,16 @@
     }, 100);
   }
 
-  function renderPosts(views, offset) {
+  function renderPosts(views) {
     var container = document.getElementById('post-rank-list');
     if (!container) return;
-    var postOff = offset.posts || {};
-    var sorted = sortByPvWithOffset(
+    var sorted = sortByPv(
       views.posts,
-      postOff,
-      function (post) { return post.pv; },
-      function (post) { return post.slug; }
+      function (post) { return post.pv; }
     );
     var html = '';
     sorted.forEach(function (post, i) {
-      var pv = post.pv + (postOff[post.slug] || 0);
+      var pv = post.pv;
       var cls = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : 'normal';
       html += '<div class="post-rank-item">' +
         '<div class="post-rank-num ' + cls + '">' + (i + 1) + '</div>' +
@@ -83,23 +75,23 @@
   }
 
   function initTotalFromEvent() {
-    document.addEventListener('busuanzi-offset-applied', function (e) {
+    document.addEventListener('busuanzi-stats-ready', function (e) {
       animateNumber(document.getElementById('stat-total-pv'), e.detail.pv);
       animateNumber(document.getElementById('stat-total-uv'), e.detail.uv);
     });
   }
 
-  function initTotalFallback(offset) {
+  function initTotalFallback() {
     var fallbackTimer = setTimeout(function () {
       fetch('/stats/views.json').then(function (r) { return r.json(); }).then(function (views) {
         var pv = views.total ? (views.total.pv || 0) : 0;
         var uv = views.total ? (views.total.uv || 0) : 0;
-        animateNumber(document.getElementById('stat-total-pv'), pv + (offset.total_pv || 0));
-        animateNumber(document.getElementById('stat-total-uv'), uv + (offset.total_uv || 0));
+        animateNumber(document.getElementById('stat-total-pv'), pv);
+        animateNumber(document.getElementById('stat-total-uv'), uv);
       }).catch(function () {});
     }, 12000);
 
-    document.addEventListener('busuanzi-offset-applied', function () {
+    document.addEventListener('busuanzi-stats-ready', function () {
       clearTimeout(fallbackTimer);
     }, { once: true });
   }
@@ -258,26 +250,19 @@
   }
 
   function init() {
-    var offsetPromise = fetch('/stats/offset.json').then(function (r) { return r.json(); }).catch(function () {
-      return { total_pv: 0, total_uv: 0, categories: {}, tags: {}, posts: {} };
-    });
     var viewsPromise = fetch('/stats/views.json').then(function (r) { return r.json(); });
     var historyPromise = fetch('/stats/history.json').then(function (r) { return r.json(); }).catch(function () {
       return { snapshots: [] };
     });
 
-    offsetPromise.then(function (offset) {
-      initTotalFromEvent();
-      initTotalFallback(offset);
-    });
+    initTotalFromEvent();
+    initTotalFallback();
 
-    Promise.all([viewsPromise, offsetPromise]).then(function (results) {
-      var views = results[0];
-      var offset = results[1];
+    viewsPromise.then(function (views) {
       animateNumber(document.getElementById('stat-total-posts'), views.posts.length);
       animateNumber(document.getElementById('stat-total-cats'), Object.keys(views.categories).length);
-      renderCategories(views, offset);
-      renderPosts(views, offset);
+      renderCategories(views);
+      renderPosts(views);
       renderTimestamp();
     }).catch(function (e) { console.error('Stats data load failed:', e); });
 

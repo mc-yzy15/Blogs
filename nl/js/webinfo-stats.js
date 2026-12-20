@@ -1,122 +1,85 @@
-(function() {
+(function () {
     'use strict';
 
+    // PV/UV 只显示不蒜子返回的真实值，不做任何加数/偏移。
+    // 不蒜子脚本把数值写进 #busuanzi_value_site_pv / _uv，
+    // 这里观察到数值后格式化显示，并广播给统计页。
+    // 若 10 秒内不蒜子没返回，回退到上次采集的 views.json 真实值。
     function initWebinfoStats() {
         var pvElement = document.getElementById('busuanzi_value_site_pv');
         var uvElement = document.getElementById('busuanzi_value_site_uv');
-
         if (!pvElement && !uvElement) return;
 
-        var pvObserver = null;
-        var uvObserver = null;
-        var pvApplied = false;
-        var uvApplied = false;
+        var rawPv = null;
+        var rawUv = null;
+        var observers = [];
         var timeoutId = null;
 
         function cleanup() {
-            if (pvObserver) pvObserver.disconnect();
-            if (uvObserver) uvObserver.disconnect();
+            observers.forEach(function (o) { o.disconnect(); });
+            observers = [];
             if (timeoutId) clearTimeout(timeoutId);
         }
 
-        function tryApplyOffset(element, offsetValue) {
-            var text = element.textContent.trim();
-            var value = parseInt(text.replace(/,/g, ''), 10);
-            if (isNaN(value)) return false;
-            element.textContent = (value + offsetValue).toLocaleString();
-            return true;
-        }
-
-        function dispatchStatsEvent(pv, uv) {
-            document.dispatchEvent(new CustomEvent('busuanzi-offset-applied', {
-                detail: { pv: pv, uv: uv }
+        function dispatch() {
+            document.dispatchEvent(new CustomEvent('busuanzi-stats-ready', {
+                detail: { pv: rawPv || 0, uv: rawUv || 0 }
             }));
         }
 
-        var offsetPromise = fetch('/stats/offset.json')
-            .then(function(r) { return r.json(); })
-            .catch(function() { return { total_pv: 0, total_uv: 0 }; });
+        function readValue(element) {
+            if (!element) return null;
+            var value = parseInt(element.textContent.replace(/,/g, '').trim(), 10);
+            return (!isNaN(value) && value > 0) ? value : null;
+        }
 
-        offsetPromise.then(function(offset) {
-            var offsetPv = offset.total_pv || 0;
-            var offsetUv = offset.total_uv || 0;
-            var config = { childList: true, characterData: true, subtree: true };
-
-            var rawPv = 0;
-            var rawUv = 0;
-
-            function checkAndApply() {
-                if (pvApplied && uvApplied) return;
-                if (pvElement) {
-                    var pvText = pvElement.textContent.trim();
-                    var pvVal = parseInt(pvText.replace(/,/g, ''), 10);
-                    if (!isNaN(pvVal) && pvVal > 0 && !pvApplied) {
-                        rawPv = pvVal;
-                        pvElement.textContent = (pvVal + offsetPv).toLocaleString();
-                        pvApplied = true;
-                        if (pvObserver) pvObserver.disconnect();
-                    }
-                }
-                if (uvElement) {
-                    var uvText = uvElement.textContent.trim();
-                    var uvVal = parseInt(uvText.replace(/,/g, ''), 10);
-                    if (!isNaN(uvVal) && uvVal > 0 && !uvApplied) {
-                        rawUv = uvVal;
-                        uvElement.textContent = (uvVal + offsetUv).toLocaleString();
-                        uvApplied = true;
-                        if (uvObserver) uvObserver.disconnect();
-                    }
-                }
-                if (pvApplied && uvApplied) {
-                    cleanup();
-                    dispatchStatsEvent(rawPv + offsetPv, rawUv + offsetUv);
+        function check() {
+            if (rawPv === null) {
+                rawPv = readValue(pvElement);
+                if (rawPv !== null && pvElement) {
+                    pvElement.textContent = rawPv.toLocaleString();
                 }
             }
-
-            if (pvElement) {
-                pvObserver = new MutationObserver(checkAndApply);
-                pvObserver.observe(pvElement, config);
+            if (rawUv === null) {
+                rawUv = readValue(uvElement);
+                if (rawUv !== null && uvElement) {
+                    uvElement.textContent = rawUv.toLocaleString();
+                }
             }
-            if (uvElement) {
-                uvObserver = new MutationObserver(checkAndApply);
-                uvObserver.observe(uvElement, config);
-            }
-
-            checkAndApply();
-
-            if (pvApplied && uvApplied) {
+            var pvDone = !pvElement || rawPv !== null;
+            var uvDone = !uvElement || rawUv !== null;
+            if (pvDone && uvDone) {
                 cleanup();
-                return;
+                dispatch();
             }
+        }
 
-            timeoutId = setTimeout(function() {
-                if (pvApplied && uvApplied) return;
-                cleanup();
-                fetch('/stats/views.json')
-                    .then(function(r) { return r.json(); })
-                    .catch(function() { return { total: { pv: 0, uv: 0 } }; })
-                    .then(function(views) {
-                        var fallbackPv = 0;
-                        var fallbackUv = 0;
-                        if (!pvApplied && pvElement) {
-                            fallbackPv = (views.total && views.total.pv) || 0;
-                            pvElement.textContent = (fallbackPv + offsetPv).toLocaleString();
-                        } else if (pvApplied) {
-                            fallbackPv = rawPv + offsetPv;
-                        }
-                        if (!uvApplied && uvElement) {
-                            fallbackUv = (views.total && views.total.uv) || 0;
-                            uvElement.textContent = (fallbackUv + offsetUv).toLocaleString();
-                        } else if (uvApplied) {
-                            fallbackUv = rawUv + offsetUv;
-                        }
-                        dispatchStatsEvent(
-                            pvApplied ? rawPv + offsetPv : fallbackPv + offsetPv,
-                            uvApplied ? rawUv + offsetUv : fallbackUv + offsetUv
-                        );
-                    });
-            }, 10000);
+        [pvElement, uvElement].forEach(function (element) {
+            if (!element) return;
+            var observer = new MutationObserver(check);
+            observer.observe(element, { childList: true, characterData: true, subtree: true });
+            observers.push(observer);
         });
+
+        check();
+
+        timeoutId = setTimeout(function () {
+            cleanup();
+            fetch('/stats/views.json')
+                .then(function (r) { return r.json(); })
+                .catch(function () { return { total: { pv: 0, uv: 0 } }; })
+                .then(function (views) {
+                    if (rawPv === null) {
+                        rawPv = (views.total && views.total.pv) || 0;
+                        if (pvElement) pvElement.textContent = rawPv.toLocaleString();
+                    }
+                    if (rawUv === null) {
+                        rawUv = (views.total && views.total.uv) || 0;
+                        if (uvElement) uvElement.textContent = rawUv.toLocaleString();
+                    }
+                    dispatch();
+                });
+        }, 10000);
     }
 
     if (document.readyState === 'loading') {
