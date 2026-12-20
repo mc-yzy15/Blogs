@@ -57,7 +57,7 @@ if site_data:
 existing_slugs = {p['slug'] for p in data['posts']}
 new_posts = []
 for pm in posts_meta:
-    page_data = fetch_busuanzi('/' + pm['slug'] + '.html')
+    page_data = fetch_busuanzi('/' + pm['slug'] + '/')
     page_pv = 0
     if page_data:
         page_pv = page_data.get('page_pv', 0)
@@ -102,11 +102,9 @@ data['updated_at'] = datetime.utcnow().strftime('%Y-%m-%d')
 with open(fpath, 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
 
-offset_path = 'source/stats/offset.json'
-with open(offset_path, 'r', encoding='utf-8') as f:
-    offset = json.load(f)
-total_pv = data['total']['pv'] + offset.get('total_pv', 0)
-total_uv = data['total']['uv'] + offset.get('total_uv', 0)
+# 只记录不蒜子返回的真实 PV/UV，不做任何加数/偏移
+total_pv = data['total']['pv']
+total_uv = data['total']['uv']
 
 history_path = 'source/stats/history.json'
 with open(history_path, 'r', encoding='utf-8') as f:

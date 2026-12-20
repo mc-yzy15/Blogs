@@ -5,12 +5,6 @@ on:
     branches:
       - master
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Sync Analytics Data"]
-    types:
-      - completed
-    branches:
-      - master
 
 jobs:
   build:
@@ -52,8 +46,7 @@ jobs:
           python3 -c "
           import json, os
           defaults = {
-              'views.json': {'total': {'pv': 0, 'uv': 0}, 'categories': {}, 'tags': {}, 'posts': [], 'updated_at': ''},
-              'offset.json': {'total_pv': 0, 'total_uv': 0, 'categories': {}, 'tags': {}, 'posts': {}}
+              'views.json': {'total': {'pv': 0, 'uv': 0}, 'categories': {}, 'tags': {}, 'posts': [], 'updated_at': ''}
           }
           os.makedirs('source/stats', exist_ok=True)
           for fname, default in defaults.items():
