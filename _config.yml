@@ -5,10 +5,10 @@
 # Site
 title: Yzy15's Blog - 技术分享与生活记录
 subtitle: '技术教程 | 编程经验 | 学习笔记'
-description: 'Yzy15的个人博客，专注于分享技术教程、编程经验、生活记录和学习心得。内容涵盖前端开发、后端技术、工具使用、云服务器等多个技术领域，记录成长路上的点滴。'
-keywords: 博客,技术分享,编程,前端开发,后端,学习笔记,Yzy15
+description: 'Yzy15的个人博客：AI大模型与Agent实测、编程教程（C语言/Windows系统原理）、LLM API与服务器运维经验，只写真实可用、能落地的方案。'
+keywords: AI大模型,ChatGPT,Claude,Agent,知识工程,C语言教程,Windows,LLM API,Yzy15博客
 author: mc-yzy15
-language: [zh-CN, en, zh-TW, ja, ko, fr, de, es, ru, pt, ar, hi, it, th, vi, id, tr, uk, pl, nl]
+language: zh-CN
 timezone: 'Asia/Shanghai'
 
 # URL
@@ -71,7 +71,7 @@ tag_map:
 
 # Metadata elements
 ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
-meta_generator: true
+meta_generator: false
 
 # Date / Time format
 ## Hexo uses Moment.js to parse and display date
@@ -126,11 +126,6 @@ deploy:
   type: git
   repo: https://github.com/mc-yzy15/Blogs.git
   branch: gh-pages
-
-# i18n (hexo-generator-i18n)
-i18n:
-  type: [page, post]
-  generator: [archive, category, tag, index]
 
 # Sitemap
 sitemap:

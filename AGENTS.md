@@ -13,7 +13,7 @@ pnpm clean            # 清空 public/ 和 db.json
 
 - `public/`、`db.json`、`.deploy_git/` 均已 gitignore，**不要提交**。
 - 生成时 `scripts/obfuscate-js.js` 会对 `source/js/webinfo-stats.js` 和 `stats-renderer.js` 做混淆，只影响 public/ 产物，源码不受影响。
-- `tools/` 下只剩 `detect_langs.py`（部署时用）和 `fetch_busuanzi.py`（流量采集），均为标准库/CI 使用。
+- `tools/` 下只剩 `fetch_busuanzi.py`（流量采集）。站点只做中文一版，不要加多语言翻译。
 
 ## 发布流程（重要）
 
@@ -21,7 +21,7 @@ pnpm clean            # 清空 public/ 和 db.json
 
 | 工作流 | 触发条件 | 行为 |
 |---|---|---|
-| `deploy.yml` | push master / workflow_dispatch | `hexo clean && hexo generate`（先跑 `detect_langs.py` 重写 `_config.yml` 的 `language:` 列表），部署到 gh-pages |
+| `deploy.yml` | push master / workflow_dispatch | `hexo clean && hexo generate`，部署到 gh-pages |
 | `fetch-busuanzi.yml` | 每 2 小时 / 文章变更 / 手动 | 更新 `source/stats/views.json`、`history.json`（不蒜子真实 PV/UV，禁止加 offset 造假） |
 
 2026-12-20 已删除用不上的工作流：AI 自动改文章、SEO 自动优化、37 语言翻译、WordPress 同步、外部统计同步，及其 `tools/` 脚本和假数据 `offset.json`。不要把它们加回来。

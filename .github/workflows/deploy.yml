@@ -33,14 +33,6 @@ jobs:
           pnpm install
           pnpm add -g hexo-cli
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Detect languages
-        run: python tools/detect_langs.py
-
       - name: Ensure stats data files exist
         run: |
           python3 -c "
