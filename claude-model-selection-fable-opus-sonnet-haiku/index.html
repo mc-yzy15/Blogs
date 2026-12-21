@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表 | Yzy15's Blog - 技术分享与生活记录</title><meta name="author" content="mc-yzy15"><meta name="copyright" content="mc-yzy15"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="Anthropic 现行 Claude 阵容为 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 四档。本文按任务类型与成本给出选型方法，避免一律上最贵的。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表">
+<meta property="og:url" content="https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/">
+<meta property="og:site_name" content="Yzy15&#39;s Blog - 技术分享与生活记录">
+<meta property="og:description" content="Anthropic 现行 Claude 阵容为 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 四档。本文按任务类型与成本给出选型方法，避免一律上最贵的。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blogs.yzy15.dpdns.org/img/butterfly-icon.png">
+<meta property="article:published_time" content="2026-12-21T00:45:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T03:51:38.459Z">
+<meta property="article:author" content="mc-yzy15">
+<meta property="article:tag" content="Anthropic">
+<meta property="article:tag" content="Claude">
+<meta property="article:tag" content="LLM API">
+<meta property="article:tag" content="模型选型">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blogs.yzy15.dpdns.org/img/favicon.ico">
+<meta name="twitter:site" content="@mc_yzy15"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表",
+  "url": "https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/",
+  "image": "https://blogs.yzy15.dpdns.org/img/butterfly-icon.png",
+  "datePublished": "2026-12-21T00:45:00.000Z",
+  "dateModified": "2026-12-21T03:51:38.459Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "mc-yzy15",
+      "url": "https://yzy15.dpdns.org"
+    }
+  ]
+}
+</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Yzy15's Blog - 技术分享与生活记录",
+      "item": "https://blogs.yzy15.dpdns.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "AI大模型",
+      "item": "https://blogs.yzy15.dpdns.org/categories/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表",
+      "item": "https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/"
+    }
+  ]
+}
+</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-HK1JGTYX4N"></script><script>window.dataLayer = window.dataLayer || []
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date())
+gtag('config', 'G-HK1JGTYX4N')
+btf.addGlobalFn('pjaxComplete', () => {
+  gtag('config', 'G-HK1JGTYX4N', {'page_path': window.location.pathname})
+}, 'google_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="alternate" href="/atom.xml" title="Yzy15's Blog - 技术分享与生活记录" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">256</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">560</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">24</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yzy15's Blog - 技术分享与生活记录</span></a><a class="nav-page-title" href="/"><span class="site-name">Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-21T00:45:00.000Z" title="发表于 2026-12-21 08:45:00">2026-12-21</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-21T03:51:38.459Z" title="更新于 2026-12-21 11:51:38">2026-12-21</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B/">AI大模型</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>很多团队用 Claude 的方式是「默认最贵的那档，效果不好再说」。这在 2026 年的阵容下是纯浪费：Anthropic 现在的四档模型价差最高达 80 倍，而大多数任务根本用不到旗舰。本文把四档的定位、价格和选型方法一次讲清。价格为 2026 年 12 月公开资料整理，正式采购前请以 Anthropic 官方模型页为准。</p>
+<h2 id="四档阵容一览"><a href="#四档阵容一览" class="headerlink" title="四档阵容一览"></a>四档阵容一览</h2><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>发布时间</th>
+<th>输入&#x2F;输出（美元&#x2F;百万 token）</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Claude Fable 5.2</td>
+<td>2026-11-09</td>
+<td>8 &#x2F; 40</td>
+<td>旗舰，高难度推理与长程 Agent 任务</td>
+</tr>
+<tr>
+<td>Claude Opus 5.5</td>
+<td>2026-09-22</td>
+<td>4 &#x2F; 20</td>
+<td>主力，长程编程与知识工作</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5.5</td>
+<td>2026-09-28</td>
+<td>2 &#x2F; 10</td>
+<td>速度与智能的平衡档</td>
+</tr>
+<tr>
+<td>Claude Haiku 5.5</td>
+<td>2026-10-07</td>
+<td>0.10 起 &#x2F; 0.50 起</td>
+<td>分类、抽取、路由、子 Agent</td>
+</tr>
+</tbody></table>
+<p>几个关键事实：Fable 5.2 上下文 100 万 token、最大输出 12.8 万 token，价格比上一代 Fable 5.1 的 10&#x2F;50 美元降了 20%；与它同日发布的 Mythos 5.2 是同一底层模型，但只向通过审核的机构开放，普通开发者不用考虑。Anthropic 官方的建议本身就很说明问题：<strong>从 Opus 5.5 开始，只在评测证明需要时才升到 Fable，或降到 Sonnet、Haiku。</strong></p>
+<h2 id="按任务选，而不是按名气选"><a href="#按任务选，而不是按名气选" class="headerlink" title="按任务选，而不是按名气选"></a>按任务选，而不是按名气选</h2><p><strong>Haiku 5.5：流水线工人。</strong> 分类、打标签、信息抽取、意图路由、格式转换这类「判断题」全部交给它。单价只有 Fable 的八十分之一，延迟还低。Agent 架构里它最适合当子 Agent 和守门员：先用 Haiku 判断问题类型，再决定要不要惊动大模型。</p>
+<p><strong>Sonnet 5.5：日常对话与中等生成。</strong> 客服回复、摘要、改写、普通代码补全，这类任务的瓶颈通常是提示词和上下文质量，不是模型智力。Sonnet 档的性价比在多数团队里是最高的。</p>
+<p><strong>Opus 5.5：主力生产档。</strong> 长程编程（跨文件改代码、跑测试、自己修报错）、复杂文档分析、多步工具调用——这些需要模型在几十步里不跑偏，Opus 5.5 是官方推荐的起点，也是大多数生产系统的合理默认。</p>
+<p><strong>Fable 5.2：攻坚档。</strong> 只有当任务满足「难、长、错一次代价高」时才值得：大型重构方案、开放式研究、需要长时间自主推进的 Agent 任务。用之前先问一句：这个任务失败的成本，是否高于它与 Opus 的价差？</p>
+<h2 id="一个可落地的选型流程"><a href="#一个可落地的选型流程" class="headerlink" title="一个可落地的选型流程"></a>一个可落地的选型流程</h2><p>不要凭感觉，用一周做这个小实验：</p>
+<ol>
+<li>从真实业务里抽 50–100 条有代表性的任务，人工标好「合格」标准；</li>
+<li>同一批任务分别跑 Haiku、Sonnet、Opus（Fable 只测最难的 10 条）；</li>
+<li>记录每档的合格率、平均延迟、单任务成本——注意是<strong>单任务成本</strong>，不是单 token 价格：便宜模型如果要重试三次，未必更省；</li>
+<li>选合格率达标的最便宜一档作为默认，难题再走升级路由。</li>
+</ol>
+<p>这套流程的本质是把选型从「信仰问题」变成「测量问题」。模型每隔几个月换一代，但你的评测集可以一直复用，新模型出来跑一遍就知道该不该切。</p>
+<h2 id="常见误区"><a href="#常见误区" class="headerlink" title="常见误区"></a>常见误区</h2><ul>
+<li><strong>上下文大就往里塞。</strong> 四档都是大上下文，但塞满无关内容会稀释注意力、抬高成本。先做检索和裁剪，再谈窗口大小。</li>
+<li><strong>只看输入价。</strong> 输出通常是输入的 5 倍价，生成型任务的成本大头在输出侧，限制最大输出长度往往比换模型更立竿见影。</li>
+<li><strong>一档打天下。</strong> 真实系统几乎都是混合路由：Haiku 分流、Sonnet 承接日常、Opus 处理复杂、Fable 攻坚。路由层本身就是省钱层。</li>
+</ul>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a href="/claude-opus-5-anthropic-route/">Claude Opus 5 与 Anthropic 的路线选择</a></li>
+<li><a href="/claude-fable-5-1-analysis/">Claude Fable 5.1 分析</a></li>
+<li><a href="/agent-eval-methodology/">Agent 评测方法论：别再靠感觉调提示词</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="https://yzy15.dpdns.org">mc-yzy15</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/">https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。<strong>禁止商用</strong>。转载请注明来源 <a href="https://blogs.yzy15.dpdns.org" target="_blank">Yzy15's Blog - 技术分享与生活记录</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/Anthropic/">Anthropic</a><a class="post-meta__tags" href="/tags/Claude/">Claude</a><a class="post-meta__tags" href="/tags/%E6%A8%A1%E5%9E%8B%E9%80%89%E5%9E%8B/">模型选型</a><a class="post-meta__tags" href="/tags/LLM-API/">LLM API</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>感谢您的支持，您的赞赏是我持续创作的动力！</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" target="_blank"><img class="post-qr-code-img" src="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" alt="微信赞赏"/ loading='lazy'></a><div class="post-qr-code-desc">微信赞赏</div></li></ul></div></div><div class="rec-card ad-slot ad-placement"><div style="text-align:center;padding:20px 10px;border:2px dashed #ff6b6b;border-radius:8px;margin:0 auto;background:linear-gradient(135deg,#fff5f5,#ffe0e0);"><div style="font-size:18px;font-weight:bold;color:#ff6b6b;">☁️ 南影云 - 高性价比云服务器</div><div style="font-size:13px;color:#555;margin-top:8px;">上万台服务器 | T+级DDoS防护 | 无限防CC</div><div style="font-size:13px;color:#555;margin-top:4px;">🎁 通过下方链接注册享专属优惠</div><div style="margin-top:10px;"><a href="https://idc.ofoca.net/aff/PJQGAEKY" target="_blank" rel="noopener" style="display:inline-block;padding:8px 24px;background:#ff6b6b;color:#fff;border-radius:20px;text-decoration:none;font-size:14px;font-weight:bold;">立即注册领优惠</a></div><div style="font-size:11px;color:#999;margin-top:6px;">注册后联系博主可再领额外折扣</div></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/c-dynamic-array-file-io-tutorial/" title="C 语言进阶：自己实现动态数组，并把数据存进文件"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">C 语言进阶：自己实现动态数组，并把数据存进文件</div></div><div class="info-2"><div class="info-item-1">学完变量、循环和指针之后，C 语言新手最常卡住的问题是：数组长度写死了，用户要存 1000 个数怎么办？答案是动态数组——需要多少内存，运行时再向系统要。本文带你从零实现一个，并顺手把数据存进文件、再读回来。所有代码都用 gcc -std=c11 -Wall -Wextra 编译运行验证过。 为什么固定数组不够用int a[100]; 在编译时就定死了大小：存 101 个数就越界，存 3 个数又浪费。真实程序里数据量往往运行时才知道，所以要把内存申请推迟到运行时，这就是 malloc 家族的用途。 第一步：动态数组结构体动态数组需要记住三件事：数据在哪、已存几个、总共能存几个。 123456789101112131415161718192021222324252627282930#include &lt;stdio.h&gt;#include &lt;stdlib.h&gt;typedef struct &#123;    int *data;    /* 指向堆内存 */    size_t len;   /* 已存元素个数 */    size_t cap;   /* 当前容...</div></div></div></a><a class="pagination-related" href="/gpt-live-1-2-full-duplex-video-guide/" title="GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入</div></div><div class="info-2"><div class="info-item-1">2026 年 12 月 18 日，OpenAI 发布 GPT-Live-1.2，这是 GPT-Live 家族第一个原生支持全双工视频的模型。所谓全双工，就是它在说话的同时还在听、在看，不必等你说完一整句、也不必等它播报完毕才能插话。这一代把摄像头画面和手机屏幕共享也纳入了同一条实时链路。 官方确认了什么先把已核实的信息和传闻分开。以下均来自 OpenAI 官方发布页与开发者文档：  可用范围：GPT-Live-1.2 已成为 ChatGPT 中 Plus、Pro、Business、Enterprise 用户的默认语音模型，iOS 与 Android 上支持实时视频和屏幕共享；Free 与 Go 用户的默认语音模型是音频版的 GPT-Live-1.2 Quip。 API 定价：模型 ID 为 gpt-live-1.2，活跃音频会话 0.05 美元&#x2F;分钟，开视频时 0.07 美元&#x2F;分钟，待机 0.02 美元&#x2F;分钟，按秒计费，视频的额外 0.02 美元只在共享视频期间收取。后端模型与工具调用另行计费。 接入方式：麦克风音频与视频走同一条 WebRTC 连接...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/claude-fable-5-1-analysis/" title="Claude Fable 5.1：八项屠榜与最高 45% 降价的组合拳"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-06</div><div class="info-item-2">Claude Fable 5.1：八项屠榜与最高 45% 降价的组合拳</div></div><div class="info-2"><div class="info-item-1">Claude Fable 5.1：八项屠榜与最高 45% 降价的组合拳如果说 GPT-6 Astra 的发布是 OpenAI 在”秀上限”，那么 Anthropic 紧随其后的 Claude Fable 5.1 就是在打另一套拳法：用一批基准测试的领先成绩守住”最懂复杂工程任务”的口碑，同时用最高 45% 的降价把价格表拉进新的档位。 屠榜是姿态，降价是态度“八项屠榜”这类说法，在 2026 年的语境下已经要打折看：头部模型的基准成绩早已进入互相刷新的饱和区间，任何一家拿出新版本都能挑出几项”领先”。真正值得关注的是 Anthropic 这次把降价一起端上桌——在旗舰与旗舰贴身肉搏时，敢于对主力档位动刀子，说明它的成本结构和商业策略都发生了实质变化。 对开发者而言，45% 这个数字在不同场景下的体感完全不同。如果你只是拿 API 写写摘要、做做改写，降价的边际价值有限；但如果你跑的是长文档理解、代码审查、批量 Agent 任务这类 token 消耗大户，降价直接改变项目的成本模型——原本”用不起旗舰”的任务，突然进入了预算射程。 为什么选这个时间点把发布窗口放在 GPT-6 官宣...</div></div></div></a><a class="pagination-related" href="/anthropic-fable51-economics/" title="Anthropic 的性价比转向：Fable 5.1 不只是更强，而是更会算账"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-02</div><div class="info-item-2">Anthropic 的性价比转向：Fable 5.1 不只是更强，而是更会算账</div></div><div class="info-2"><div class="info-item-1">Anthropic 的性价比转向：Fable 5.1 不只是更强，而是更会算账9 月 1 日，Anthropic 发布 Fable 5.1，称其为”全球最先进的编程与知识工作模型”，同时在多项基准上超过上一代旗舰。但真正让行业侧目的不是跑分，而是这场发布的口径转变——Anthropic 罕见地把”性价比”摆到了与”性能”同等的位置，并向 Mythos 用户同步开放了 Mythos 5.1。 从”最强”到”最会算账”过去两年，Anthropic 的叙事一直是”能力优先”：宁可贵，也要是最强的那个。而 Fable 5.1 的宣传里出现了明显的成本语言——单位 token 产出、推理成本效率、长任务的经济性。这在竞争上是一步妙棋：当各家旗舰的能力差距被压缩到几个百分点之内时，”每个 token 买到多少智能”就成了新的分水岭，而这恰恰是 DeepSeek、Qwen 们过去一年反复教育市场的话术。 一个值得注意的背景是，Anthropic 正接近敲定一笔约 150 亿美元的循环信贷安排，由摩根士丹利牵头，高盛、摩根大通等参与。一边对外讲性价比，一边在资本市场大幅加杠杆，说明它正在为更大规...</div></div></div></a><a class="pagination-related" href="/claude-opus-5-anthropic-route/" title="Claude Opus 5 与 Anthropic 的路线：不是最强的那台，而是每天干活的那台"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-20</div><div class="info-item-2">Claude Opus 5 与 Anthropic 的路线：不是最强的那台，而是每天干活的那台</div></div><div class="info-2"><div class="info-item-1">聊 Claude Opus 5 之前先对齐事实：它不是前瞻传闻。Anthropic 在 2026 年 7 月 24 日发布了 Claude Opus 5，官方系统卡同日上线；之后 9 月又发布了 Opus 5.5。所以今天再写 Opus 5，重点不该是复读发布稿，而是把它放回 Anthropic 的整条产品线里看：它到底占什么位置，为什么这个位置对大多数团队反而最重要。 Opus 5 的官方定位系统卡的说法很克制：Opus 5 是 Opus 4.8 的升级版，在智能体编程、计算机操作、长时程知识工作上有提升，数学与科学推理也有进步；同时明确写道，它不是 Anthropic 最强的通用模型——那个位置留给了 Fable 系列。知识截止为 2026 年 5 月，上下文窗口 100 万 tokens，输入支持文本和图像。 价格是这次发布最值得注意的部分：API 输入 5 美元、输出 25 美元（每百万 tokens），与 Opus 4.8 完全一致，大约是 Fable 档位的一半。换句话说，Anthropic 没有用涨价来卖「更聪明」，而是把「接近旗舰的能力」压到了日常可用的价格带。后...</div></div></div></a><a class="pagination-related" href="/anthropic-150b-credit-line/" title="Anthropic 150 亿美元信贷：IPO 前夜的算力豪赌"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-05</div><div class="info-item-2">Anthropic 150 亿美元信贷：IPO 前夜的算力豪赌</div></div><div class="info-2"><div class="info-item-1">Anthropic 150 亿美元信贷：IPO 前夜的算力豪赌据多家媒体报道，Anthropic 正接近敲定一笔约 150 亿美元的循环信贷安排，由摩根士丹利牵头，高盛、摩根大通等大行参与。对于一家尚未上市的公司来说，这个体量的信贷额度只说明一件事：它正在为更大规模的算力采购提前备好弹药。 信贷扩张的潜台词大模型公司的资产负债表逻辑和传统软件公司截然不同：训练与推理的每一分进步都先要变成算力账单，收入再高，现金流的”出血点”也是固定的。Anthropic 选择在此时把信贷额度做到 150 亿美元，潜台词至少有四层：  GPU 是硬通货：头部芯片的供给与锁定直接影响训练排期，大额信贷本质是提前锁定产能； 为 IPO 蓄势：上市前把资产负债表做厚、把算力储备做足，能显著提升资本故事的确定性； 竞争威慑：在 OpenAI 发布 GPT-6 Astra 的同周放出信贷消息，既是融资也是姿态； 对冲不确定性：信贷融资不稀释股权，在估值谈判的关键期比股权融资更划算。  烧钱没有终点，但市场开始要答案过去两年，市场对”大模型烧钱”是宽容的，因为故事是”先规模、后盈利”。但 2026 年的风向正...</div></div></div></a><a class="pagination-related" href="/claude-fable51-coding-benchmarks/" title="Fable 5.1 登顶编程榜：我们该怎么读编程基准"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-02</div><div class="info-item-2">Fable 5.1 登顶编程榜：我们该怎么读编程基准</div></div><div class="info-2"><div class="info-item-1">Fable 5.1 登顶编程榜：我们该怎么读编程基准Anthropic 发布 Fable 5.1，官方宣传它在多项基准上超过上一代旗舰、达到”全球最先进的编程与知识工作模型”水平。在编程能力越来越成为模型竞争核心的今天，几乎每家厂商都在宣称”编程榜第一”。但榜首含金量如何、真实工程里灵不灵，需要一套读基准的方法论。 编程基准的三个层次同样是”编程榜”，含金量天差地别：  代码生成类（如 HumanEval 系）：考”给一句话生成单函数”，离真实工程最远——这类基准早已饱和，参考价值有限； 问题解决类（如 SWE-bench 系）：考”给真实 GitHub Issue，改真实代码库”，接近初级工程师水平，是目前最被认可的难度档； 端到端工程类（如 Code Arena 的动态任务）：考”从需求到可运行结果的完整闭环”，最接近真实生产力，但评测环境复杂、复现成本高。  看榜单第一步是搞清楚：它考的是哪一层？只报”H在 HumanEval 提升 3 分”的，和敢晒”端到端任务完成率”的，含金量完全不同。 读基准的五个陷阱 版本与日期：模型一周一更，三个月前的榜首毫无意义——看评测日期是...</div></div></div></a><a class="pagination-related" href="/anthropic-revenue-superiority/" title="Anthropic 收入与估值反超 OpenAI？"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-06</div><div class="info-item-2">Anthropic 收入与估值反超 OpenAI？</div></div><div class="info-2"><div class="info-item-1">Anthropic 收入与估值反超 OpenAI？放在两年前，这几乎是个不可能的问题：OpenAI 是 AI 浪潮的代名词，而 Anthropic 只是”那个安全的替代品”。但 2026 年，随着 Fable 等新模型的强劲表现与企业市场的高歌猛进，“Anthropic 收入与估值反超 OpenAI”从笑话变成了行业认真讨论的议题。 Anthropic 凭什么逼近 OpenAIAnthropic 的追赶有清晰的路线支撑：  企业市场的深耕：Anthropic 从一开始就走”To B 优先”路线——安全、可审计、企业级部署能力，让它成为众多大企业 AI 转型的首选供应商，企业客户的客单价与留存率远高于 C 端用户； 开发者口碑的积累：Claude 系列在编程与长上下文任务上的表现，让它在开发者群体中建立了”技术信仰”——开发者的选择直接影响企业的采购； 商业模式的健康度：Anthropic 的收入以 API 与企业订阅为主，每一分收入都有明确的付费方——相比依赖 C 端订阅与广告的模型，它的收入结构更”扎实”。  两条路线的商业分野Anthropic 与 OpenAI 的竞争，本质...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">mc-yzy15</div><div class="author-info-description">Yzy15的个人博客 | 技术教程 · 编程经验 · 学习笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">256</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">560</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">24</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/mc-yzy15"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://yzy15.dpdns.org" target="_blank" title="个人主页"><i class="fas fa-home" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/mc-yzy15" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yingmoliuguang@yeah.net" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/1338637552" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00a1d6;"></i></a><a class="social-icon" href="https://t.me/ShuangXiang_Dddddavidd_bot" target="_blank" title="Telegram"><i class="fab fa-telegram" style="color: #0088cc;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #ff6600;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！这里记录着我的技术分享和生活点滴~<br>📢 <a href="/link/">广告位招租</a> | 💼 商业合作见<a href="/link/">友链页</a></div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E6%A1%A3%E9%98%B5%E5%AE%B9%E4%B8%80%E8%A7%88"><span class="toc-number">1.</span> <span class="toc-text">四档阵容一览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8C%89%E4%BB%BB%E5%8A%A1%E9%80%89%EF%BC%8C%E8%80%8C%E4%B8%8D%E6%98%AF%E6%8C%89%E5%90%8D%E6%B0%94%E9%80%89"><span class="toc-number">2.</span> <span class="toc-text">按任务选，而不是按名气选</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%8F%AF%E8%90%BD%E5%9C%B0%E7%9A%84%E9%80%89%E5%9E%8B%E6%B5%81%E7%A8%8B"><span class="toc-number">3.</span> <span class="toc-text">一个可落地的选型流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA"><span class="toc-number">4.</span> <span class="toc-text">常见误区</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-number">5.</span> <span class="toc-text">延伸阅读</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/llm-api-gateway-rate-limit-retry/" title="LLM API 网关实战：限流、重试与熔断，三个不做就等着半夜报警的设计">LLM API 网关实战：限流、重试与熔断，三个不做就等着半夜报警的设计</a><time datetime="2026-12-21T03:20:00.000Z" title="发表于 2026-12-21 11:20:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/windows-service-account-least-privilege/" title="Windows 服务账户别乱选：LocalSystem、NetworkService 与虚拟服务账户">Windows 服务账户别乱选：LocalSystem、NetworkService 与虚拟服务账户</a><time datetime="2026-12-21T02:40:00.000Z" title="发表于 2026-12-21 10:40:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/c-dynamic-array-file-io-tutorial/" title="C 语言进阶：自己实现动态数组，并把数据存进文件">C 语言进阶：自己实现动态数组，并把数据存进文件</a><time datetime="2026-12-21T01:50:00.000Z" title="发表于 2026-12-21 09:50:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/claude-model-selection-fable-opus-sonnet-haiku/" title="Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表">Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表</a><time datetime="2026-12-21T00:45:00.000Z" title="发表于 2026-12-21 08:45:00">2026-12-21</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/gpt-live-1-2-full-duplex-video-guide/" title="GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入">GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入</a><time datetime="2026-12-20T23:30:00.000Z" title="发表于 2026-12-21 07:30:00">2026-12-21</time></div></div></div></div><div class="card-widget rec-card"><div style="text-align:center;padding:18px 10px;border:2px dashed #49b1f5;border-radius:8px;margin:0 auto;background:linear-gradient(135deg,#f0f9ff,#e0f2fe);"><div style="font-size:16px;font-weight:bold;color:#49b1f5;">☁️ 南影云 - 高性价比云服务器</div><div style="font-size:12px;color:#555;margin-top:6px;">上万台服务器 | T+级DDoS防护 | 无限防CC</div><div style="font-size:12px;color:#555;margin-top:4px;">🎁 通过下方链接注册享专属优惠</div><div style="margin-top:8px;"><a href="https://idc.ofoca.net/aff/PJQGAEKY" target="_blank" rel="noopener" style="display:inline-block;padding:6px 20px;background:#49b1f5;color:#fff;border-radius:16px;text-decoration:none;font-size:13px;font-weight:bold;">立即注册领优惠</a></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By mc-yzy15</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.1</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="/js/tw_cn.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><div class="js-pjax"></div><script src="/js/webinfo-stats.js"></script><div class="ad-banner sponsor" style="text-align:center;padding:12px 10px;margin:10px auto;max-width:728px;background:linear-gradient(135deg,#fff5f5,#ffe0e0);border:1px solid<script src="/js/content-loader.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
