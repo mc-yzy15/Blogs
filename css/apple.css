@@ -131,3 +131,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--apple-accent);outli
   #recent-posts>.recent-post-item{transition:none}
   #recent-posts>.recent-post-item:hover{transform:none}
 }
+.ad-slot-card .ad-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ad-slot-card .ad-actions .ad-cta{margin-top:0;text-decoration:none}
+.ad-cta-secondary{background:var(--apple-fill)!important;color:var(--apple-accent)!important}
+.blocker-appeal-overlay{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.blocker-appeal{background:var(--apple-card);color:var(--apple-label);border-radius:20px;padding:30px 28px;max-width:420px;width:100%;text-align:center;box-shadow:var(--apple-shadow)}
+.blocker-appeal h2{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:0 0 12px}
+.blocker-appeal p{font-size:14px;line-height:1.7;color:var(--apple-label-2);margin:0 0 10px}
+.blocker-appeal-actions{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.blocker-appeal-actions .ad-cta{border:none;cursor:pointer;padding:10px 22px;border-radius:999px;background:var(--apple-accent);color:#fff;font-size:14px;font-weight:600;font-family:inherit}
