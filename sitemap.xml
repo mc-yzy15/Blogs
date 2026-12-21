@@ -29,7 +29,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/why-everyone-says-agentic/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/link/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -38,25 +38,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/why-selfhost-blog-2026/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/windows-on-arm-2026-analysis/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/windows-service-account-least-privilege/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/stats/history.json</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -119,24 +101,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/link/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/stats/history.json</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/about/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -155,25 +119,16 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ternus-first-keynote/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tencent-kaiwu-rant/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tesla-cybercab-public-service/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ternus-first-keynote/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -200,7 +155,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/us-ai-outage-lessons/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/unitree-ipo-aftermath/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -209,7 +164,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/unitree-ipo-aftermath/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/us-ai-outage-lessons/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -263,15 +218,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/vibe-probe-definition/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/vibe-probe-spectrum/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -281,7 +227,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/vla-model-robot-brain/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/vibe-probe-definition/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -299,7 +245,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/robot-dof-hardware-race/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/why-everyone-says-agentic/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -308,7 +254,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/robot-safety-certification/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/vla-model-robot-brain/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -317,7 +263,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/robot-startup-valuation-risk/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/windows-on-arm-2026-analysis/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -326,7 +272,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/robot-vacuum-ai-2026/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/why-selfhost-blog-2026/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -335,7 +281,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/robotaxi-duel-baidu-waymo/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/windows-service-account-least-privilege/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -353,6 +299,15 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/robotaxi-unit-economics/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/robotaxi-turning-point-2026/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -362,7 +317,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/robotaxi-unit-economics/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/rtx60-rumor-discipline/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -390,15 +345,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/september-phone-wars-2026/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/rtx60-rumor-discipline/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -443,15 +389,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/sora-shutdown-postmortem/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/super-release-week-review/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -462,6 +399,15 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tabldm-xiaomi-model/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/sora-shutdown-postmortem/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -497,52 +443,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/model-release-cadence/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/multi-agent-orchestration/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/motorola-qira-watch/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/nvidia-100b-invest-portfolio/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/nvidia-hf-openness-question/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/nvidia-huggingface-acquisition/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/tencent-kaiwu-rant/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -578,15 +479,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/openai-codex-trust-crisis/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/openclaw-agent-framework/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -597,6 +489,15 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/paradigm-intelligence-ascend-950/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/openai-codex-trust-crisis/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -677,6 +578,51 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/roborock-pool-robot/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/robot-dof-hardware-race/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/robot-safety-certification/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/robot-startup-valuation-risk/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/robot-vacuum-ai-2026/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/qwen38-max-0902-analysis/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -686,7 +632,322 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/roborock-pool-robot/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/robotaxi-duel-baidu-waymo/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/llm-api-gateway-year-one/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/llm-api-price-war-2026/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/local-first-agent-reminder/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/local-model-deployment-guide-2026/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/maicode-vs-others/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/local-first-ai-agent-wave/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/mate-xt2-harmonyos7-preview/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/llm-api-price-war-round3/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/mcp-usb-c-moment/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/mcp-year-two/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/memory-storage-supercycle-2026/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/meta-muse-voice-transcribe/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/model-benchmark-saturation/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/model-release-cadence/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/motorola-qira-watch/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/multi-agent-orchestration/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/microsoft-mai-code-model/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/nvidia-100b-invest-portfolio/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/nvidia-hf-openness-question/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/nvidia-huggingface-acquisition/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/gpt6-astra-agiclaim-debate/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/gpt6-codex-integration/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/gpt6-computer-use-agent/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/gpt6-price-anchoring/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/gpu-cloud-price-war/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/hbm-storage-cycle-still/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/hexo-blog-deploy-guide/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/huawei-connect-2026-preview/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/household-robot-reality/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/huawei-kirin-ascend-dual-chip/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/humanoid-data-collection/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/humanoid-robot-funding-reality/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ifa-2026-ai-from-gen-to-exec/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/indie-hacker-midyear-2026/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/infer-cost-china-advantage/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -767,429 +1028,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/llm-api-gateway-year-one/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/llm-api-price-war-2026/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/llm-api-price-war-round3/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/local-first-agent-reminder/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/local-first-ai-agent-wave/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/local-model-deployment-guide-2026/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/maicode-vs-others/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/mate-xt2-harmonyos7-preview/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/mcp-usb-c-moment/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/mcp-year-two/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/memory-storage-supercycle-2026/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/meta-muse-voice-transcribe/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/microsoft-mai-code-model/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/model-benchmark-saturation/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gemini-38-flash-cyber/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/glm-53-flash-domestic-cards/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/glm-53-vs-deepseek-flash/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/global-ai-regulation-compare/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/google-cloud-80-percent/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt-6-3-astra-review/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt-6-astra-analysis/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt-live-1-2-full-duplex-video-guide/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt6-astra-agiclaim-debate/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt6-codex-integration/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt6-computer-use-agent/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpt6-price-anchoring/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/gpu-cloud-price-war/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/hbm-storage-cycle-still/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/hexo-blog-deploy-guide/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/household-robot-reality/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/huawei-connect-2026-preview/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/huawei-kirin-ascend-dual-chip/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/humanoid-data-collection/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/humanoid-robot-funding-reality/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/ifa-2026-ai-from-gen-to-exec/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/indie-hacker-midyear-2026/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/infer-cost-china-advantage/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/deepseek-v4-flash-review/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/deepseek-wait-whats-next/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/dimensity-9600-mediatek-challenge/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/dimensity-x-surge-o3-qualcomm/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/domestic-ai-chip-share-rising/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/doubao-phone-nubia/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/e-ink-color-display/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/edge-ai-chip-quad-battle/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/eft-server-ops/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/embodied-ai-2026-trends/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/embodied-ai-scene-selection/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -1253,7 +1091,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/flash-tier-war-china/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/foldable-iphone-supply-chain/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1262,7 +1100,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/foldable-iphone-supply-chain/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/flash-tier-war-china/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1325,7 +1163,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/china-llm-systemic-competition/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/glm-53-flash-domestic-cards/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1334,7 +1172,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/china-robot-global-share/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/gemini-38-flash-cyber/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1343,7 +1181,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/claude-code-vs-cursor-2026/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/glm-53-vs-deepseek-flash/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1352,7 +1190,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/claude-fable-5-1-analysis/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/global-ai-regulation-compare/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1361,7 +1199,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/claude-fable51-coding-benchmarks/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/gpt-6-3-astra-review/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1370,7 +1208,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/gpt-6-astra-analysis/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1379,7 +1217,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/claude-opus-5-anthropic-route/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/google-cloud-80-percent/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1388,43 +1226,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/code-review-ai-bottleneck/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/codex-mobile-developer/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/coding-agent-production-year/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/computer-use-safety/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/copilot-vs-claude-code-vs-codex/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/gpt-live-1-2-full-duplex-video-guide/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1505,15 +1307,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/deepfake-election-defense/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/deepseek-v4-1-preview/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -1523,7 +1316,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-edge-regional-routing-architecture/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/deepfake-election-defense/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1532,7 +1325,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-edge-security-boundary-model/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/deepseek-wait-whats-next/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1541,7 +1334,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-netlify-to-cloudflare-migration/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/dimensity-x-surge-o3-qualcomm/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1550,7 +1343,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-edge-private-networking-architecture/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/domestic-ai-chip-share-rising/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1559,7 +1352,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-pages-build-pipeline-anatomy/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/deepseek-v4-flash-review/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1568,7 +1361,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-pages-functions-runtime-guide/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/dimensity-9600-mediatek-challenge/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1577,7 +1370,43 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/cf-pages-preview-deploy-workflow/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/doubao-phone-nubia/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/e-ink-color-display/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/edge-ai-chip-quad-battle/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/eft-server-ops/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/embodied-ai-2026-trends/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1631,7 +1460,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/china-cloud-ai-484-billion/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/china-commercial-space-2026/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1640,7 +1469,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/china-commercial-space-2026/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/china-cloud-ai-484-billion/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1667,7 +1496,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/bezel-less-tecno-concept/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/china-llm-systemic-competition/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1676,7 +1505,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/blog-37-languages/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/china-robot-global-share/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1685,7 +1514,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/blog-launched/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/claude-code-vs-cursor-2026/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1694,7 +1523,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/browser-agent-architecture/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/claude-fable-5-1-analysis/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1703,7 +1532,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/bytedance-29-6b-loan/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/claude-fable51-coding-benchmarks/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1712,7 +1541,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/c-dynamic-array-file-io-tutorial/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/claude-model-selection-fable-opus-sonnet-haiku/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1721,7 +1550,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/c-language-beginner-guide/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/code-review-ai-bottleneck/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1730,7 +1559,43 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/carmakers-robot-second-curve/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/codex-mobile-developer/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/claude-opus-5-anthropic-route/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/coding-agent-production-year/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/computer-use-safety/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/copilot-vs-claude-code-vs-codex/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1802,6 +1667,15 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/cf-edge-private-networking-architecture/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/cf-edge-network-anatomy/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -1811,7 +1685,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-phone-2026-meaning/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/cf-edge-regional-routing-architecture/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1820,7 +1694,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-phone-agent-os-trend/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/cf-edge-security-boundary-model/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1829,7 +1703,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-regulatory-crackdown-2026/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/cf-netlify-to-cloudflare-migration/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1838,7 +1712,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-search-2026-evolution/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/cf-pages-functions-runtime-guide/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1847,7 +1721,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-search-agent-2026/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/cf-pages-preview-deploy-workflow/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1856,70 +1730,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-security-incident-response/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-team-manager-role/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-unicorn-ipo-wave/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-video-commercialization/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-video-elimination-race/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/alibaba-cloud-ai-restructure/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/altman-humanoid-robot/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/amd-mi450-power-war/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/cf-pages-build-pipeline-anatomy/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1947,6 +1758,15 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/anthropic-150b-credit-line/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/amd-mi450-power-war/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -1991,7 +1811,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/apple-foldable-iphone-analysis/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/apple-drops-standard-iphone18/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2000,7 +1820,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/apple-drops-standard-iphone18/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/apple-foldable-iphone-analysis/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2037,6 +1857,87 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/baidu-alibaba-tencent-ai-race/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/blog-37-languages/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/bezel-less-tecno-concept/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/blog-launched/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/bytedance-29-6b-loan/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/c-dynamic-array-file-io-tutorial/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/c-language-beginner-guide/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/carmakers-robot-second-curve/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/browser-agent-architecture/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/72hour-flagship-triple-threat/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2135,7 +2036,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-code-vulnerability-rates/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-coding-half-year/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2144,7 +2045,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-coding-half-year/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-code-vulnerability-rates/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2189,7 +2090,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-glasses-2026-roundup/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-glasses-mainstream-year/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2198,7 +2099,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/ai-glasses-mainstream-year/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-glasses-2026-roundup/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2225,7 +2126,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E5%85%AC%E5%91%8A/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-phone-2026-meaning/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2234,7 +2135,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%82%A8%E5%8F%AA%E6%83%B3%E5%B9%B2%E4%B8%80%E5%A4%A9%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-phone-agent-os-trend/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2243,7 +2144,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%95%B0%E5%AD%97%E9%B8%BF%E6%B2%9F%E7%9A%84%E6%BC%94%E5%8F%98%EF%BC%9A%E4%BA%92%E8%81%94%E7%BD%91%E6%99%AE%E5%8F%8A%E5%AF%B9%E5%85%A8%E7%90%83%E7%A4%BE%E4%BC%9A%E7%BB%8F%E6%B5%8E%E4%B8%8D%E5%B9%B3-2/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-regulatory-crackdown-2026/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2252,7 +2153,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%95%B0%E5%AD%97%E9%B8%BF%E6%B2%9F%E7%9A%84%E6%BC%94%E5%8F%98%EF%BC%9A%E4%BA%92%E8%81%94%E7%BD%91%E6%99%AE%E5%8F%8A%E5%AF%B9%E5%85%A8%E7%90%83%E7%A4%BE%E4%BC%9A%E7%BB%8F%E6%B5%8E%E4%B8%8D%E5%B9%B3/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-search-agent-2026/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2261,7 +2162,70 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/72hour-flagship-triple-threat/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/ai-security-incident-response/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ai-team-manager-role/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ai-video-commercialization/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ai-unicorn-ipo-wave/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ai-video-elimination-race/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/ai-search-2026-evolution/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/alibaba-cloud-ai-restructure/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/altman-humanoid-robot/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2279,15 +2243,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E5%85%AC%E5%91%8A/</loc>
-    
-    <lastmod>2026-12-21</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%82%A8%E5%8F%AA%E6%83%B3%E5%B9%B2%E4%B8%80%E5%A4%A9%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -2315,7 +2270,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/100/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E5%85%AC%E5%91%8A/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2324,7 +2279,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/109/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/100/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2351,6 +2306,24 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/109/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/hello-world/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/WordPress/greasy-fork%EF%BC%9A%E5%9B%BD%E5%86%85%E8%AE%BF%E9%97%AE%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/</loc>
     
     <lastmod>2026-12-21</lastmod>
@@ -2369,7 +2342,34 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/WordPress/hello-world/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E5%85%AC%E5%91%8A/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%82%A8%E5%8F%AA%E6%83%B3%E5%B9%B2%E4%B8%80%E5%A4%A9%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%95%B0%E5%AD%97%E9%B8%BF%E6%B2%9F%E7%9A%84%E6%BC%94%E5%8F%98%EF%BC%9A%E4%BA%92%E8%81%94%E7%BD%91%E6%99%AE%E5%8F%8A%E5%AF%B9%E5%85%A8%E7%90%83%E7%A4%BE%E4%BC%9A%E7%BB%8F%E6%B5%8E%E4%B8%8D%E5%B9%B3-2/</loc>
+    
+    <lastmod>2026-12-21</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/WordPress/%E6%95%B0%E5%AD%97%E9%B8%BF%E6%B2%9F%E7%9A%84%E6%BC%94%E5%8F%98%EF%BC%9A%E4%BA%92%E8%81%94%E7%BD%91%E6%99%AE%E5%8F%8A%E5%AF%B9%E5%85%A8%E7%90%83%E7%A4%BE%E4%BC%9A%E7%BB%8F%E6%B5%8E%E4%B8%8D%E5%B9%B3/</loc>
     
     <lastmod>2026-12-21</lastmod>
     
@@ -2660,27 +2660,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BB%A3%E7%A0%81%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BE%9B%E5%BA%94%E9%93%BE/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -2703,6 +2682,27 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%BC%96%E7%A8%8B%E5%B7%A5%E5%85%B7/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E5%AE%89%E5%85%A8/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BB%A3%E7%A0%81%E5%AE%89%E5%85%A8/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BE%9B%E5%BA%94%E9%93%BE/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2821,6 +2821,13 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%A1%AC%E4%BB%B6%E8%B6%8B%E5%8A%BF/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E6%B6%88%E8%B4%B9%E7%94%B5%E5%AD%90/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -2829,13 +2836,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E9%80%89%E8%B4%AD%E6%8C%87%E5%8D%97/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%A1%AC%E4%BB%B6%E8%B6%8B%E5%8A%BF/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -2926,27 +2926,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Perplexity/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%B5%81%E9%87%8F/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E6%B5%81%E9%87%8F%E5%85%A5%E5%8F%A3/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -2996,34 +2975,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E7%8B%AC%E8%A7%92%E5%85%BD/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/IPO/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BC%B0%E5%80%BC/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%B8%80%E7%BA%A7%E5%B8%82%E5%9C%BA/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/AI%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -3052,6 +3003,34 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E7%8B%AC%E8%A7%92%E5%85%BD/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/IPO/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BC%B0%E5%80%BC/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%B8%80%E7%BA%A7%E5%B8%82%E5%9C%BA/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%8F%AF%E7%81%B5/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -3060,6 +3039,27 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%8D%B3%E6%A2%A6/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Perplexity/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%B5%81%E9%87%8F/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3116,34 +3116,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%A5%A5%E7%89%B9%E6%9B%BC/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/AMD/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/MI450/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/NVIDIA/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E8%8A%AF%E7%89%87/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3214,6 +3186,34 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/AI%E8%B5%84%E6%9C%AC/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/AMD/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/MI450/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/NVIDIA/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E8%8A%AF%E7%89%87/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3381,34 +3381,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/TECNO/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%97%A0%E8%BE%B9%E6%A1%86/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%A6%82%E5%BF%B5%E6%9C%BA/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%A8%E9%9D%A2%E5%B1%8F/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%8D%9A%E5%AE%A2/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -3444,21 +3416,35 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/TECNO/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%97%A0%E8%BE%B9%E6%A1%86/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%A6%82%E5%BF%B5%E6%9C%BA/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%A8%E9%9D%A2%E5%B1%8F/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%AC%E5%91%8A/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E8%87%AA%E5%8A%A8%E5%8C%96/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%8A%80%E6%9C%AF%E6%8B%86%E8%A7%A3/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3529,6 +3515,20 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%AC%AC%E4%BA%8C%E6%9B%B2%E7%BA%BF/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%B5%8F%E8%A7%88%E5%99%A8%E8%87%AA%E5%8A%A8%E5%8C%96/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%8A%80%E6%9C%AF%E6%8B%86%E8%A7%A3/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3675,6 +3675,27 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%A7%81%E7%BD%91%E4%BA%92%E8%81%94/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%9A%A7%E9%81%93/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/Cloudflare/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -3745,48 +3766,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%A7%81%E7%BD%91%E4%BA%92%E8%81%94/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%9A%A7%E9%81%93/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Cloudflare-Pages/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%9E%84%E5%BB%BA%E7%AE%A1%E7%BA%BF/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%9D%99%E6%80%81%E6%89%98%E7%AE%A1/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/Pages-Functions/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -3795,6 +3774,13 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%BB%91%E5%AE%9A%E7%AE%A1%E7%90%86/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Cloudflare-Pages/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3892,6 +3878,20 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%9E%84%E5%BB%BA%E7%AE%A1%E7%BA%BF/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%9D%99%E6%80%81%E6%89%98%E7%AE%A1/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -3907,13 +3907,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%B4%A2%E6%8A%A5/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -3942,6 +3935,13 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%A4%AA%E7%A9%BA%E7%BB%8F%E6%B5%8E/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%B4%A2%E6%8A%A5/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4074,20 +4074,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Claude-Opus-5/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/API%E9%80%89%E5%9E%8B/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E6%9F%A5/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -4116,6 +4102,20 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Claude-Opus-5/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/API%E9%80%89%E5%9E%8B/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BB%A3%E7%A0%81%E8%B4%A8%E9%87%8F/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -4124,6 +4124,27 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%AE%95%E6%9C%BA/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%B3%E9%94%AE%E4%BF%A1%E6%81%AF%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4152,27 +4173,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E9%80%89%E5%9E%8B/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/AI%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%AE%95%E6%9C%BA/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%B3%E9%94%AE%E4%BF%A1%E6%81%AF%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4298,6 +4298,13 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BF%A1%E6%81%AF%E6%88%98/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -4319,42 +4326,7 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/API/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%AB%9E%E4%BA%89%E5%88%86%E6%9E%90/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%81%94%E5%8F%91%E7%A7%91/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%A4%A9%E7%8E%919600/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4397,6 +4369,34 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%9B%BD%E4%BA%A7%E6%9B%BF%E4%BB%A3/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/API/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%81%94%E5%8F%91%E7%A7%91/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%A4%A9%E7%8E%919600/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4620,14 +4620,14 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Flash/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%93%B0%E9%93%BE/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%93%B0%E9%93%BE/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Flash/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -4767,14 +4767,14 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%B0%B7%E6%AD%8C%E4%BA%91/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/tags/GPT-6-3/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/GPT-6-3/</loc>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%B0%B7%E6%AD%8C%E4%BA%91/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5096,13 +5096,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%9A%90%E7%A7%81%E8%AE%A1%E7%AE%97/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%BE%AE%E8%BD%AF/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5118,6 +5111,13 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BB%A3%E7%A0%81%E6%A8%A1%E5%9E%8B/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E9%9A%90%E7%A7%81%E8%AE%A1%E7%AE%97/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5208,20 +5208,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%BC%96%E6%8E%92/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Agent%E6%9E%B6%E6%9E%84/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E6%91%A9%E6%89%98%E7%BD%97%E6%8B%89/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5237,6 +5223,20 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%A9%BF%E6%88%B4%E8%AE%BE%E5%A4%87/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E7%BC%96%E6%8E%92/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Agent%E6%9E%B6%E6%9E%84/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5313,13 +5313,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/API%E8%AE%A1%E8%B4%B9/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/Agent%E6%A1%86%E6%9E%B6/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5335,6 +5328,13 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%BC%80%E5%8F%91%E8%8C%83%E5%BC%8F/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/API%E8%AE%A1%E8%B4%B9/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5558,6 +5558,20 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/RTX60/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%98%BE%E5%8D%A1/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%8D%AB%E6%98%9F%E4%BA%92%E8%81%94%E7%BD%91/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5594,20 +5608,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E6%96%B0%E5%93%81%E5%8F%91%E5%B8%83/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/RTX60/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E6%98%BE%E5%8D%A1/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5670,20 +5670,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Sora/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BA%A7%E5%93%81%E5%A4%8D%E7%9B%98/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E8%A1%A8%E6%A0%BC%E6%A8%A1%E5%9E%8B/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5692,6 +5678,20 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E6%95%B0%E6%8D%AE%E6%99%BA%E8%83%BD/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Sora/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BA%A7%E5%93%81%E5%A4%8D%E7%9B%98/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5720,13 +5720,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E8%85%BE%E8%AE%AF%E6%B7%B7%E5%85%83/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%AC%E5%8F%B8%E6%B2%BB%E7%90%86/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5796,6 +5789,13 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%85%AC%E5%8F%B8%E6%B2%BB%E7%90%86/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%AB%AF%E5%88%B0%E7%AB%AF/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5831,6 +5831,13 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%AE%87%E6%A0%91/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%9F%BA%E7%A1%80%E8%AE%BE%E6%96%BD/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5839,13 +5846,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%8F%AF%E9%9D%A0%E6%80%A7/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E5%AE%87%E6%A0%91/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -5957,6 +5957,20 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BA%A4%E4%BA%92%E8%8C%83%E5%BC%8F/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%83%BD%E5%8A%9B%E5%88%86%E5%B1%82/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/AI-%E7%BC%96%E7%A8%8B/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -5972,20 +5986,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E6%A6%82%E5%BF%B5%E8%BE%A8%E6%9E%90/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E4%BA%A4%E4%BA%92%E8%8C%83%E5%BC%8F/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/%E8%83%BD%E5%8A%9B%E5%88%86%E5%B1%82/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -6020,6 +6020,20 @@
   </url>
   
   <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/Apple-Silicon/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/PC/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E7%8B%AC%E7%AB%8B%E5%8D%9A%E5%AE%A2/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -6035,20 +6049,6 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/Apple-Silicon/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/PC/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -6244,13 +6244,6 @@
   </url>
   
   <url>
-    <loc>https://blogs.yzy15.dpdns.org/tags/dailyprompt-2130/</loc>
-    <lastmod>2026-12-21</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.2</priority>
-  </url>
-  
-  <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/dailyprompt-1883/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -6301,6 +6294,13 @@
   
   <url>
     <loc>https://blogs.yzy15.dpdns.org/tags/%E5%9B%BD%E5%86%85%E4%B8%93%E7%94%A8%E5%9F%9F%E5%90%8D/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://blogs.yzy15.dpdns.org/tags/dailyprompt-2130/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
