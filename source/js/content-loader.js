@@ -4,7 +4,7 @@
   // 广告位本身可被拦截器过滤（不做不可拦截的浮动广告），
   // 检测到拦截时弹一次礼貌提示，可关闭、会话内不重复。
   var GITHUB_URL = 'https://github.com/mc-yzy15';
-  var TELEGRAM_URL = 'https://t.me/davidddd_tech1_bot';
+  var TELEGRAM_URL = 'https://t.me/ShuangXiang_Dddddavidd_bot';
   var CACHE_KEY = 'visitor_region';
   var CACHE_TTL = 86400000;
 
