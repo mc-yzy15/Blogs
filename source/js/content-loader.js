@@ -20,7 +20,7 @@
       return '<div class="ad-slot-card" role="complementary" aria-label="广告位招租">' +
         '<span class="ad-label">广告 · ' + p.cn + '</span>' +
         '<span class="ad-title">广告位招租 ' + p.priceCN + '</span>' +
-        '<span class="ad-desc">长期合作可享折扣，投放请联系博主</span>' +
+        '<span class="ad-desc">长期合作可享折扣 · 加密货币结算（SOL / 波场）</span>' +
         '<span class="ad-actions">' +
         '<a class="ad-cta" href="' + GITHUB_URL + '" target="_blank" rel="noopener">GitHub 联系（推荐）</a>' +
         '<a class="ad-cta ad-cta-secondary" href="' + TELEGRAM_URL + '" target="_blank" rel="noopener">Telegram</a>' +
@@ -29,7 +29,7 @@
     return '<div class="ad-slot-card" role="complementary" aria-label="Ad space available">' +
       '<span class="ad-label">Ad · ' + p.labelIntl + '</span>' +
       '<span class="ad-title">Ad Space Available ' + p.priceIntl + '</span>' +
-      '<span class="ad-desc">Long-term discounts available. Get in touch:</span>' +
+      '<span class="ad-desc">Crypto payment accepted (SOL / TRON). Get in touch:</span>' +
       '<span class="ad-actions">' +
       '<a class="ad-cta" href="' + GITHUB_URL + '" target="_blank" rel="noopener">GitHub (preferred)</a>' +
       '<a class="ad-cta ad-cta-secondary" href="' + TELEGRAM_URL + '" target="_blank" rel="noopener">Telegram</a>' +
