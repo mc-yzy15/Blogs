@@ -5,49 +5,49 @@
   },
   "categories": {
     "技术随笔": {
-      "pv": 0
+      "pv": 19
     },
     "生活": {
       "pv": 0
     },
     "WordPress": {
-      "pv": 8
+      "pv": 59
     },
     "技术评测": {
-      "pv": 0
+      "pv": 17
     },
     "技术教程": {
-      "pv": 13
+      "pv": 9
     },
     "人工智能": {
-      "pv": 131
+      "pv": 262
     },
     "开发者生态": {
-      "pv": 92
+      "pv": 84
     },
     "数码硬件": {
-      "pv": 71
+      "pv": 144
     },
     "互联网趋势": {
-      "pv": 0
+      "pv": 9
     },
     "半导体": {
-      "pv": 8
+      "pv": 43
     },
     "云计算": {
-      "pv": 47
+      "pv": 56
     },
     "卫星互联网": {
       "pv": 0
     },
     "AI监管": {
-      "pv": 17
-    },
-    "自动驾驶": {
       "pv": 0
     },
-    "机器人": {
+    "自动驾驶": {
       "pv": 9
+    },
+    "机器人": {
+      "pv": 34
     },
     "AI安全": {
       "pv": 0
@@ -56,13 +56,13 @@
       "pv": 26
     },
     "互联网商业": {
-      "pv": 0
+      "pv": 9
     },
     "AI大模型": {
-      "pv": 4
+      "pv": 5
     },
     "服务器运维": {
-      "pv": 4
+      "pv": 0
     },
     "Windows": {
       "pv": 0
@@ -70,7 +70,7 @@
   },
   "tags": {
     "腾讯": {
-      "pv": 0
+      "pv": 9
     },
     "软件评论": {
       "pv": 0
@@ -79,7 +79,7 @@
       "pv": 0
     },
     "技术随笔": {
-      "pv": 0
+      "pv": 19
     },
     "腾讯开悟": {
       "pv": 0
@@ -103,19 +103,19 @@
       "pv": 0
     },
     "大语言模型": {
-      "pv": 0
+      "pv": 17
     },
     "腾讯混元": {
-      "pv": 0
+      "pv": 17
     },
     "DeepSeek": {
-      "pv": 0
+      "pv": 35
     },
     "模型评测": {
-      "pv": 9
+      "pv": 36
     },
     "API": {
-      "pv": 0
+      "pv": 17
     },
     "游戏": {
       "pv": 0
@@ -133,13 +133,13 @@
       "pv": 0
     },
     "限流": {
-      "pv": 4
+      "pv": 0
     },
     "鉴权": {
-      "pv": 8
+      "pv": 9
     },
     "架构设计": {
-      "pv": 9
+      "pv": 20
     },
     "独立博客": {
       "pv": 0
@@ -151,13 +151,13 @@
       "pv": 0
     },
     "API价格": {
-      "pv": 8
+      "pv": 0
     },
     "行业观察": {
-      "pv": 54
+      "pv": 36
     },
     "大模型": {
-      "pv": 35
+      "pv": 61
     },
     "商业分析": {
       "pv": 0
@@ -199,40 +199,40 @@
       "pv": 0
     },
     "教程": {
-      "pv": 10
+      "pv": 0
     },
     "Web安全": {
-      "pv": 8
+      "pv": 9
     },
     "CORS": {
-      "pv": 8
+      "pv": 9
     },
     "CSP": {
-      "pv": 8
+      "pv": 9
     },
     "SSRF": {
-      "pv": 8
+      "pv": 9
     },
     "自查清单": {
-      "pv": 8
+      "pv": 9
     },
     "SEO": {
-      "pv": 0
+      "pv": 10
     },
     "多语言": {
-      "pv": 0
+      "pv": 10
     },
     "机器翻译": {
-      "pv": 0
+      "pv": 10
     },
     "GitHub Actions": {
-      "pv": 0
+      "pv": 10
     },
     "基准测试": {
       "pv": 0
     },
     "可灵": {
-      "pv": 0
+      "pv": 9
     },
     "即梦": {
       "pv": 0
@@ -247,64 +247,64 @@
       "pv": 0
     },
     "通义千问": {
-      "pv": 0
+      "pv": 9
     },
     "Kimi": {
-      "pv": 0
+      "pv": 9
     },
     "API经济": {
       "pv": 0
     },
     "开发者生态": {
-      "pv": 8
+      "pv": 0
     },
     "软件形态": {
       "pv": 0
     },
     "NPU": {
-      "pv": 0
+      "pv": 8
     },
     "英特尔": {
-      "pv": 0
+      "pv": 8
     },
     "消费电子": {
-      "pv": 0
+      "pv": 17
     },
     "AI编程": {
-      "pv": 24
+      "pv": 39
     },
     "供应链安全": {
-      "pv": 8
+      "pv": 0
     },
     "代码审计": {
-      "pv": 8
+      "pv": 0
     },
     "Perplexity": {
-      "pv": 0
+      "pv": 9
     },
     "搜索引擎": {
-      "pv": 0
+      "pv": 9
     },
     "流量": {
-      "pv": 0
+      "pv": 9
     },
     "骁龙": {
       "pv": 9
     },
     "苹果": {
-      "pv": 7
+      "pv": 17
     },
     "AI PC": {
-      "pv": 0
+      "pv": 9
     },
     "隐私计算": {
       "pv": 0
     },
     "开源模型": {
-      "pv": 10
+      "pv": 0
     },
     "云计算": {
-      "pv": 8
+      "pv": 26
     },
     "天玑9600": {
       "pv": 0
@@ -313,25 +313,25 @@
       "pv": 0
     },
     "端侧AI": {
-      "pv": 10
+      "pv": 21
     },
     "国产大模型": {
       "pv": 0
     },
     "算力": {
-      "pv": 16
+      "pv": 26
     },
     "价格战": {
-      "pv": 0
+      "pv": 8
     },
     "Rubin": {
-      "pv": 0
+      "pv": 9
     },
     "AI芯片": {
-      "pv": 0
+      "pv": 25
     },
     "数据中心": {
-      "pv": 0
+      "pv": 9
     },
     "低轨星座": {
       "pv": 0
@@ -355,16 +355,16 @@
       "pv": 0
     },
     "数据合规": {
-      "pv": 9
+      "pv": 10
     },
     "出海": {
-      "pv": 9
+      "pv": 10
     },
     "程序员职业": {
-      "pv": 0
+      "pv": 9
     },
     "职业发展": {
-      "pv": 8
+      "pv": 18
     },
     "麒麟": {
       "pv": 0
@@ -373,7 +373,7 @@
       "pv": 8
     },
     "国产芯片": {
-      "pv": 17
+      "pv": 10
     },
     "Apple Silicon": {
       "pv": 0
@@ -391,37 +391,37 @@
       "pv": 0
     },
     "折叠屏": {
-      "pv": 18
+      "pv": 17
     },
     "iPhone": {
-      "pv": 18
+      "pv": 16
     },
     "Sora": {
       "pv": 0
     },
     "OpenAI": {
-      "pv": 13
+      "pv": 15
     },
     "产品复盘": {
       "pv": 0
     },
     "国产替代": {
-      "pv": 0
+      "pv": 8
     },
     "商业化": {
-      "pv": 0
+      "pv": 18
     },
     "自动驾驶": {
-      "pv": 0
+      "pv": 9
     },
     "出行经济": {
       "pv": 0
     },
     "融资": {
-      "pv": 8
+      "pv": 24
     },
     "具身智能": {
-      "pv": 0
+      "pv": 34
     },
     "AIGC商业化": {
       "pv": 0
@@ -436,79 +436,79 @@
       "pv": 0
     },
     "Gemini": {
-      "pv": 7
+      "pv": 0
     },
     "轻量模型": {
       "pv": 0
     },
     "提示注入": {
-      "pv": 16
+      "pv": 9
     },
     "Agent": {
-      "pv": 0
+      "pv": 19
     },
     "网络安全": {
-      "pv": 16
+      "pv": 20
     },
     "Codex": {
-      "pv": 8
+      "pv": 23
     },
     "API计费": {
-      "pv": 8
+      "pv": 0
     },
     "GPT-6": {
-      "pv": 38
+      "pv": 28
     },
     "深度伪造": {
-      "pv": 8
+      "pv": 0
     },
     "C2PA": {
-      "pv": 8
+      "pv": 0
     },
     "AIGC治理": {
-      "pv": 8
+      "pv": 0
     },
     "HBM": {
-      "pv": 8
+      "pv": 9
     },
     "DRAM": {
-      "pv": 8
+      "pv": 9
     },
     "涨价周期": {
-      "pv": 8
+      "pv": 9
     },
     "MI450": {
-      "pv": 0
+      "pv": 8
     },
     "NVIDIA": {
-      "pv": 0
+      "pv": 8
     },
     "AI监管": {
-      "pv": 9
+      "pv": 0
     },
     "出海合规": {
-      "pv": 9
+      "pv": 0
     },
     "发布会": {
-      "pv": 0
+      "pv": 8
     },
     "Waymo": {
-      "pv": 0
-    },
-    "Robotaxi": {
       "pv": 9
     },
+    "Robotaxi": {
+      "pv": 17
+    },
     "百度": {
-      "pv": 0
+      "pv": 9
     },
     "Anthropic": {
       "pv": 0
     },
     "Claude": {
-      "pv": 8
+      "pv": 0
     },
     "Cybercab": {
-      "pv": 9
+      "pv": 0
     },
     "先进封装": {
       "pv": 0
@@ -517,22 +517,22 @@
       "pv": 0
     },
     "智能穿戴": {
-      "pv": 0
+      "pv": 8
     },
     "选购指南": {
       "pv": 0
     },
     "Claude Code": {
-      "pv": 0
+      "pv": 23
     },
     "命令行工具": {
       "pv": 0
     },
     "iPhone18": {
-      "pv": 9
+      "pv": 0
     },
     "产品策略": {
-      "pv": 9
+      "pv": 0
     },
     "AI算力": {
       "pv": 0
@@ -562,10 +562,10 @@
       "pv": 0
     },
     "行业趋势": {
-      "pv": 0
+      "pv": 9
     },
     "AI": {
-      "pv": 0
+      "pv": 33
     },
     "测试": {
       "pv": 0
@@ -574,40 +574,40 @@
       "pv": 0
     },
     "工程实践": {
-      "pv": 17
+      "pv": 8
     },
     "评测": {
-      "pv": 0
+      "pv": 8
     },
     "质量评估": {
-      "pv": 0
+      "pv": 8
     },
     "MAI-Code": {
-      "pv": 0
+      "pv": 7
     },
     "代码模型": {
-      "pv": 0
+      "pv": 16
     },
     "代码质量": {
-      "pv": 7
+      "pv": 8
     },
     "工程管理": {
-      "pv": 7
+      "pv": 8
     },
     "行业数据": {
-      "pv": 7
+      "pv": 8
     },
     "计算机操作": {
-      "pv": 0
+      "pv": 10
     },
     "AI安全": {
-      "pv": 0
+      "pv": 10
     },
     "性价比": {
-      "pv": 0
+      "pv": 8
     },
     "消费建议": {
-      "pv": 0
+      "pv": 8
     },
     "隐私": {
       "pv": 0
@@ -619,13 +619,13 @@
       "pv": 0
     },
     "机器人": {
-      "pv": 0
+      "pv": 9
     },
     "一级市场": {
       "pv": 0
     },
     "手机": {
-      "pv": 10
+      "pv": 11
     },
     "消费趋势": {
       "pv": 0
@@ -634,7 +634,7 @@
       "pv": 0
     },
     "旗舰机": {
-      "pv": 9
+      "pv": 10
     },
     "预算": {
       "pv": 0
@@ -646,10 +646,10 @@
       "pv": 0
     },
     "多Agent": {
-      "pv": 8
+      "pv": 9
     },
     "开发者": {
-      "pv": 8
+      "pv": 9
     },
     "智能驾驶": {
       "pv": 0
@@ -667,7 +667,7 @@
       "pv": 0
     },
     "供应链": {
-      "pv": 17
+      "pv": 9
     },
     "翻译": {
       "pv": 0
@@ -676,52 +676,52 @@
       "pv": 0
     },
     "自动化": {
-      "pv": 0
+      "pv": 11
     },
     "安全": {
-      "pv": 9
+      "pv": 11
     },
     "企业应用": {
-      "pv": 0
+      "pv": 20
     },
     "AI视频": {
-      "pv": 0
+      "pv": 17
     },
     "分拆": {
-      "pv": 0
+      "pv": 9
     },
     "AGI": {
-      "pv": 9
+      "pv": 10
     },
     "公司治理": {
       "pv": 0
     },
     "浏览器自动化": {
-      "pv": 8
+      "pv": 0
     },
     "技术拆解": {
-      "pv": 8
+      "pv": 0
     },
     "消费市场": {
-      "pv": 9
+      "pv": 0
     },
     "无边框": {
-      "pv": 9
+      "pv": 0
     },
     "概念机": {
-      "pv": 9
+      "pv": 0
     },
     "全面屏": {
-      "pv": 9
+      "pv": 0
     },
     "Ultra": {
-      "pv": 0
+      "pv": 9
     },
     "手机价格": {
-      "pv": 0
+      "pv": 9
     },
     "高端市场": {
-      "pv": 0
+      "pv": 9
     },
     "软件适配": {
       "pv": 0
@@ -730,13 +730,13 @@
       "pv": 0
     },
     "L4": {
-      "pv": 8
+      "pv": 9
     },
     "武汉": {
-      "pv": 8
+      "pv": 9
     },
     "政策试点": {
-      "pv": 8
+      "pv": 9
     },
     "Apple Watch": {
       "pv": 0
@@ -748,25 +748,25 @@
       "pv": 0
     },
     "千问办公": {
-      "pv": 9
+      "pv": 10
     },
     "企业Agent": {
-      "pv": 9
+      "pv": 10
     },
     "私有化": {
       "pv": 0
     },
     "新品发布": {
-      "pv": 9
+      "pv": 10
     },
     "铰链": {
       "pv": 0
     },
     "表格模型": {
-      "pv": 10
+      "pv": 0
     },
     "数据智能": {
-      "pv": 10
+      "pv": 0
     },
     "代码安全": {
       "pv": 0
@@ -775,19 +775,19 @@
       "pv": 0
     },
     "谷歌云": {
-      "pv": 0
+      "pv": 7
     },
     "阿里云": {
-      "pv": 0
+      "pv": 7
     },
     "HarmonyOS": {
-      "pv": 0
+      "pv": 9
     },
     "Mate XT2": {
-      "pv": 0
+      "pv": 9
     },
     "IFA": {
-      "pv": 0
+      "pv": 20
     },
     "智能终端": {
       "pv": 0
@@ -802,19 +802,19 @@
       "pv": 0
     },
     "AI应用": {
-      "pv": 9
+      "pv": 10
     },
     "硅负极": {
-      "pv": 0
+      "pv": 8
     },
     "续航": {
-      "pv": 0
+      "pv": 8
     },
     "新材料": {
-      "pv": 0
+      "pv": 8
     },
     "清洁电器": {
-      "pv": 0
+      "pv": 10
     },
     "Xcode": {
       "pv": 0
@@ -823,19 +823,19 @@
       "pv": 0
     },
     "AI模型": {
-      "pv": 0
-    },
-    "合规": {
       "pv": 9
     },
+    "合规": {
+      "pv": 19
+    },
     "开源": {
-      "pv": 8
+      "pv": 17
     },
     "收购": {
-      "pv": 0
+      "pv": 8
     },
     "AI资本": {
-      "pv": 8
+      "pv": 0
     },
     "开源社区": {
       "pv": 0
@@ -850,31 +850,31 @@
       "pv": 0
     },
     "MiMo Code": {
-      "pv": 8
+      "pv": 0
     },
     "商业模型": {
-      "pv": 0
+      "pv": 9
     },
     "成本分析": {
-      "pv": 0
+      "pv": 9
     },
     "宕机": {
-      "pv": 0
+      "pv": 17
     },
     "基础设施": {
-      "pv": 0
+      "pv": 7
     },
     "可靠性": {
-      "pv": 0
+      "pv": 7
     },
     "天玑": {
-      "pv": 9
+      "pv": 0
     },
     "玄戒": {
-      "pv": 9
+      "pv": 0
     },
     "GLM": {
-      "pv": 0
+      "pv": 19
     },
     "GitHub": {
       "pv": 0
@@ -883,19 +883,19 @@
       "pv": 0
     },
     "泳池机器人": {
-      "pv": 0
+      "pv": 10
     },
     "快手": {
-      "pv": 0
+      "pv": 8
     },
     "LPDDR5X": {
-      "pv": 0
+      "pv": 9
     },
     "长鑫存储": {
-      "pv": 0
+      "pv": 9
     },
     "国产供应链": {
-      "pv": 0
+      "pv": 9
     },
     "标准": {
       "pv": 0
@@ -904,7 +904,7 @@
       "pv": 0
     },
     "联想": {
-      "pv": 0
+      "pv": 10
     },
     "存储芯片": {
       "pv": 0
@@ -925,22 +925,22 @@
       "pv": 0
     },
     "Hugging Face": {
-      "pv": 0
+      "pv": 9
     },
     "英伟达": {
-      "pv": 0
+      "pv": 9
     },
     "华为": {
-      "pv": 7
+      "pv": 8
     },
     "小米": {
-      "pv": 7
+      "pv": 8
     },
     "竞争格局": {
-      "pv": 7
+      "pv": 8
     },
     "国产算力": {
-      "pv": 0
+      "pv": 8
     },
     "OpenClaw": {
       "pv": 0
@@ -949,13 +949,13 @@
       "pv": 0
     },
     "阿里": {
-      "pv": 0
+      "pv": 9
     },
     "AI战略": {
-      "pv": 0
+      "pv": 9
     },
     "资本开支": {
-      "pv": 0
+      "pv": 9
     },
     "FSD": {
       "pv": 0
@@ -964,16 +964,16 @@
       "pv": 0
     },
     "本地部署": {
-      "pv": 10
+      "pv": 9
     },
     "选型": {
-      "pv": 10
+      "pv": 23
     },
     "竞争": {
       "pv": 0
     },
     "生态": {
-      "pv": 0
+      "pv": 9
     },
     "大模型竞争": {
       "pv": 0
@@ -985,25 +985,25 @@
       "pv": 0
     },
     "CI/CD": {
-      "pv": 8
+      "pv": 9
     },
     "奥特曼": {
       "pv": 0
     },
     "监管": {
-      "pv": 9
+      "pv": 8
     },
     "无方向盘": {
-      "pv": 0
+      "pv": 8
     },
     "AI落地": {
-      "pv": 0
+      "pv": 9
     },
     "数据安全": {
-      "pv": 9
+      "pv": 0
     },
     "治理框架": {
-      "pv": 9
+      "pv": 0
     },
     "雷鸟": {
       "pv": 0
@@ -1012,16 +1012,16 @@
       "pv": 0
     },
     "Fable": {
-      "pv": 8
+      "pv": 0
     },
     "信息战": {
-      "pv": 0
+      "pv": 8
     },
     "AI治理": {
-      "pv": 0
+      "pv": 8
     },
     "虚假信息": {
-      "pv": 0
+      "pv": 8
     },
     "电池": {
       "pv": 0
@@ -1054,13 +1054,13 @@
       "pv": 0
     },
     "GPAI": {
-      "pv": 9
+      "pv": 10
     },
     "IPO": {
       "pv": 0
     },
     "估值": {
-      "pv": 0
+      "pv": 9
     },
     "Fable 5.1": {
       "pv": 0
@@ -1072,10 +1072,10 @@
       "pv": 0
     },
     "豆包": {
-      "pv": 0
+      "pv": 18
     },
     "二级市场": {
-      "pv": 0
+      "pv": 9
     },
     "定价": {
       "pv": 0
@@ -1087,10 +1087,10 @@
       "pv": 0
     },
     "AI手机": {
-      "pv": 0
+      "pv": 9
     },
     "终端生态": {
-      "pv": 0
+      "pv": 9
     },
     "语音识别": {
       "pv": 0
@@ -1099,28 +1099,28 @@
       "pv": 0
     },
     "Qwen": {
-      "pv": 0
+      "pv": 9
     },
     "iPhone 18": {
-      "pv": 10
+      "pv": 0
     },
     "SpaceX": {
       "pv": 0
     },
     "彩墨屏": {
-      "pv": 0
+      "pv": 10
     },
     "护眼": {
-      "pv": 0
+      "pv": 10
     },
     "小众手机": {
-      "pv": 0
+      "pv": 10
     },
     "硬件趋势": {
-      "pv": 0
+      "pv": 8
     },
     "智能硬件": {
-      "pv": 0
+      "pv": 9
     },
     "端到端": {
       "pv": 0
@@ -1138,13 +1138,13 @@
       "pv": 0
     },
     "垂直场景": {
-      "pv": 0
+      "pv": 9
     },
     "行业应用": {
-      "pv": 0
+      "pv": 9
     },
     "创业": {
-      "pv": 0
+      "pv": 9
     },
     "CES": {
       "pv": 0
@@ -1153,13 +1153,13 @@
       "pv": 0
     },
     "平头哥": {
-      "pv": 0
+      "pv": 9
     },
     "芯片": {
-      "pv": 0
+      "pv": 9
     },
     "记忆系统": {
-      "pv": 9
+      "pv": 0
     },
     "月之暗面": {
       "pv": 0
@@ -1171,16 +1171,16 @@
       "pv": 0
     },
     "投资": {
-      "pv": 9
+      "pv": 10
     },
     "AI生态": {
-      "pv": 9
+      "pv": 10
     },
     "资本战略": {
-      "pv": 9
+      "pv": 10
     },
     "竞争分析": {
-      "pv": 0
+      "pv": 8
     },
     "车载AI": {
       "pv": 0
@@ -1210,7 +1210,7 @@
       "pv": 0
     },
     "场景落地": {
-      "pv": 0
+      "pv": 9
     },
     "营销": {
       "pv": 0
@@ -1219,10 +1219,10 @@
       "pv": 0
     },
     "AI for Science": {
-      "pv": 11
+      "pv": 0
     },
     "财报": {
-      "pv": 0
+      "pv": 9
     },
     "电商AI": {
       "pv": 0
@@ -1237,28 +1237,28 @@
       "pv": 0
     },
     "Copilot": {
-      "pv": 0
+      "pv": 9
     },
     "关键信息基础设施": {
-      "pv": 0
+      "pv": 10
     },
     "版本迭代": {
-      "pv": 0
+      "pv": 8
     },
     "事件响应": {
-      "pv": 8
+      "pv": 0
     },
     "安全团队": {
-      "pv": 8
+      "pv": 0
     },
     "备案": {
       "pv": 0
     },
     "流量入口": {
-      "pv": 0
+      "pv": 9
     },
     "智能座舱": {
-      "pv": 9
+      "pv": 0
     },
     "认证标准": {
       "pv": 0
@@ -1276,10 +1276,10 @@
       "pv": 0
     },
     "边缘计算": {
-      "pv": 8
+      "pv": 30
     },
     "回源": {
-      "pv": 0
+      "pv": 10
     },
     "Netlify": {
       "pv": 0
@@ -1291,7 +1291,7 @@
       "pv": 0
     },
     "RAG": {
-      "pv": 8
+      "pv": 0
     },
     "Workers": {
       "pv": 0
@@ -1300,13 +1300,13 @@
       "pv": 0
     },
     "Schema迁移": {
-      "pv": 10
+      "pv": 0
     },
     "数据库": {
-      "pv": 10
+      "pv": 0
     },
     "发布流程": {
-      "pv": 10
+      "pv": 0
     },
     "零信任": {
       "pv": 0
@@ -1321,10 +1321,10 @@
       "pv": 0
     },
     "Cloudflare Workers": {
-      "pv": 9
+      "pv": 0
     },
     "架构选型": {
-      "pv": 9
+      "pv": 0
     },
     "依赖治理": {
       "pv": 0
@@ -1342,13 +1342,13 @@
       "pv": 0
     },
     "Vercel": {
-      "pv": 9
+      "pv": 0
     },
     "对象存储": {
-      "pv": 9
+      "pv": 0
     },
     "KV存储": {
-      "pv": 9
+      "pv": 0
     },
     "交互范式": {
       "pv": 0
@@ -1378,13 +1378,13 @@
       "pv": 0
     },
     "工程效能": {
-      "pv": 0
+      "pv": 9
     },
     "BGP": {
-      "pv": 8
+      "pv": 0
     },
     "负载均衡": {
-      "pv": 8
+      "pv": 0
     },
     "容器": {
       "pv": 0
@@ -1393,31 +1393,31 @@
       "pv": 0
     },
     "AI 编程": {
-      "pv": 10
+      "pv": 11
     },
     "低代码": {
-      "pv": 10
+      "pv": 11
     },
     "概念辨析": {
-      "pv": 10
+      "pv": 11
     },
     "Turborepo": {
-      "pv": 0
+      "pv": 9
     },
     "CI 优化": {
-      "pv": 0
+      "pv": 9
     },
     "构建管线": {
-      "pv": 11
+      "pv": 0
     },
     "静态托管": {
-      "pv": 11
+      "pv": 0
     },
     "调度": {
-      "pv": 0
+      "pv": 10
     },
     "性能优化": {
-      "pv": 0
+      "pv": 10
     },
     "编程入门": {
       "pv": 0
@@ -1438,49 +1438,49 @@
       "pv": 0
     },
     "知识工程": {
-      "pv": 8
+      "pv": 0
     },
     "ChatGPT": {
-      "pv": 8
+      "pv": 10
     },
     "知识库": {
-      "pv": 8
+      "pv": 0
     },
     "GPT-6.3": {
-      "pv": 0
+      "pv": 10
     },
     "API选型": {
-      "pv": 0
+      "pv": 10
     },
     "Claude Opus 5": {
       "pv": 0
     },
     "AI水文": {
-      "pv": 0
+      "pv": 9
     },
     "Ollama": {
-      "pv": 0
+      "pv": 9
     },
     "动态数组": {
-      "pv": 5
+      "pv": 0
     },
     "文件读写": {
-      "pv": 5
+      "pv": 0
     },
     "内存管理": {
-      "pv": 5
+      "pv": 0
     },
     "GPT-Live": {
-      "pv": 4
+      "pv": 5
     },
     "语音Agent": {
-      "pv": 4
+      "pv": 5
     },
     "API网关": {
-      "pv": 4
+      "pv": 0
     },
     "高可用": {
-      "pv": 4
+      "pv": 0
     },
     "服务账户": {
       "pv": 0
@@ -1531,7 +1531,7 @@
     {
       "slug": "%e5%81%a5%e5%ba%b7%e9%a5%ae%e9%a3%9f%ef%bc%9a%e9%80%82%e9%87%8f%e4%ba%ab%e5%8f%97%e7%be%8e%e5%91%b3%e9%a3%9f%e8%82%89",
       "title": "健康饮食：适量享受美味食肉",
-      "pv": 0,
+      "pv": 9,
       "category": "WordPress",
       "tags": [],
       "date": "2024-12-01"
@@ -1539,7 +1539,7 @@
     {
       "slug": "%e6%82%a8%e5%8f%aa%e6%83%b3%e5%b9%b2%e4%b8%80%e5%a4%a9%e7%9a%84%e5%b7%a5%e4%bd%9c%e6%98%af%e4%bb%80%e4%b9%88%ef%bc%9f",
       "title": "您只想干一天的工作是什么？",
-      "pv": 0,
+      "pv": 8,
       "category": "WordPress",
       "tags": [],
       "date": "2025-05-06"
@@ -1547,7 +1547,7 @@
     {
       "slug": "greasy-fork%ef%bc%9a%e5%9b%bd%e5%86%85%e8%ae%bf%e9%97%ae%e9%97%ae%e9%a2%98%e5%8f%8a%e8%a7%a3%e5%86%b3%e6%96%b9%e6%a1%88",
       "title": "Greasy Fork：国内访问问题及解决方案",
-      "pv": 0,
+      "pv": 7,
       "category": "WordPress",
       "tags": [],
       "date": "2025-02-09"
@@ -1563,7 +1563,7 @@
     {
       "slug": "%e6%95%b0%e5%ad%97%e9%b8%bf%e6%b2%9f%e7%9a%84%e6%bc%94%e5%8f%98%ef%bc%9a%e4%ba%92%e8%81%94%e7%bd%91%e6%99%ae%e5%8f%8a%e5%af%b9%e5%85%a8%e7%90%83%e7%a4%be%e4%bc%9a%e7%bb%8f%e6%b5%8e%e4%b8%8d%e5%b9%b3",
       "title": "数字鸿沟的演变：互联网普及对全球社会经济不平等的影响分析（第一版）",
-      "pv": 0,
+      "pv": 9,
       "category": "WordPress",
       "tags": [],
       "date": "2024-12-20"
@@ -1571,7 +1571,7 @@
     {
       "slug": "hello-world",
       "title": "世界，您好！",
-      "pv": 0,
+      "pv": 9,
       "category": "WordPress",
       "tags": [],
       "date": "2024-11-16"
@@ -1579,7 +1579,7 @@
     {
       "slug": "100",
       "title": "每日提示词-您迷信吗？",
-      "pv": 8,
+      "pv": 9,
       "category": "WordPress",
       "tags": [],
       "date": "2025-03-12"
@@ -1587,7 +1587,7 @@
     {
       "slug": "109",
       "title": "海滩或大山？ 您更喜欢哪个？ 为什么？",
-      "pv": 0,
+      "pv": 8,
       "category": "WordPress",
       "tags": [],
       "date": "2025-11-22"
@@ -1659,7 +1659,7 @@
     {
       "slug": "tencent-hunyuan-hy3-review",
       "title": "腾讯混元 HY3 评测：便宜不是护城河，DeepSeek V4 Flash 已经划出了斩杀线",
-      "pv": 0,
+      "pv": 17,
       "category": "技术评测",
       "tags": [
         "大语言模型",
@@ -1769,7 +1769,7 @@
     {
       "slug": "project-security-checklist",
       "title": "上线前必做：我的个人项目安全体检清单",
-      "pv": 8,
+      "pv": 9,
       "category": "技术教程",
       "tags": [
         "Web安全",
@@ -1784,7 +1784,7 @@
     {
       "slug": "blog-37-languages",
       "title": "给博客配了 37 种语言之后：多语言 SEO 的真实代价",
-      "pv": 0,
+      "pv": 10,
       "category": "技术随笔",
       "tags": [
         "SEO",
@@ -1848,7 +1848,7 @@
     {
       "slug": "qwen-kimi-deepseek-vs-overseas",
       "title": "国产旗舰横评：Qwen3 Max、Kimi K3、DeepSeek V4 离\"一线\"还有多远",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "通义千问",
@@ -1873,7 +1873,7 @@
     {
       "slug": "ai-pc-tofu-npu-reality",
       "title": "180 TOPS\"都花哪了？AI PC 算力过剩时代的灵魂拷问",
-      "pv": 0,
+      "pv": 8,
       "category": "数码硬件",
       "tags": [
         "NPU",
@@ -1885,7 +1885,7 @@
     {
       "slug": "ai-generated-code-supply-chain",
       "title": "AI 生成代码的供应链安全：谁来为\"幻觉代码\"负责",
-      "pv": 8,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "AI编程",
@@ -1897,7 +1897,7 @@
     {
       "slug": "ai-search-2026-evolution",
       "title": "AI 搜索的 2026：当\"搜索\"从链接分发变成答案生成，流量逻辑被改写",
-      "pv": 0,
+      "pv": 9,
       "category": "互联网趋势",
       "tags": [
         "Perplexity",
@@ -1909,7 +1909,7 @@
     {
       "slug": "edge-ai-chip-quad-battle",
       "title": "端侧 AI 芯片四方混战：骁龙、天玑、酷睿与苹果的算力暗战",
-      "pv": 0,
+      "pv": 9,
       "category": "半导体",
       "tags": [
         "骁龙",
@@ -1933,7 +1933,7 @@
     {
       "slug": "llm-api-price-war-round3",
       "title": "大模型 API 价格战打到第三年：便宜之外还剩下什么",
-      "pv": 8,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "API价格",
@@ -1982,7 +1982,7 @@
     {
       "slug": "gpu-cloud-price-war",
       "title": "GPU 云价格战与算力过剩：AI 基础设施从\"卖方市场\"转向\"买方市场",
-      "pv": 0,
+      "pv": 8,
       "category": "云计算",
       "tags": [
         "算力",
@@ -1994,7 +1994,7 @@
     {
       "slug": "nvidia-rubin-before-launch",
       "title": "NVIDIA Rubin 量产前夜：架构换代背后的客户账",
-      "pv": 0,
+      "pv": 9,
       "category": "半导体",
       "tags": [
         "Rubin",
@@ -2042,7 +2042,7 @@
     {
       "slug": "ai-coding-jobs-reality",
       "title": "AI 会淘汰初级程序员吗\"：一个不那么焦虑的回答",
-      "pv": 0,
+      "pv": 9,
       "category": "开发者生态",
       "tags": [
         "程序员职业",
@@ -2102,7 +2102,7 @@
     {
       "slug": "apple-foldable-iphone-analysis",
       "title": "折叠屏 iPhone：苹果为什么必须做，以及它面对的难题",
-      "pv": 8,
+      "pv": 0,
       "category": "数码硬件",
       "tags": [
         "折叠屏",
@@ -2126,7 +2126,7 @@
     {
       "slug": "domestic-ai-chip-share-rising",
       "title": "国产 AI 加速卡份额超四成：昇腾生态的起飞与隐忧",
-      "pv": 0,
+      "pv": 8,
       "category": "半导体",
       "tags": [
         "昇腾",
@@ -2150,7 +2150,7 @@
     {
       "slug": "humanoid-robot-funding-reality",
       "title": "人形机器人融资热下的冷静账：数百亿资金在赌什么",
-      "pv": 0,
+      "pv": 7,
       "category": "机器人",
       "tags": [
         "融资",
@@ -2198,7 +2198,7 @@
     {
       "slug": "openai-codex-trust-crisis",
       "title": "OpenAI Codex 的\"计费信任危机\"：当 AI 编程开始偷偷烧钱",
-      "pv": 8,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "Codex",
@@ -2210,7 +2210,7 @@
     {
       "slug": "gpt-6-astra-analysis",
       "title": "GPT-6 Astra 发布：当 OpenAI 把\"智能上限\"写进名字",
-      "pv": 9,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "OpenAI",
@@ -2222,7 +2222,7 @@
     {
       "slug": "ai-content-labeling-deepfake-era",
       "title": "AI 生成内容标识\"进入深水区：内容水印、溯源与深度伪造的攻防",
-      "pv": 8,
+      "pv": 0,
       "category": "AI监管",
       "tags": [
         "深度伪造",
@@ -2234,7 +2234,7 @@
     {
       "slug": "memory-storage-supercycle-2026",
       "title": "存储的\"超级周期\"：HBM 与 AI 之外，内存厂商才是最大赢家？",
-      "pv": 8,
+      "pv": 9,
       "category": "半导体",
       "tags": [
         "HBM",
@@ -2246,7 +2246,7 @@
     {
       "slug": "amd-mi450-power-war",
       "title": "AMD MI450 逼宫：AI 芯片的竞争从\"拼算力\"转向\"拼功耗",
-      "pv": 0,
+      "pv": 8,
       "category": "半导体",
       "tags": [
         "MI450",
@@ -2258,7 +2258,7 @@
     {
       "slug": "eu-ai-act-full-enforcement",
       "title": "EU AI Act 全面落地：全球最严 AI 监管进入执行期，出海者准备好了吗",
-      "pv": 9,
+      "pv": 0,
       "category": "AI监管",
       "tags": [
         "AI监管",
@@ -2282,7 +2282,7 @@
     {
       "slug": "robotaxi-duel-baidu-waymo",
       "title": "Robotaxi 双雄对决：萝卜快跑与 Waymo 的全球棋局",
-      "pv": 0,
+      "pv": 9,
       "category": "自动驾驶",
       "tags": [
         "Waymo",
@@ -2354,7 +2354,7 @@
     {
       "slug": "apple-drops-standard-iphone18",
       "title": "苹果要砍掉标准版 iPhone 18？产品矩阵重构背后的三个信号",
-      "pv": 9,
+      "pv": 0,
       "category": "数码硬件",
       "tags": [
         "iPhone18",
@@ -2414,7 +2414,7 @@
     {
       "slug": "ternus-first-keynote",
       "title": "特努斯时代的首秀：库克之后苹果第一场发布会赌什么",
-      "pv": 0,
+      "pv": 8,
       "category": "数码硬件",
       "tags": [
         "iPhone",
@@ -2439,7 +2439,7 @@
     {
       "slug": "agent-eval-methodology",
       "title": "怎么评估一个 Agent 真的能用",
-      "pv": 0,
+      "pv": 8,
       "category": "开发者生态",
       "tags": [
         "评测",
@@ -2451,7 +2451,7 @@
     {
       "slug": "huawei-connect-2026-preview",
       "title": "华为全联接大会前瞻：昇腾 950 放量元年",
-      "pv": 8,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "昇腾",
@@ -2463,7 +2463,7 @@
     {
       "slug": "maicode-vs-others",
       "title": "微软 MAI-Code vs 各家代码模型：平台级战争",
-      "pv": 0,
+      "pv": 7,
       "category": "开发者生态",
       "tags": [
         "MAI-Code",
@@ -2475,7 +2475,7 @@
     {
       "slug": "coding-agent-production-year",
       "title": "AI 编程进生产：51% 代码由 AI 生成之后",
-      "pv": 7,
+      "pv": 8,
       "category": "开发者生态",
       "tags": [
         "代码质量",
@@ -2487,7 +2487,7 @@
     {
       "slug": "gpt6-computer-use-agent",
       "title": "当 GPT-6 学会替你操作电脑：OS 级 Agent 的机会与风险",
-      "pv": 0,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "Agent",
@@ -2499,7 +2499,7 @@
     {
       "slug": "iphone-old-model-buying",
       "title": "新机潮前怎么买旧机：2026 下半购机建议",
-      "pv": 0,
+      "pv": 8,
       "category": "数码硬件",
       "tags": [
         "iPhone",
@@ -2547,7 +2547,7 @@
     {
       "slug": "ai-phone-2026-meaning",
       "title": "2026 的\"AI 手机\"到底指什么",
-      "pv": 10,
+      "pv": 11,
       "category": "数码硬件",
       "tags": [
         "端侧AI",
@@ -2583,7 +2583,7 @@
     {
       "slug": "ai-team-manager-role",
       "title": "从写代码到管 AI 团队：开发者角色迁移",
-      "pv": 8,
+      "pv": 9,
       "category": "开发者生态",
       "tags": [
         "职业发展",
@@ -2643,7 +2643,7 @@
     {
       "slug": "autonomous-workflow-audit",
       "title": "自动化工作流的审计与可回滚设计",
-      "pv": 0,
+      "pv": 11,
       "category": "人工智能",
       "tags": [
         "自动化",
@@ -2655,7 +2655,7 @@
     {
       "slug": "kuaishou-split-kling",
       "title": "快手分拆可灵：视频生成公司的资本故事",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "可灵",
@@ -2667,7 +2667,7 @@
     {
       "slug": "gpt6-astra-agiclaim-debate",
       "title": "GPT-6 Astra 的\"AGI 时刻\"：99.9% 与 62.7% 为何争议不断",
-      "pv": 9,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "GPT-6",
@@ -2703,7 +2703,7 @@
     {
       "slug": "browser-agent-architecture",
       "title": "浏览器 Agent 的技术栈拆解",
-      "pv": 8,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "浏览器自动化",
@@ -2715,7 +2715,7 @@
     {
       "slug": "household-robot-reality",
       "title": "家用机器人为什么还差一口气",
-      "pv": 9,
+      "pv": 0,
       "category": "机器人",
       "tags": [
         "人形机器人",
@@ -2727,7 +2727,7 @@
     {
       "slug": "bezel-less-tecno-concept",
       "title": "TECNO 无边框概念机：全面屏的下一站",
-      "pv": 9,
+      "pv": 0,
       "category": "数码硬件",
       "tags": [
         "无边框",
@@ -2739,7 +2739,7 @@
     {
       "slug": "foldable-ultra-price-war",
       "title": "折叠屏 Ultra 化：万元机的新战线",
-      "pv": 0,
+      "pv": 9,
       "category": "数码硬件",
       "tags": [
         "Ultra",
@@ -2763,7 +2763,7 @@
     {
       "slug": "china-l4-cities-2026",
       "title": "中国 L4 城市运营版图：武汉之后谁接棒",
-      "pv": 8,
+      "pv": 9,
       "category": "智能汽车",
       "tags": [
         "L4",
@@ -2799,7 +2799,7 @@
     {
       "slug": "september-phone-wars-2026",
       "title": "2026 年 9 月：史上最卷的新机发布月",
-      "pv": 9,
+      "pv": 10,
       "category": "数码硬件",
       "tags": [
         "新品发布",
@@ -2823,7 +2823,7 @@
     {
       "slug": "tabldm-xiaomi-model",
       "title": "小米开源表格大模型 Xiaomi-TabLDM：被忽视的基础设施",
-      "pv": 10,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "表格模型",
@@ -2859,7 +2859,7 @@
     {
       "slug": "google-cloud-80-percent",
       "title": "云业务增速分化：谷歌云 80% 与国内云 45%",
-      "pv": 0,
+      "pv": 7,
       "category": "人工智能",
       "tags": [
         "谷歌云",
@@ -2871,7 +2871,7 @@
     {
       "slug": "mate-xt2-harmonyos7-preview",
       "title": "华为 Mate XT2 与 HarmonyOS 7 前瞻",
-      "pv": 0,
+      "pv": 9,
       "category": "数码硬件",
       "tags": [
         "折叠屏",
@@ -2907,7 +2907,7 @@
     {
       "slug": "qwen-office-first-month",
       "title": "千问办公首月 3000 万用户：企业级 Agent 的排头兵",
-      "pv": 9,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "千问办公",
@@ -2919,7 +2919,7 @@
     {
       "slug": "phone-battery-silicon",
       "title": "硅负极电池普及：续航焦虑缓解了吗",
-      "pv": 0,
+      "pv": 8,
       "category": "数码硬件",
       "tags": [
         "硅负极",
@@ -2955,7 +2955,7 @@
     {
       "slug": "open-source-license-ai-storm",
       "title": "AI 开源许可证暗战：权重、数据与衍生品",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "AI模型",
@@ -2967,7 +2967,7 @@
     {
       "slug": "super-release-week-review",
       "title": "超级发布周复盘：9 月 1-5 日改变了什么",
-      "pv": 0,
+      "pv": 8,
       "category": "人工智能",
       "tags": [
         "GPT-6",
@@ -2979,7 +2979,7 @@
     {
       "slug": "anthropic-150b-credit-line",
       "title": "Anthropic 150 亿美元信贷：IPO 前夜的算力豪赌",
-      "pv": 8,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "融资",
@@ -3015,7 +3015,7 @@
     {
       "slug": "xiaomi-mimo-closed-loop",
       "title": "小米 MiMo Code 任务闭环：终端 AI 编程的下半场",
-      "pv": 8,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "AI编程",
@@ -3039,7 +3039,7 @@
     {
       "slug": "robotaxi-unit-economics",
       "title": "Robotaxi 单车经济模型拆解",
-      "pv": 0,
+      "pv": 9,
       "category": "智能汽车",
       "tags": [
         "商业模型",
@@ -3051,7 +3051,7 @@
     {
       "slug": "cybercab-safety-first-week",
       "title": "Cybercab 上路第一周的争议：让行、翻车与接管",
-      "pv": 9,
+      "pv": 0,
       "category": "智能汽车",
       "tags": [
         "Cybercab",
@@ -3075,7 +3075,7 @@
     {
       "slug": "us-ai-outage-lessons",
       "title": "三大 AI 服务集体宕机四小时：集中化的代价",
-      "pv": 0,
+      "pv": 7,
       "category": "人工智能",
       "tags": [
         "宕机",
@@ -3087,7 +3087,7 @@
     {
       "slug": "dimensity-x-surge-o3-qualcomm",
       "title": "骁龙/天玑/玄戒同台：SoC 三强格局",
-      "pv": 9,
+      "pv": 0,
       "category": "数码硬件",
       "tags": [
         "骁龙",
@@ -3099,7 +3099,7 @@
     {
       "slug": "glm-53-flash-domestic-cards",
       "title": "GLM-5.3 Flash 与 10 万张国产卡：智谱的算力宣言",
-      "pv": 0,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "GLM",
@@ -3123,7 +3123,7 @@
     {
       "slug": "roborock-pool-robot",
       "title": "石头科技无缆泳池机器人：清洁电器的边界扩张",
-      "pv": 0,
+      "pv": 10,
       "category": "数码硬件",
       "tags": [
         "泳池机器人",
@@ -3147,7 +3147,7 @@
     {
       "slug": "vla-model-robot-brain",
       "title": "VLA 上车：机器人大脑的统一架构趋势",
-      "pv": 0,
+      "pv": 9,
       "category": "机器人",
       "tags": [
         "机器人",
@@ -3159,7 +3159,7 @@
     {
       "slug": "kling-national-fund-1-4b",
       "title": "国家基金 14 亿入局可灵：子公司估值逼近母公司",
-      "pv": 0,
+      "pv": 8,
       "category": "人工智能",
       "tags": [
         "快手",
@@ -3171,7 +3171,7 @@
     {
       "slug": "changxin-lpddr5x-memory",
       "title": "长鑫 LPDDR5X 上手机：存储国产化的一小步",
-      "pv": 0,
+      "pv": 9,
       "category": "数码硬件",
       "tags": [
         "LPDDR5X",
@@ -3207,7 +3207,7 @@
     {
       "slug": "ai-pc-ifa-nvidia",
       "title": "联想把千亿参数装进 AI PC：端侧算力的新高度",
-      "pv": 0,
+      "pv": 10,
       "category": "数码硬件",
       "tags": [
         "联想",
@@ -3219,7 +3219,7 @@
     {
       "slug": "xpeng-robot-900m",
       "title": "小鹏机器人 9 亿美元融资：车企造人的新范式",
-      "pv": 0,
+      "pv": 9,
       "category": "机器人",
       "tags": [
         "人形机器人",
@@ -3267,7 +3267,7 @@
     {
       "slug": "open-source-closed-source-shift",
       "title": "NVIDIA 买下 Hugging Face 后，开源模型格局会怎样",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "Hugging Face",
@@ -3279,7 +3279,7 @@
     {
       "slug": "72hour-flagship-triple-threat",
       "title": "华为小米苹果 72 小时同台：国产厂商不再避让",
-      "pv": 7,
+      "pv": 8,
       "category": "数码硬件",
       "tags": [
         "华为",
@@ -3292,7 +3292,7 @@
     {
       "slug": "paradigm-intelligence-ascend-950",
       "title": "范式智能 10 亿采购昇腾 950：国产算力的大单信号",
-      "pv": 0,
+      "pv": 8,
       "category": "人工智能",
       "tags": [
         "国产算力",
@@ -3316,7 +3316,7 @@
     {
       "slug": "baidu-alibaba-tencent-ai-race",
       "title": "字节、阿里、腾讯 AI 军备竞赛的三种姿势",
-      "pv": 0,
+      "pv": 9,
       "category": "互联网商业",
       "tags": [
         "阿里",
@@ -3341,7 +3341,7 @@
     {
       "slug": "local-model-deployment-guide-2026",
       "title": "2026 下半年自部署开源模型选型指南",
-      "pv": 10,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "本地部署",
@@ -3389,7 +3389,7 @@
     {
       "slug": "prompt-injection-cicd",
       "title": "别让恶意 Prompt 进入你的 CI：供应链防线",
-      "pv": 8,
+      "pv": 9,
       "category": "开发者生态",
       "tags": [
         "提示注入",
@@ -3413,7 +3413,7 @@
     {
       "slug": "l4-no-steering-wheel-regulation",
       "title": "没有方向盘的车如何监管",
-      "pv": 0,
+      "pv": 8,
       "category": "智能汽车",
       "tags": [
         "监管",
@@ -3437,7 +3437,7 @@
     {
       "slug": "agent-economy-enterprise",
       "title": "Agent 经济落地企业：从 Demo 到发薪的最后一公里",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "企业应用",
@@ -3449,7 +3449,7 @@
     {
       "slug": "china-ai-policy-one-law-two-regs",
       "title": "一法两规三计划：读懂中国 AI 治理框架",
-      "pv": 9,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "监管",
@@ -3473,7 +3473,7 @@
     {
       "slug": "anthropic-fable51-economics",
       "title": "Anthropic 的性价比转向：Fable 5.1 不只是更强，而是更会算账",
-      "pv": 8,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "Claude",
@@ -3485,7 +3485,7 @@
     {
       "slug": "deepfake-election-defense",
       "title": "深度伪造与信息战：2026 的治理考题",
-      "pv": 0,
+      "pv": 8,
       "category": "人工智能",
       "tags": [
         "信息战",
@@ -3568,7 +3568,7 @@
     {
       "slug": "eu-ai-act-gpai-summer",
       "title": "欧盟 GPAI 义务进入执行期：出海企业 checklist",
-      "pv": 9,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "GPAI",
@@ -3628,7 +3628,7 @@
     {
       "slug": "bytedance-doubao-share-price",
       "title": "字节\"豆包股\"估值重估：二级市场的 AI 溢价",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "豆包",
@@ -3664,7 +3664,7 @@
     {
       "slug": "doubao-phone-nubia",
       "title": "豆包手机获入网许可：字节把 AI 塞进终端的野望",
-      "pv": 0,
+      "pv": 9,
       "category": "数码硬件",
       "tags": [
         "豆包",
@@ -3688,7 +3688,7 @@
     {
       "slug": "open-source-llm-china-2026",
       "title": "国产开源模型全景：谁能接住\"开源+便宜\"的接力棒",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "Qwen",
@@ -3701,7 +3701,7 @@
     {
       "slug": "iphone-18-series-rumor",
       "title": "iPhone 18 系列看点：Pro/Ultra 与首款折叠",
-      "pv": 10,
+      "pv": 0,
       "category": "数码硬件",
       "tags": [
         "iPhone",
@@ -3725,7 +3725,7 @@
     {
       "slug": "e-ink-color-display",
       "title": "彩墨屏手机回潮：护眼叙事的第二春",
-      "pv": 0,
+      "pv": 10,
       "category": "数码硬件",
       "tags": [
         "彩墨屏",
@@ -3737,7 +3737,7 @@
     {
       "slug": "gemini-38-flash-cyber",
       "title": "Gemini 3.8 Flash Cyber：谷歌把\"网络安全\"做成了模型品类",
-      "pv": 7,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "Gemini",
@@ -3749,7 +3749,7 @@
     {
       "slug": "ai-glasses-mainstream-year",
       "title": "AI 眼镜进入主流化前夜？",
-      "pv": 0,
+      "pv": 8,
       "category": "数码硬件",
       "tags": [
         "智能穿戴",
@@ -3760,7 +3760,7 @@
     {
       "slug": "ifa-2026-ai-from-gen-to-exec",
       "title": "IFA 2026 观察：AI 从生成走向执行",
-      "pv": 0,
+      "pv": 9,
       "category": "数码硬件",
       "tags": [
         "AI",
@@ -3796,7 +3796,7 @@
     {
       "slug": "vertical-agent-bubble",
       "title": "垂直 Agent 的泡沫与真金",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "垂直场景",
@@ -3820,7 +3820,7 @@
     {
       "slug": "alibaba-cloud-ai-restructure",
       "title": "阿里云与平头哥合体：AI 云与算力分部的 45% 增长",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "平头哥",
@@ -3832,7 +3832,7 @@
     {
       "slug": "model-cyber-security-rating",
       "title": "关键\"级安全评级落地：模型安全如何被量化",
-      "pv": 9,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "模型评测",
@@ -3844,7 +3844,7 @@
     {
       "slug": "agent-memory-design",
       "title": "Agent 记忆设计入门：缓存、档案与遗忘",
-      "pv": 9,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "记忆系统",
@@ -3892,7 +3892,7 @@
     {
       "slug": "nvidia-100b-invest-portfolio",
       "title": "NVIDIA 两年千亿美元投资组合盘点",
-      "pv": 9,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "投资",
@@ -3904,7 +3904,7 @@
     {
       "slug": "deepseek-wait-whats-next",
       "title": "各家都在发 Flash，DeepSeek 下一步该打什么牌",
-      "pv": 0,
+      "pv": 8,
       "category": "人工智能",
       "tags": [
         "大模型",
@@ -3916,7 +3916,7 @@
     {
       "slug": "copilot-vs-claude-code-vs-codex",
       "title": "三足鼎立：Copilot、Claude Code、Codex 该选谁",
-      "pv": 0,
+      "pv": 23,
       "category": "开发者生态",
       "tags": [
         "Claude Code",
@@ -4001,7 +4001,7 @@
     {
       "slug": "embodied-ai-scene-selection",
       "title": "人形机器人先落地哪个场景最现实",
-      "pv": 0,
+      "pv": 9,
       "category": "机器人",
       "tags": [
         "商业化",
@@ -4037,7 +4037,7 @@
     {
       "slug": "frontiermath-erdos-five-problems",
       "title": "FrontierMath Erdős 五题全解：数学是模型最后的护城河吗",
-      "pv": 11,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "GPT-6",
@@ -4049,7 +4049,7 @@
     {
       "slug": "china-cloud-ai-484-billion",
       "title": "阿里\"AI 云与算力\"分部收入 484 亿：一次组织与叙事的双重手术",
-      "pv": 0,
+      "pv": 9,
       "category": "云计算",
       "tags": [
         "财报",
@@ -4085,7 +4085,7 @@
     {
       "slug": "microsoft-mai-code-model",
       "title": "微软的 MAI 代码模型：Copilot 也要换\"自研大脑",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "Copilot",
@@ -4097,7 +4097,7 @@
     {
       "slug": "critical-ai-infrastructure-risk",
       "title": "AI 基础设施安全：从集体宕机到关键信息保护",
-      "pv": 0,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "宕机",
@@ -4109,7 +4109,7 @@
     {
       "slug": "model-release-cadence",
       "title": "从季度更新到周更：模型发布节奏的军备竞赛",
-      "pv": 0,
+      "pv": 8,
       "category": "人工智能",
       "tags": [
         "行业观察",
@@ -4132,7 +4132,7 @@
     {
       "slug": "ai-security-incident-response",
       "title": "AI 安全事件响应：企业该建什么团队",
-      "pv": 8,
+      "pv": 0,
       "category": "人工智能",
       "tags": [
         "事件响应",
@@ -4156,7 +4156,7 @@
     {
       "slug": "ai-search-agent-2026",
       "title": "AI 搜索正在变成 Agent 的默认入口",
-      "pv": 0,
+      "pv": 9,
       "category": "人工智能",
       "tags": [
         "Agent",
@@ -4168,7 +4168,7 @@
     {
       "slug": "ev-chips-domestic-breakthrough",
       "title": "国产车载芯片自主可控突破",
-      "pv": 9,
+      "pv": 0,
       "category": "智能汽车",
       "tags": [
         "国产芯片",
@@ -4228,7 +4228,7 @@
     {
       "slug": "cf-edge-regional-routing-architecture",
       "title": "在边缘做区域化路由：数据驻留与合规的架构落地",
-      "pv": 0,
+      "pv": 10,
       "category": "云计算",
       "tags": [
         "数据合规",
@@ -4240,7 +4240,7 @@
     {
       "slug": "cf-edge-multicloud-topology",
       "title": "多云边缘拓扑：让 Cloudflare 与非 Cloudflare 后端共存",
-      "pv": 0,
+      "pv": 10,
       "category": "云计算",
       "tags": [
         "边缘计算",
@@ -4277,7 +4277,7 @@
     {
       "slug": "cf-d1-sqlite-schema-migration",
       "title": "边缘 SQLite 的 Schema 迁移：把 DDL 当作可回滚的发布流程",
-      "pv": 10,
+      "pv": 0,
       "category": "云计算",
       "tags": [
         "Schema迁移",
@@ -4325,7 +4325,7 @@
     {
       "slug": "cf-pages-vs-workers-static",
       "title": "Pages 与 Workers 的边界在哪里：静态托管选型的技术判断",
-      "pv": 9,
+      "pv": 0,
       "category": "云计算",
       "tags": [
         "Cloudflare Workers",
@@ -4372,7 +4372,7 @@
     {
       "slug": "vc-blob-kv-edge-config-selection",
       "title": "Blob、KV 与 Edge Config 的选型对比：三种\"边缘存储\"到底该用在哪儿",
-      "pv": 9,
+      "pv": 0,
       "category": "云计算",
       "tags": [
         "对象存储",
@@ -4442,7 +4442,7 @@
     {
       "slug": "cf-edge-anycast-routing-tradeoffs",
       "title": "Anycast 的代价：全球负载均衡为什么不能只看\"最近",
-      "pv": 8,
+      "pv": 0,
       "category": "云计算",
       "tags": [
         "BGP",
@@ -4466,7 +4466,7 @@
     {
       "slug": "vibe-probe-definition",
       "title": "Vibe Coding 到底是什么：一次概念澄清",
-      "pv": 10,
+      "pv": 11,
       "category": "开发者生态",
       "tags": [
         "AI 编程",
@@ -4478,7 +4478,7 @@
     {
       "slug": "vc-monorepo-remote-cache-ops",
       "title": "Turborepo 远程缓存落地的三个硬问题：隔离、命中率与命中失败",
-      "pv": 0,
+      "pv": 9,
       "category": "云计算",
       "tags": [
         "Turborepo",
@@ -4490,7 +4490,7 @@
     {
       "slug": "cf-pages-build-pipeline-anatomy",
       "title": "Cloudflare Pages 构建管线解剖：从 Git 提交到全球边缘的完整链路",
-      "pv": 11,
+      "pv": 0,
       "category": "云计算",
       "tags": [
         "构建管线",
@@ -4501,7 +4501,7 @@
     {
       "slug": "cf-edge-cold-start-scheduling",
       "title": "边缘冷启动与调度：为什么\"无服务器\"也会慢",
-      "pv": 0,
+      "pv": 10,
       "category": "云计算",
       "tags": [
         "调度",
@@ -4538,7 +4538,7 @@
     {
       "slug": "chatgpt-agent-knowledge-engineering",
       "title": "ChatGPT + Agent + 知识工程：把团队知识库喂给 AI 的可执行方案",
-      "pv": 8,
+      "pv": 0,
       "category": "开发者生态",
       "tags": [
         "知识工程",
@@ -4551,7 +4551,7 @@
     {
       "slug": "gpt-6-3-astra-review",
       "title": "GPT-6.3 Astra 正式发布：原生音视频、24 小时 Persistent 模式，到底值不值得换",
-      "pv": 0,
+      "pv": 10,
       "category": "人工智能",
       "tags": [
         "OpenAI",
@@ -4577,7 +4577,7 @@
     {
       "slug": "csdn-ai-water-posts-local-llm",
       "title": "拆解 CSDN 的 AI 水文套路，再给你一套真能跑的本地大模型方案",
-      "pv": 0,
+      "pv": 9,
       "category": "技术随笔",
       "tags": [
         "AI水文",
@@ -4590,7 +4590,7 @@
     {
       "slug": "c-dynamic-array-file-io-tutorial",
       "title": "C 语言进阶：自己实现动态数组，并把数据存进文件",
-      "pv": 5,
+      "pv": 0,
       "category": "技术教程",
       "tags": [
         "动态数组",
@@ -4602,7 +4602,7 @@
     {
       "slug": "gpt-live-1-2-full-duplex-video-guide",
       "title": "GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入",
-      "pv": 4,
+      "pv": 5,
       "category": "AI大模型",
       "tags": [
         "GPT-Live",
@@ -4614,7 +4614,7 @@
     {
       "slug": "llm-api-gateway-rate-limit-retry",
       "title": "LLM API 网关实战：限流、重试与熔断，三个不做就等着半夜报警的设计",
-      "pv": 4,
+      "pv": 0,
       "category": "服务器运维",
       "tags": [
         "API网关",
