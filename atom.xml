@@ -11,7 +11,65 @@
   <rights>All rights reserved 2026, mc-yzy15</rights>
   <subtitle>技术教程 | 编程经验 | 学习笔记</subtitle>
   <title>Yzy15's Blog - 技术分享与生活记录</title>
-  <updated>2026-12-28T22:49:30.230Z</updated>
+  <updated>2026-12-30T03:50:55.831Z</updated>
+  <entry>
+    <author>
+      <name>mc-yzy15</name>
+    </author>
+    <category term="编程教程" scheme="https://blogs.yzy15.dpdns.org/categories/%E7%BC%96%E7%A8%8B%E6%95%99%E7%A8%8B/"/>
+    <category term="超时" scheme="https://blogs.yzy15.dpdns.org/tags/%E8%B6%85%E6%97%B6/"/>
+    <category term="Python" scheme="https://blogs.yzy15.dpdns.org/tags/Python/"/>
+    <category term="asyncio" scheme="https://blogs.yzy15.dpdns.org/tags/asyncio/"/>
+    <category term="异步编程" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%BC%82%E6%AD%A5%E7%BC%96%E7%A8%8B/"/>
+    <content>
+      <![CDATA[<p>异步代码里最容易写错的不是并发本身，而是取消：请求超时了，任务真的停了吗？资源释放了吗？异常被谁吞了？这篇用 Python 3.11 引入的 <code>asyncio.timeout</code> 把这件事讲清楚，代码在 Python 3.12 上实测通过。</p><h2 id="timeout-上下文：超时即取消"><a href="#timeout-上下文：超时即取消" class="headerlink" title="timeout 上下文：超时即取消"></a>timeout 上下文：超时即取消</h2><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">slow</span>(<span class="params">name, delay</span>):</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">await</span> asyncio.sleep(delay)</span><br><span class="line">        <span class="keyword">return</span> name</span><br><span class="line">    <span class="keyword">except</span> asyncio.CancelledError:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name&#125;</span> cancelled, cleaning up&quot;</span>)</span><br><span class="line">        <span class="keyword">raise</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">async</span> <span class="keyword">with</span> asyncio.timeout(<span class="number">0.2</span>):</span><br><span class="line">            <span class="built_in">print</span>(<span class="keyword">await</span> slow(<span class="string">&quot;job&quot;</span>, <span class="number">1</span>))</span><br><span class="line">    <span class="keyword">except</span> TimeoutError:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;timed out&quot;</span>)</span><br><span class="line">    results = <span class="keyword">await</span> asyncio.gather(slow(<span class="string">&quot;a&quot;</span>, <span class="number">0.05</span>), slow(<span class="string">&quot;b&quot;</span>, <span class="number">0.1</span>))</span><br><span class="line">    <span class="built_in">print</span>(results)</span><br><span class="line"></span><br><span class="line">asyncio.run(main())</span><br></pre></td></tr></table></figure><p>输出是：</p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">job cancelled, cleaning up</span><br><span class="line">timed out</span><br><span class="line">[&#x27;a&#x27;, &#x27;b&#x27;]</span><br></pre></td></tr></table></figure><p>机制上，<code>asyncio.timeout</code> 到期时取消当前任务，<code>slow</code> 里的 <code>await</code> 抛出 <code>CancelledError</code>，清理逻辑执行后重新抛出，timeout 上下文把这个取消转换成 <code>TimeoutError</code> 给外层。相比老式的 <code>asyncio.wait_for</code>，上下文写法能包住一整段逻辑而不是单个协程，超时范围更明确。</p><h2 id="坑一：吞掉-CancelledError"><a href="#坑一：吞掉-CancelledError" class="headerlink" title="坑一：吞掉 CancelledError"></a>坑一：吞掉 CancelledError</h2><p>在 <code>except CancelledError</code> 里做清理是对的，但清理完必须 <code>raise</code>。如果把异常吞掉、正常返回，取消机制就被破坏了：timeout 以为任务还在跑，外层迟迟收不到 <code>TimeoutError</code>，甚至整个事件循环的关闭流程都会被拖住。记住一条规则：捕获 <code>CancelledError</code> 只为了清理，清理完永远往外抛。</p><p>还有一个隐蔽版本：用裸 <code>except Exception</code> 包住 await。Python 3.8 起 <code>CancelledError</code> 继承自 <code>Exception</code>，所以宽泛的异常捕获会顺手把取消也吞了。写重试逻辑时要么排除 <code>CancelledError</code>，要么先单独捕获再抛出。</p><h2 id="坑二：取消是协作式的"><a href="#坑二：取消是协作式的" class="headerlink" title="坑二：取消是协作式的"></a>坑二：取消是协作式的</h2><p>取消不是强杀。任务只在下一个 <code>await</code> 点收到 <code>CancelledError</code>；如果协程里有一段长时间的同步计算，或者调用了阻塞的同步 IO，取消信号就一直挂着，超时形同虚设。CPU 密集活儿应该丢到 <code>asyncio.to_thread</code> 或进程池，阻塞调用同理。判断标准很简单：一段代码如果几百毫秒内没有 await，它就不该直接写在协程里。</p><h2 id="坑三：gather-的取消传播"><a href="#坑三：gather-的取消传播" class="headerlink" title="坑三：gather 的取消传播"></a>坑三：gather 的取消传播</h2><p><code>asyncio.gather</code> 默认 <code>return_exceptions=False</code>：任何一个子任务抛异常，gather 立刻把异常抛给调用方，但其他子任务并不会被自动取消，它们还在后台继续跑，可能继续写数据库、发请求，而调用方以为已经失败结束了。需要“一个失败全部停”的语义时，Python 3.11 的 <code>asyncio.TaskGroup</code> 是更好的选择：任一任务失败，其余任务会被取消并等待收尾，异常以 ExceptionGroup 形式汇总。反过来，如果每个子任务的结果都要、失败也要单独记录，就给 gather 传 <code>return_exceptions=True</code>，然后逐个检查结果里是不是异常实例。</p><h2 id="超时数值怎么定"><a href="#超时数值怎么定" class="headerlink" title="超时数值怎么定"></a>超时数值怎么定</h2><p>给每一次外部调用设超时，而不是给整段业务设一个大超时。单次 HTTP 请求、单次数据库查询各自有上限，故障定位才精确；整段业务的 deadline 再在外层包一层 <code>asyncio.timeout</code> 兜底。没有超时的 await 是异步系统里最常见的假死来源：连接半开、上游不回包，任务就永远挂在那里，连接池被一点点耗尽。</p><p>取消语义搞对了，异步代码的故障模式就从“莫名卡死”变成“明确超时、干净退出”，这是两种完全不同的运维体验。</p><h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul><li><a href="https://blogs.yzy15.dpdns.org/c-ring-buffer-implementation-tutorial/">C 语言实现环形缓冲区</a></li><li><a href="https://blogs.yzy15.dpdns.org/llm-prompt-cache-prefix-design/">LLM 前缀缓存实战</a></li></ul>]]>
+    </content>
+    <id>https://blogs.yzy15.dpdns.org/python-asyncio-timeout-cancellation-tutorial/</id>
+    <link href="https://blogs.yzy15.dpdns.org/python-asyncio-timeout-cancellation-tutorial/"/>
+    <published>2026-12-30T12:15:00.000Z</published>
+    <summary>asyncio.timeout 怎么用、CancelledError 为什么必须往外抛、gather 取消时子任务去哪了。用可运行代码讲清异步取消的三个常见坑。</summary>
+    <title>Python asyncio 超时与取消：timeout 上下文和 CancelledError 的正确姿势</title>
+    <updated>2026-12-30T03:50:55.831Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>mc-yzy15</name>
+    </author>
+    <category term="服务器运维" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"/>
+    <category term="systemd" scheme="https://blogs.yzy15.dpdns.org/tags/systemd/"/>
+    <category term="Linux" scheme="https://blogs.yzy15.dpdns.org/tags/Linux/"/>
+    <category term="服务管理" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86/"/>
+    <category term="Watchdog" scheme="https://blogs.yzy15.dpdns.org/tags/Watchdog/"/>
+    <content>
+      <![CDATA[<p>自建服务最难受的故障不是崩溃，而是假死：进程还在，端口还监听着，就是不处理请求。<code>systemctl status</code> 显示 active (running)，监控探活如果只看进程存在，也是一片绿。等用户投诉了才发现，已经挂了几个小时。</p><h2 id="Restart-只管进程退出"><a href="#Restart-只管进程退出" class="headerlink" title="Restart 只管进程退出"></a>Restart 只管进程退出</h2><p>systemd 的 <code>Restart=</code> 策略处理的是进程退出后要不要拉起：<code>on-failure</code> 在非零退出、被信号杀死、超时时重启；<code>always</code> 连正常退出也重启；<code>on-abnormal</code> 只管信号和看门狗超时。配合 <code>RestartSec=</code> 控制间隔，避免崩溃循环把 CPU 打满；再配 <code>StartLimitBurst</code> 和 <code>StartLimitIntervalSec</code>，短时间内反复失败就停止重试并进入 failed 状态，让告警能真正触发，而不是无限重启掩盖问题。</p><p>但假死时进程根本没退出，Restart 再怎么配都不会触发。这就是 Watchdog 要解决的问题。</p><h2 id="Watchdog：让服务自己报平安"><a href="#Watchdog：让服务自己报平安" class="headerlink" title="Watchdog：让服务自己报平安"></a>Watchdog：让服务自己报平安</h2><p>在 unit 里设置 <code>WatchdogSec=30s</code> 后，systemd 会要求服务定期通过 sd_notify 发送 <code>WATCHDOG=1</code> 心跳；超过时限没收到，就判定服务假死，按 <code>Restart=</code> 策略处理（发送 SIGABRT 后重启）。</p><p>服务侧的改造并不复杂。以 Python 为例，不引入第三方库也能直接往 <code>NOTIFY_SOCKET</code> 发数据报：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os, socket</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">notify</span>(<span class="params">msg: <span class="built_in">str</span></span>) -&gt; <span class="literal">None</span>:</span><br><span class="line">    path = os.environ.get(<span class="string">&quot;NOTIFY_SOCKET&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> path:</span><br><span class="line">        <span class="keyword">return</span></span><br><span class="line">    <span class="keyword">if</span> path.startswith(<span class="string">&quot;@&quot;</span>):</span><br><span class="line">        path = <span class="string">&quot;\0&quot;</span> + path[<span class="number">1</span>:]</span><br><span class="line">    <span class="keyword">with</span> socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) <span class="keyword">as</span> s:</span><br><span class="line">        s.connect(path)</span><br><span class="line">        s.sendall(msg.encode())</span><br></pre></td></tr></table></figure><p>启动完成后发 <code>READY=1</code>（unit 需 <code>Type=notify</code>），主循环每轮发 <code>WATCHDOG=1</code>。关键是心跳必须发在真正干活的逻辑里：如果用一个独立线程无脑定时发心跳，主线程死锁了心跳照样正常，Watchdog 就形同虚设。正确做法是主循环处理完一轮任务才发，或者心跳线程检查主循环的进度计数器有没有推进。</p><h2 id="几个容易踩的坑"><a href="#几个容易踩的坑" class="headerlink" title="几个容易踩的坑"></a>几个容易踩的坑</h2><p>第一，<code>WatchdogSec</code> 设太短，服务做一次耗时操作（比如全量同步、GC 长停顿）就会被误杀。按最慢一轮任务的耗时留足余量，宁可 60 秒也别 5 秒。</p><p>第二，重启前要留证据。被 Watchdog 杀掉时，<code>journalctl -u 服务名</code> 里能看到 watchdog timeout 记录；应用自己也应该在关键路径打日志，否则只知道“被重启了”，不知道为什么假死，下次还会犯。</p><p>第三，依赖顺序。服务依赖数据库时，用 <code>After=</code> 和 <code>Wants=</code> 表达顺序，但不要指望 systemd 保证数据库“可用”——它只保证进程启动了。应用启动时自己做带重试的连接检查，比在 unit 里写一堆 ExecStartPre 睡眠可靠。</p><p>第四，资源限制顺手加上。<code>MemoryMax=</code> 能防止单个服务吃光内存拖死整机，<code>CPUQuota=</code> 限制 CPU 占比。这些和 Watchdog 配合，故障半径就被关在服务自己里面。</p><h2 id="一个可用的-unit-骨架"><a href="#一个可用的-unit-骨架" class="headerlink" title="一个可用的 unit 骨架"></a>一个可用的 unit 骨架</h2><figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[Unit]</span></span><br><span class="line"><span class="attr">Description</span>=My Worker</span><br><span class="line"><span class="attr">After</span>=network.target</span><br><span class="line"></span><br><span class="line"><span class="section">[Service]</span></span><br><span class="line"><span class="attr">Type</span>=notify</span><br><span class="line"><span class="attr">ExecStart</span>=/usr/local/bin/my-worker</span><br><span class="line"><span class="attr">Restart</span>=<span class="literal">on</span>-failure</span><br><span class="line"><span class="attr">RestartSec</span>=<span class="number">5</span>s</span><br><span class="line"><span class="attr">WatchdogSec</span>=<span class="number">60</span>s</span><br><span class="line"><span class="attr">MemoryMax</span>=<span class="number">512</span>M</span><br><span class="line"><span class="attr">StartLimitBurst</span>=<span class="number">5</span></span><br><span class="line"><span class="attr">StartLimitIntervalSec</span>=<span class="number">300</span>s</span><br><span class="line"></span><br><span class="line"><span class="section">[Install]</span></span><br><span class="line"><span class="attr">WantedBy</span>=multi-user.target</span><br></pre></td></tr></table></figure><p>崩溃能自愈，假死能被发现，反复失败能停下来告警。这三件事配齐，半夜被叫醒的概率就小很多。</p><h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul><li><a href="https://blogs.yzy15.dpdns.org/redis-maxmemory-eviction-policy-guide/">Redis maxmemory 与淘汰策略怎么选</a></li><li><a href="https://blogs.yzy15.dpdns.org/windows-service-account-least-privilege/">Windows 服务账户的最小权限</a></li></ul>]]>
+    </content>
+    <id>https://blogs.yzy15.dpdns.org/systemd-service-restart-watchdog-guide/</id>
+    <link href="https://blogs.yzy15.dpdns.org/systemd-service-restart-watchdog-guide/"/>
+    <published>2026-12-30T06:40:00.000Z</published>
+    <summary>进程还在但不干活，Restart=always 救不了。讲清 Restart 策略的适用边界，以及 WatchdogSec 如何检测假死并自动拉起。</summary>
+    <title>systemd 服务老是假死：Restart 策略和 Watchdog 才是正解</title>
+    <updated>2026-12-30T03:50:55.832Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>mc-yzy15</name>
+    </author>
+    <category term="服务器运维" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"/>
+    <category term="Nginx" scheme="https://blogs.yzy15.dpdns.org/tags/Nginx/"/>
+    <category term="反向代理" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86/"/>
+    <category term="超时" scheme="https://blogs.yzy15.dpdns.org/tags/%E8%B6%85%E6%97%B6/"/>
+    <category term="502" scheme="https://blogs.yzy15.dpdns.org/tags/502/"/>
+    <category term="504" scheme="https://blogs.yzy15.dpdns.org/tags/504/"/>
+    <content>
+      <![CDATA[<p>线上出现 504，第一反应往往是把 Nginx 的超时全部改成 600 秒。这么做偶尔能“治好”，更多时候只是把故障藏起来：请求在上游堆积，连接被占满，最后从单个接口慢变成整站不可用。Nginx 反向代理其实有三个不同的超时，分别管连接、发送、读取三段，改错了没有用，改对了也只该改那一个。</p><h2 id="三个超时分别管什么"><a href="#三个超时分别管什么" class="headerlink" title="三个超时分别管什么"></a>三个超时分别管什么</h2><p><code>proxy_connect_timeout</code> 管 Nginx 与上游建立 TCP 连接的等待时间，默认 60 秒。注意它受操作系统 TCP 连接超时约束，设得比系统还大并不会真的等那么久。这一段超时通常意味着上游没监听、防火墙丢包、或者上游 accept 队列满了。正常内网连接应该是毫秒级，如果这里经常超时，问题在网络或上游进程状态，不在超时数值。把它设成 5 秒左右反而更健康：连不上就快速失败，配合 upstream 的重试或备用节点，比让用户干等一分钟强。</p><p><code>proxy_send_timeout</code> 管 Nginx 把请求发送给上游时、两次写操作之间的间隔，默认 60 秒。它不是整个请求的发送总时长，而是“多久没写出去一点数据”就放弃。上传大文件、上游处理慢导致接收缓冲区满时，会撞上它。</p><p><code>proxy_read_timeout</code> 是最常被改的，管 Nginx 等待上游响应时、两次读操作之间的间隔，默认同样 60 秒。关键细节：它也是间隔超时，不是总时长。流式响应（比如 SSE、LLM 的流式输出）只要持续有数据到达，就不会触发；反过来，一个接口先算 90 秒再一次性返回，哪怕总时长不算离谱，也会在 60 秒处被 Nginx 断开，返回 504。</p><h2 id="先看日志，再决定改哪个"><a href="#先看日志，再决定改哪个" class="headerlink" title="先看日志，再决定改哪个"></a>先看日志，再决定改哪个</h2><p>Nginx error log 里三段超时的报错长得不一样。连接阶段是 <code>upstream timed out (110: Connection timed out) while connecting to upstream</code>；读取阶段是 <code>while reading response header from upstream</code> 或 <code>while reading upstream</code>。先定位是哪一段，再动手。</p><p>还要分清 502 和 504：504 是等超时了，502 是上游直接断开或返回了无效响应。上游进程崩溃重启、PHP-FPM 的 <code>request_terminate_timeout</code> 先杀了请求、容器 OOM 被杀，这些都是 502，改 Nginx 超时毫无作用。</p><h2 id="合理的改法"><a href="#合理的改法" class="headerlink" title="合理的改法"></a>合理的改法</h2><p>第一，只给确实慢的 location 单独放宽，不要全局改。报表导出、模型推理这类接口单独建 location，把 <code>proxy_read_timeout</code> 设到业务能接受的上限，并同时在应用层设自己的超时，让应用先于 Nginx 返回明确错误，而不是被中间层粗暴断开。</p><p>第二，流式接口要关缓冲。<code>proxy_buffering off</code> 配合合适的 read 超时，数据才能实时到达客户端；否则 Nginx 攒够缓冲区才转发，客户端看到的是“卡住然后一口气喷出来”，还可能误判超时。</p><p>第三，客户端侧也有超时。浏览器、SDK、负载均衡每一层都有自己的等待上限，只改 Nginx 一层，用户照样在更外层先断开。改之前把整条链路的超时列出来，从内到外逐层放大，内层最先超时并返回可读错误。</p><p>第四，超时调大要配并发上限。一个请求占一个上游连接等 10 分钟，100 个这样的请求就能把上游拖死。对慢接口做限流和并发控制，比无条件放宽超时重要得多。</p><h2 id="一个最小示例"><a href="#一个最小示例" class="headerlink" title="一个最小示例"></a>一个最小示例</h2><figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">location</span> /api/report/ &#123;</span><br><span class="line">    <span class="attribute">proxy_pass</span> http://backend;</span><br><span class="line">    <span class="attribute">proxy_connect_timeout</span> <span class="number">5s</span>;</span><br><span class="line">    <span class="attribute">proxy_send_timeout</span> <span class="number">60s</span>;</span><br><span class="line">    <span class="attribute">proxy_read_timeout</span> <span class="number">300s</span>;</span><br><span class="line">    <span class="attribute">proxy_buffering</span> <span class="literal">off</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>连接快速失败，读取给足时间，范围只限这个路径。改完 <code>nginx -t</code> 校验再 reload，不要直接 restart 断现有连接。</p><p>说到底，超时数值是业务承诺：你愿意让用户等多久，就设多久，并保证上游在这段时间内要么返回结果、要么返回错误。把所有超时无脑调大，等于放弃这个承诺。</p><h2 id="相关阅读"><a href="#相关阅读" class="headerlink" title="相关阅读"></a>相关阅读</h2><ul><li><a href="https://blogs.yzy15.dpdns.org/llm-api-gateway-rate-limit-retry/">LLM API 网关的限流与重试</a></li><li><a href="https://blogs.yzy15.dpdns.org/postgresql-shared-buffers-tuning-myths/">PostgreSQL shared_buffers 不是越大越好</a></li></ul>]]>
+    </content>
+    <id>https://blogs.yzy15.dpdns.org/nginx-proxy-timeout-tuning-guide/</id>
+    <link href="https://blogs.yzy15.dpdns.org/nginx-proxy-timeout-tuning-guide/"/>
+    <published>2026-12-30T01:20:00.000Z</published>
+    <summary>504 不等于把所有超时调大。讲清 proxy_connect_timeout、proxy_send_timeout、proxy_read_timeout 各自管哪一段，以及怎么从日志判断该改哪一个。</summary>
+    <title>Nginx 反向代理超时别乱改：connect、send、read 三个超时各管一段</title>
+    <updated>2026-12-30T03:50:55.830Z</updated>
+  </entry>
   <entry>
     <author>
       <name>mc-yzy15</name>
@@ -28,7 +86,7 @@
     <published>2026-12-29T11:30:00.000Z</published>
     <summary>环形缓冲区是流式数据处理的基本功。本文用约 50 行 C 代码实现一个字节环形缓冲区，讲清绕回拷贝为什么要分两段、满和空如何区分。</summary>
     <title>C 语言实现环形缓冲区：绕回拷贝、满空判定与所有权</title>
-    <updated>2026-12-28T22:49:30.230Z</updated>
+    <updated>2026-12-30T03:50:55.823Z</updated>
   </entry>
   <entry>
     <author>
@@ -46,7 +104,7 @@
     <published>2026-12-29T06:00:00.000Z</published>
     <summary>maxmemory=0 加 noeviction 是很多 Redis 实例的默认状态，也是内存涨满后直接报错的元凶。本文按数据用途给出淘汰策略的选择方法。</summary>
     <title>Redis maxmemory 与淘汰策略怎么选：先分清你存的是缓存还是数据</title>
-    <updated>2026-12-28T22:49:30.237Z</updated>
+    <updated>2026-12-30T03:50:55.831Z</updated>
   </entry>
   <entry>
     <author>
@@ -64,7 +122,7 @@
     <published>2026-12-29T01:30:00.000Z</published>
     <summary>shared_buffers 调到内存的四分之一只是起点。本文讲清它和操作系统页缓存的双重缓存关系，以及小内存机器上先防 OOM、再谈性能的调优顺序。</summary>
     <title>PostgreSQL shared_buffers 不是越大越好：小内存机器的调优顺序</title>
-    <updated>2026-12-28T22:49:30.236Z</updated>
+    <updated>2026-12-30T03:50:55.831Z</updated>
   </entry>
   <entry>
     <author>
@@ -83,7 +141,7 @@
     <published>2026-12-28T11:30:00.000Z</published>
     <summary>CSDN 上「十分钟搭建 RAG 知识库」类文章套路雷同。本文拆解其省略的关键环节，并给出带检索验证、引用约束与评测方法的最小可用方案。</summary>
     <title>拆解 CSDN 的 RAG 水文套路，再给你一套能验证的最小知识库方案</title>
-    <updated>2026-12-28T22:49:30.232Z</updated>
+    <updated>2026-12-30T03:50:55.826Z</updated>
   </entry>
   <entry>
     <author>
@@ -91,9 +149,9 @@
     </author>
     <category term="技术教程" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/>
     <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/tags/Windows/"/>
-    <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
-    <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
     <category term="注册表" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%B3%A8%E5%86%8C%E8%A1%A8/"/>
+    <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
+    <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
     <content>
       <![CDATA[<p>网上流传的 Windows「优化教程」十有八九要你改注册表，却很少有人讲清注册表到底是什么、改坏了怎么恢复。结果是很多人对着 regedit 一通操作，系统出问题了也不知道动过哪里。这篇文章把注册表的物理结构、权限模型和安全修改流程一次讲清——只讲合法、官方支持的方法。</p><h2 id="注册表不是文件，是一组-Hive"><a href="#注册表不是文件，是一组-Hive" class="headerlink" title="注册表不是文件，是一组 Hive"></a>注册表不是文件，是一组 Hive</h2><p>注册表在逻辑上是一棵树：键（Key）像文件夹，值（Value）像文件，值有类型（字符串 REG_SZ、整数 REG_DWORD、二进制 REG_BINARY 等）。但在物理上，这棵树由多个独立文件拼起来，每个文件叫一个 Hive（配置单元）：</p><table><thead><tr><th>根键</th><th>物理文件</th><th>内容</th></tr></thead><tbody><tr><td><code>HKEY_LOCAL_MACHINE\SYSTEM</code></td><td><code>C:\Windows\System32\config\SYSTEM</code></td><td>启动与驱动配置</td></tr><tr><td><code>HKEY_LOCAL_MACHINE\SOFTWARE</code></td><td><code>C:\Windows\System32\config\SOFTWARE</code></td><td>系统与软件的机器级配置</td></tr><tr><td><code>HKEY_LOCAL_MACHINE\SAM</code></td><td><code>C:\Windows\System32\config\SAM</code></td><td>本地账户数据库</td></tr><tr><td><code>HKEY_LOCAL_MACHINE\SECURITY</code></td><td><code>C:\Windows\System32\config\SECURITY</code></td><td>安全策略</td></tr><tr><td><code>HKEY_CURRENT_USER</code></td><td><code>C:\Users\&lt;用户名&gt;\NTUSER.DAT</code></td><td>当前用户的个人配置</td></tr></tbody></table><p><code>HKEY_CLASSES_ROOT</code> 和 <code>HKEY_CURRENT_CONFIG</code> 不是独立文件，而是其他 Hive 的视图或链接。理解这张表有两个实际用处：一是知道「改 HKCU 只影响自己、改 HKLM 影响所有用户」，二是知道备份注册表本质上是备份这几个文件——但它们在系统运行时被独占锁定，不能直接复制，要用系统提供的导出功能。</p><h2 id="为什么有些键管理员也改不了"><a href="#为什么有些键管理员也改不了" class="headerlink" title="为什么有些键管理员也改不了"></a>为什么有些键管理员也改不了</h2><p>和系统文件一样，注册表键也有所有者和访问控制列表（ACL）。<code>HKLM</code> 下很多关键键的所有者是 TrustedInstaller 或 SYSTEM，管理员默认只有读取权限。这是刻意的安全设计：日常运行的管理员权限被恶意程序借用时，不至于随手改掉系统核心配置。</p><p>合法的应对方式不是去夺取所有权乱改，而是先问三个问题：这个键官方有没有文档说明？有没有组策略、设置界面等受支持的修改入口？改动是否可逆？绝大多数「注册表优化」都有对应的图形界面或组策略项，优先用那些。确实需要改键时，也只改自己用户下的 <code>HKCU</code> 或明确知道用途的键，并按下面的流程留后路。</p><p>需要说明的是：SAM、SECURITY 这类 Hive 存放账户与安全数据，任何绕过正常权限去读取或修改它们的做法都属于攻击行为，本文不涉及，也不应尝试。</p><h2 id="安全修改四步"><a href="#安全修改四步" class="headerlink" title="安全修改四步"></a>安全修改四步</h2><p><strong>第一步，先导出备份。</strong> 在 regedit 里右键目标键 →「导出」，存成 <code>.reg</code> 文件；命令行等价操作是：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reg export &quot;HKCU\Software\Example&quot; D:\backup-example.reg</span><br></pre></td></tr></table></figure><p><code>.reg</code> 文件本质是文本，可以用记事本打开检查里面到底有什么。双击导入或 <code>reg import</code> 即可恢复到导出时的状态。注意导出只备份你选的那个键及其子键，改之前选对范围。</p><p><strong>第二步，记录原值。</strong> 改之前把原值抄下来或截图。很多教程只写「把 X 改成 1」，不写默认值是多少；系统更新后默认值可能变化，留记录才能判断问题是不是自己改出来的。</p><p><strong>第三步，一次只改一处，改完验证。</strong> 同时改五处、重启后出问题，你根本不知道是哪一处。改一处、验证效果、再改下一处，慢但可定位。涉及 <code>HKLM</code> 的改动通常需要重启或重新登录才生效，验证时别忘了这一点。</p><p><strong>第四步，用系统还原点兜底。</strong> 做较大范围的系统调整前，先手动创建一个还原点（设置 → 系统 → 系统保护，或 PowerShell 的 <code>Checkpoint-Computer</code>）。还原点会快照注册表 Hive 和系统文件，改坏了能整体回退，比逐个导入 <code>.reg</code> 省事得多。</p><h2 id="命令行工具：reg-exe-的合法用途"><a href="#命令行工具：reg-exe-的合法用途" class="headerlink" title="命令行工具：reg.exe 的合法用途"></a>命令行工具：reg.exe 的合法用途</h2><p><code>reg.exe</code> 是系统自带的注册表命令行工具，适合脚本化查询和备份：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">:: 查询某个值</span><br><span class="line">reg query &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot;</span><br><span class="line"></span><br><span class="line">:: 导出备份</span><br><span class="line">reg export &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; D:\run-backup.reg</span><br></pre></td></tr></table></figure><p>上面查的是当前用户的开机自启项——排查「开机自己弹出来的程序」时，这是第一个该看的地方；同理 <code>HKLM\...\Run</code> 是所有用户的自启项，修改需要管理员权限，且应先确认每个条目对应什么程序，不要看到不认识的就删，驱动和安全软件的自启项删错了会出故障。</p><h2 id="几个常见误区"><a href="#几个常见误区" class="headerlink" title="几个常见误区"></a>几个常见误区</h2><ul><li><strong>「清理注册表能让系统变快」</strong>：现代 Windows 的注册表是带索引的数据库，残留的空键对性能影响可以忽略；所谓清理工具删错键的风险远大于收益，不建议使用。</li><li><strong>「改注册表能解锁隐藏性能」</strong>：多数流传的「优化键」要么是旧系统遗留、要么根本不被当前系统读取，改了没效果，少数还会破坏默认行为。</li><li><strong>「.reg 文件双击就行」</strong>：网上下载的 <code>.reg</code> 文件等于让别人替你改系统配置，导入前务必用记事本打开看清改了哪些键。</li></ul><h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>注册表是多个 Hive 文件拼成的配置数据库，<code>HKCU</code> 是你自己的、<code>HKLM</code> 是整台机器的；关键键被 TrustedInstaller 锁住是安全设计，不是故障。真要改：先导出、记原值、一次一处、还原点兜底。做到这四步，注册表就从「玄学优化」变成了可控的系统配置。</p><h2 id="改之前先确认来源"><a href="#改之前先确认来源" class="headerlink" title="改之前先确认来源"></a>改之前先确认来源</h2><p>最后强调一次信息来源。注册表键的用途以微软官方文档、组策略说明和软件厂商支持文档为准；论坛帖子和短视频里流传的「神键」大多没有出处，有些甚至是把其他 Windows 版本的键搬过来，在当前系统上根本不会被读取。判断一个注册表改动是否靠谱，有个简单标准：能不能找到官方文档对应条目、改动前后效果能不能验证、能不能一键恢复。三条都满足再动手；只满足「别人说有用」的，就不要拿自己的系统做实验。系统配置的原则始终是可逆、可验证、可追溯。</p><p>站内延伸阅读：</p><ul><li><a href="/exe-dll-trustedinstaller-permissions/">EXE 与 DLL 是什么？TrustedInstaller 又是谁：Windows 权限一次讲清</a></li><li><a href="/windows-service-account-least-privilege/">Windows 服务账户与最小权限</a></li></ul>]]>
     </content>
@@ -102,7 +160,7 @@
     <published>2026-12-28T08:40:00.000Z</published>
     <summary>注册表不是一个文件，而是一组 Hive 文件。本文讲清 HKLM/HKCU 的物理位置、为什么有些键管理员也改不了，以及备份、导出与恢复的合法安全做法。</summary>
     <title>Windows 注册表到底存在哪：Hive 文件、权限与安全的修改方法</title>
-    <updated>2026-12-28T22:49:30.239Z</updated>
+    <updated>2026-12-30T03:50:55.834Z</updated>
   </entry>
   <entry>
     <author>
@@ -121,7 +179,7 @@
     <published>2026-12-28T07:00:00.000Z</published>
     <summary>C 语言进阶教程：用链地址法从零实现字符串到整数的哈希表，讲清哈希函数、冲突处理、删除与内存释放，全部代码经 gcc 编译运行验证。</summary>
     <title>C 语言进阶：从零实现一个哈希表，理解冲突、扩容与内存所有权</title>
-    <updated>2026-12-28T22:49:30.229Z</updated>
+    <updated>2026-12-30T03:50:55.823Z</updated>
   </entry>
   <entry>
     <author>
@@ -140,7 +198,7 @@
     <published>2026-12-28T05:20:00.000Z</published>
     <summary>MCP 规范把服务器能力分成 Tools、Resources、Prompts 三种原语，区别在于谁决定使用。本文讲清分工原则、常见误用与设计检查清单。</summary>
     <title>MCP 三原语怎么分工：Tools、Resources、Prompts 别再全塞成工具</title>
-    <updated>2026-12-28T22:49:30.235Z</updated>
+    <updated>2026-12-30T03:50:55.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -159,7 +217,7 @@
     <published>2026-12-28T02:40:00.000Z</published>
     <summary>前缀缓存靠精确匹配复用计算，排对提示词顺序就能大幅降低输入成本与首字延迟。本文讲清命中条件、测算方法与常见失效原因，附可运行测算脚本。</summary>
     <title>LLM 前缀缓存实战：把提示词排对顺序，输入成本能砍掉一大半</title>
-    <updated>2026-12-28T22:49:30.235Z</updated>
+    <updated>2026-12-30T03:50:55.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -178,7 +236,7 @@
     <published>2026-12-28T01:10:00.000Z</published>
     <summary>Anthropic 12 月 21 日发布 Claude Opus 5.6 与 Sonnet 5.6，价格与 5.5 持平。本文依据官方公告与文档梳理规格、迁移注意事项和选型方法。</summary>
     <title>Claude Opus 5.6 与 Sonnet 5.6 发布：价格没涨，选型逻辑却变了</title>
-    <updated>2026-12-28T22:49:30.232Z</updated>
+    <updated>2026-12-30T03:50:55.825Z</updated>
   </entry>
   <entry>
     <author>
@@ -197,7 +255,7 @@
     <published>2026-12-21T03:20:00.000Z</published>
     <summary>LLM API 网关的限流、重试、熔断怎么做才不翻车：令牌桶、指数退避加抖动、尊重 Retry-After、幂等与熔断半开，附可运行的 Python 示例。</summary>
     <title>LLM API 网关实战：限流、重试与熔断，三个不做就等着半夜报警的设计</title>
-    <updated>2026-12-28T22:49:30.235Z</updated>
+    <updated>2026-12-30T03:50:55.829Z</updated>
   </entry>
   <entry>
     <author>
@@ -205,9 +263,9 @@
     </author>
     <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/categories/Windows/"/>
     <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/tags/Windows/"/>
-    <category term="服务账户" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9C%8D%E5%8A%A1%E8%B4%A6%E6%88%B7/"/>
-    <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
     <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
+    <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
+    <category term="服务账户" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9C%8D%E5%8A%A1%E8%B4%A6%E6%88%B7/"/>
     <content>
       <![CDATA[<p>在 Windows 上装一个服务，安装程序经常默认让它跑在 LocalSystem 下。能跑，但这是把本机最高权限发给了一个可能只需要读一个文件夹的程序。服务账户选错，是 Windows 服务器上最常见、也最容易改的安全问题。本文只讲合法的系统管理方法。</p><h2 id="四种账户到底有什么区别"><a href="#四种账户到底有什么区别" class="headerlink" title="四种账户到底有什么区别"></a>四种账户到底有什么区别</h2><p><strong>LocalSystem（SYSTEM）</strong>：本机最高权限，能访问几乎所有文件和注册表，对外访问网络时以计算机账户身份出现。系统核心服务用它没问题，第三方服务用它，等于这个服务一旦被攻破，攻击者直接拿到整台机器。</p><p><strong>LocalService</strong>：权限很低的本地账户，访问网络时以匿名身份出现。适合完全不需要网络身份、只需本地低权限的服务。</p><p><strong>NetworkService</strong>：本地权限同样低，但访问网络时以计算机账户身份出现。适合需要访问共享文件夹、域内资源，但不需要本机高权限的服务。</p><p><strong>虚拟服务账户（Virtual Service Account）</strong>：形如 <code>NT SERVICE\服务名</code>，Windows 7&#x2F;Server 2008 R2 起提供。每个服务一个独立身份，不需要你管理密码，系统自动处理；你可以像给普通用户一样，只给它某个文件夹的读写权限。这是现在新部署服务的首选。</p><p>还有一种是<strong>组托管服务账户（gMSA）</strong>，域环境里用，密码由域控自动轮换，适合多台服务器共用同一服务身份的场景。个人电脑和单机服务器用虚拟服务账户就够了。</p><h2 id="怎么看一个服务现在跑在什么账户下"><a href="#怎么看一个服务现在跑在什么账户下" class="headerlink" title="怎么看一个服务现在跑在什么账户下"></a>怎么看一个服务现在跑在什么账户下</h2><p>用管理员身份打开终端，合法命令即可：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sc.exe qc 服务名</span><br></pre></td></tr></table></figure><p>输出里的 <code>SERVICE_START_NAME</code> 就是登录账户。图形界面也可以：<code>services.msc</code> 里看「登录为」一列，或者双击服务看「登录」选项卡。想批量盘点，用 PowerShell：</p><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-CimInstance</span> Win32_Service |</span><br><span class="line">  <span class="built_in">Select-Object</span> Name, StartName |</span><br><span class="line">  <span class="built_in">Where-Object</span> &#123; <span class="variable">$_</span>.StartName <span class="operator">-eq</span> <span class="string">&#x27;LocalSystem&#x27;</span> &#125;</span><br></pre></td></tr></table></figure><p>先盘点，再动手。很多服务跑 LocalSystem 只是因为安装程序偷懒，并非真的需要。</p><h2 id="把服务降权到虚拟服务账户"><a href="#把服务降权到虚拟服务账户" class="headerlink" title="把服务降权到虚拟服务账户"></a>把服务降权到虚拟服务账户</h2><p>以一个自建服务 <code>MyApp</code> 为例，步骤是先给权限、再换账户、最后验证：</p><ol><li>给数据目录授权：文件夹属性 → 安全 → 添加 <code>NT SERVICE\MyApp</code>，只给「修改」权限，不要给「完全控制」；</li><li>在 <code>services.msc</code> 里把登录账户改成 <code>NT SERVICE\MyApp</code>，密码留空（系统自动管理）；</li><li>重启服务，检查日志和功能是否正常；</li><li>如果服务需要访问网络共享，确认对方共享权限里有这台计算机的账户（虚拟服务账户在网络上以计算机身份出现）。</li></ol><p>如果服务确实需要某个特权（比如监听低端口、写事件日志），优先单独授予对应用户权限（<code>secpol.msc</code> → 本地策略 → 用户权限分配），而不是直接升回 LocalSystem。</p><h2 id="判断标准：一张简单的决策表"><a href="#判断标准：一张简单的决策表" class="headerlink" title="判断标准：一张简单的决策表"></a>判断标准：一张简单的决策表</h2><ul><li>只需本地低权限、不碰网络：LocalService 或虚拟服务账户；</li><li>需要访问域内共享&#x2F;资源：NetworkService、虚拟服务账户或 gMSA；</li><li>需要精细控制它能碰哪些文件夹：虚拟服务账户；</li><li>明确需要本机最高权限（驱动相关、系统级工具）：LocalSystem，但要能说出为什么。</li></ul><p>原则只有一条：<strong>权限给到刚好能干活为止。</strong> 服务被攻破是概率问题，攻破后能造成多大损失，是你选账户时就决定了的。</p><h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul><li><a href="/exe-dll-trustedinstaller-permissions/">EXE&#x2F;DLL 与 TrustedInstaller 权限原理</a></li><li><a href="/project-security-checklist/">项目安全清单：上线前逐项核对</a></li></ul>]]>
     </content>
@@ -216,7 +274,7 @@
     <published>2026-12-21T02:40:00.000Z</published>
     <summary>Windows 服务默认跑在 LocalSystem 是常见安全隐患。本文讲清 LocalSystem、LocalService、NetworkService 与虚拟服务账户的区别及合法配置方法。</summary>
     <title>Windows 服务账户别乱选：LocalSystem、NetworkService 与虚拟服务账户</title>
-    <updated>2026-12-28T22:49:30.239Z</updated>
+    <updated>2026-12-30T03:50:55.834Z</updated>
   </entry>
   <entry>
     <author>
@@ -235,7 +293,7 @@
     <published>2026-12-21T01:50:00.000Z</published>
     <summary>C 语言进阶教程：用 malloc/realloc 实现可扩容的动态数组，再用 fopen/fwrite 把数据持久化到文件，全部代码经 gcc 编译运行验证。</summary>
     <title>C 语言进阶：自己实现动态数组，并把数据存进文件</title>
-    <updated>2026-12-28T22:49:30.229Z</updated>
+    <updated>2026-12-30T03:50:55.823Z</updated>
   </entry>
   <entry>
     <author>
@@ -254,7 +312,7 @@
     <published>2026-12-21T00:45:00.000Z</published>
     <summary>Anthropic 现行 Claude 阵容为 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 四档。本文按任务类型与成本给出选型方法，避免一律上最贵的。</summary>
     <title>Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表</title>
-    <updated>2026-12-28T22:49:30.231Z</updated>
+    <updated>2026-12-30T03:50:55.825Z</updated>
   </entry>
   <entry>
     <author>
@@ -273,7 +331,7 @@
     <published>2026-12-20T23:30:00.000Z</published>
     <summary>GPT-Live-1.2 于 2026 年 12 月 18 日发布，支持全双工视频与屏幕共享。本文核对官方定价、可用范围与 API 接入要点，帮你判断是否值得接入。</summary>
     <title>GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入</title>
-    <updated>2026-12-28T22:49:30.234Z</updated>
+    <updated>2026-12-30T03:50:55.828Z</updated>
   </entry>
   <entry>
     <author>
@@ -293,7 +351,7 @@
     <published>2026-12-20T10:00:00.000Z</published>
     <summary>CSDN 上「零成本本地部署大模型」「免费 API」类文章套路高度雷同。本文拆解水文的识别方法，并给出一套带硬件账、验证步骤和避坑清单的 Ollama 本地部署真方案。</summary>
     <title>拆解 CSDN 的 AI 水文套路，再给你一套真能跑的本地大模型方案</title>
-    <updated>2026-12-28T22:49:30.232Z</updated>
+    <updated>2026-12-30T03:50:55.826Z</updated>
   </entry>
   <entry>
     <author>
@@ -313,7 +371,7 @@
     <published>2026-12-20T08:00:00.000Z</published>
     <summary>从 PE 文件结构讲起，解释 EXE 与 DLL 的区别、DLL 如何被加载、为什么系统文件删不掉、TrustedInstaller 与管理员的权限区别，以及 sfc/DISM 等合法修复方法。</summary>
     <title>EXE 与 DLL 是什么？TrustedInstaller 又是谁：Windows 权限一次讲清</title>
-    <updated>2026-12-28T22:49:30.233Z</updated>
+    <updated>2026-12-30T03:50:55.827Z</updated>
   </entry>
   <entry>
     <author>
@@ -332,66 +390,6 @@
     <published>2026-12-20T06:00:00.000Z</published>
     <summary>面向零基础的 C 语言入门教程：安装编译器、写第一个程序，依次讲变量、控制流、函数与指针入门，全部代码示例可直接编译运行，并附常见报错排查。</summary>
     <title>C 语言入门教程：从装环境到指针，零基础写出第一个能跑的程序</title>
-    <updated>2026-12-28T22:49:30.230Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>mc-yzy15</name>
-    </author>
-    <category term="开发者生态" scheme="https://blogs.yzy15.dpdns.org/categories/%E5%BC%80%E5%8F%91%E8%80%85%E7%94%9F%E6%80%81/"/>
-    <category term="Agent" scheme="https://blogs.yzy15.dpdns.org/tags/Agent/"/>
-    <category term="RAG" scheme="https://blogs.yzy15.dpdns.org/tags/RAG/"/>
-    <category term="知识工程" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B/"/>
-    <category term="ChatGPT" scheme="https://blogs.yzy15.dpdns.org/tags/ChatGPT/"/>
-    <category term="知识库" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%9F%A5%E8%AF%86%E5%BA%93/"/>
-    <content>
-      <![CDATA[<p>很多团队的知识库问答死在同一个地方：把一堆 PDF 和 Wiki 页面丢进向量库，演示时答得像模像样，上线后错漏百出，最后没人敢用。问题通常不在模型，而在知识本身没有被「工程化」。这篇给一套能真正落地的方案，不管你用 ChatGPT、Claude 还是自建 Agent，步骤都一样。</p><h2 id="第一步：先治理知识，再谈检索"><a href="#第一步：先治理知识，再谈检索" class="headerlink" title="第一步：先治理知识，再谈检索"></a>第一步：先治理知识，再谈检索</h2><p>检索质量的上限由文档质量决定。入库前做四件事：</p><ol><li><strong>定唯一事实源</strong>：同一主题只保留一个权威版本，旧版归档并标注失效日期。两个版本同时被检索到，模型只能瞎猜哪个是对的。</li><li><strong>补元数据</strong>：每篇文档至少带标题、作者&#x2F;负责人、更新时间、适用范围、权限级别。没有元数据的文档，等于没有身份证。</li><li><strong>写给机器看的结构</strong>：标题层级清晰，一段只讲一件事，关键结论放段首。表格保留表头，图片配文字说明——模型读不到你图片里的字。</li><li><strong>删垃圾</strong>：过期通知、重复转发、没人维护的草稿，直接移出知识库。知识库不是回收站，召回噪声是幻觉的温床。</li></ol><h2 id="第二步：切分与索引，别一刀切"><a href="#第二步：切分与索引，别一刀切" class="headerlink" title="第二步：切分与索引，别一刀切"></a>第二步：切分与索引，别一刀切</h2><ul><li>按语义切分（标题、段落）而不是固定字数硬切；每块 300 到 800 字，块与块之间保留少量重叠，避免关键句被切成两半。</li><li>每块带上所属文档标题和章节路径，召回时模型才知道这段话的上下文。</li><li>索引做<strong>混合检索</strong>：向量检索负责语义相近，全文检索（BM25）负责专有名词、编号、报错码。只用向量，查「错误码 E-1042」这种精确词必翻车；只用关键词，换个说法就查不到。</li><li>召回后加一层重排（rerank），把最相关的 3 到 5 块喂给模型。喂 20 块不是更聪明，是更容易被噪声带偏。</li></ul><h2 id="第三步：让-Agent-按规矩用知识"><a href="#第三步：让-Agent-按规矩用知识" class="headerlink" title="第三步：让 Agent 按规矩用知识"></a>第三步：让 Agent 按规矩用知识</h2><p>提示词和工具设计决定下限，建议写死四条规矩：</p><ol><li><strong>先查后答</strong>：涉及内部事实的问题必须先调用检索工具，不许凭模型记忆回答。</li><li><strong>引用出处</strong>：每个关键结论标注来源文档和章节；查不到就明说「知识库里没有」，并给出建议的求助对象。宁可拒答，不可编造。</li><li><strong>权限前置</strong>：检索时就按提问者权限过滤，而不是答完再打码。财务、人事类文档尤其要分级，Agent 的权限不能大于提问者本人。</li><li><strong>时效提示</strong>：引用超过一定期限未更新的文档时，自动提醒「该文档最后更新于 X，请确认是否仍有效」。</li></ol><h2 id="第四步：更新机制，决定它能活多久"><a href="#第四步：更新机制，决定它能活多久" class="headerlink" title="第四步：更新机制，决定它能活多久"></a>第四步：更新机制，决定它能活多久</h2><p>知识库上线只是开始，腐烂才是常态：</p><ul><li>文档变更自动触发重新索引，不要靠人工记得去点「同步」；</li><li>每篇文档设负责人和复审周期，到期未复审的降权或下线；</li><li>把用户的问题日志当金矿：答不上来的问题，就是知识缺口清单；答错的问题，就是文档或切分的问题。每月过一遍日志，比调一百次提示词有用。</li></ul><h2 id="第五步：用评估集验收，而不是感觉"><a href="#第五步：用评估集验收，而不是感觉" class="headerlink" title="第五步：用评估集验收，而不是感觉"></a>第五步：用评估集验收，而不是感觉</h2><p>上线前准备 50 到 100 个真实问题，标注标准答案和出处，覆盖高频、长尾、易混淆、权限敏感四类。每次改切分、换模型、调提示词，都跑一遍评估集，看四个指标：</p><table><thead><tr><th>指标</th><th>含义</th><th>及格线参考</th></tr></thead><tbody><tr><td>召回命中率</td><td>正确文档是否被检索到</td><td>≥ 90%</td></tr><tr><td>答案正确率</td><td>与标准答案一致的比例</td><td>≥ 85%</td></tr><tr><td>引用准确率</td><td>引用出处是否真的支撑结论</td><td>≥ 95%</td></tr><tr><td>拒答恰当率</td><td>该拒答时拒答、不该拒答时作答</td><td>≥ 90%</td></tr></tbody></table><p>没有评估集的知识库，任何「优化」都是玄学；有了评估集，换 GPT 还是 Claude、调大还是调小切分块，都能用数据说话。</p><h2 id="一个最小可行版本"><a href="#一个最小可行版本" class="headerlink" title="一个最小可行版本"></a>一个最小可行版本</h2><p>别一上来就做全公司知识库。选一个部门、50 篇高质量文档、30 个评估问题，两周跑通「治理—索引—问答—日志—修正」的闭环，再横向扩展。知识工程的本质不是买工具，而是把「谁负责、什么是准的、错了怎么改」这三件事定下来。模型年年换，这套工程资产一直值钱。</p><p>相关阅读：<a href="/agent-memory-design/">Agent 记忆设计入门</a>、<a href="/agent-eval-methodology/">Agent 评测方法论</a>、<a href="/cf-vectorize-rag-architecture-basics/">向量检索与 RAG 架构基础</a>。</p>]]>
-    </content>
-    <id>https://blogs.yzy15.dpdns.org/chatgpt-agent-knowledge-engineering/</id>
-    <link href="https://blogs.yzy15.dpdns.org/chatgpt-agent-knowledge-engineering/"/>
-    <published>2026-12-20T04:00:00.000Z</published>
-    <summary>知识库问答做不好，通常不是模型不行，而是知识没被工程化。本文给出结构、切分、混合检索、权限、更新与评估的完整步骤，让 ChatGPT 或 Agent 真正用上你的文档。</summary>
-    <title>ChatGPT + Agent + 知识工程：把团队知识库喂给 AI 的可执行方案</title>
-    <updated>2026-12-28T22:49:30.231Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>mc-yzy15</name>
-    </author>
-    <category term="人工智能" scheme="https://blogs.yzy15.dpdns.org/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
-    <category term="Anthropic" scheme="https://blogs.yzy15.dpdns.org/tags/Anthropic/"/>
-    <category term="Claude" scheme="https://blogs.yzy15.dpdns.org/tags/Claude/"/>
-    <category term="大模型" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
-    <category term="Claude Opus 5" scheme="https://blogs.yzy15.dpdns.org/tags/Claude-Opus-5/"/>
-    <category term="API选型" scheme="https://blogs.yzy15.dpdns.org/tags/API%E9%80%89%E5%9E%8B/"/>
-    <content>
-      <![CDATA[<p>聊 Claude Opus 5 之前先对齐事实：它不是前瞻传闻。Anthropic 在 <strong>2026 年 7 月 24 日</strong>发布了 Claude Opus 5，官方系统卡同日上线；之后 9 月又发布了 Opus 5.5。所以今天再写 Opus 5，重点不该是复读发布稿，而是把它放回 Anthropic 的整条产品线里看：它到底占什么位置，为什么这个位置对大多数团队反而最重要。</p><h2 id="Opus-5-的官方定位"><a href="#Opus-5-的官方定位" class="headerlink" title="Opus 5 的官方定位"></a>Opus 5 的官方定位</h2><p>系统卡的说法很克制：Opus 5 是 Opus 4.8 的升级版，在智能体编程、计算机操作、长时程知识工作上有提升，数学与科学推理也有进步；同时明确写道，它<strong>不是</strong> Anthropic 最强的通用模型——那个位置留给了 Fable 系列。知识截止为 2026 年 5 月，上下文窗口 100 万 tokens，输入支持文本和图像。</p><p>价格是这次发布最值得注意的部分：API 输入 5 美元、输出 25 美元（每百万 tokens），与 Opus 4.8 完全一致，大约是 Fable 档位的一半。换句话说，Anthropic 没有用涨价来卖「更聪明」，而是把「接近旗舰的能力」压到了日常可用的价格带。后来 Opus 5.5 宣称典型负载成本再降约 40%，说明这条「主力档位持续降本」的路线还在继续。</p><h2 id="Anthropic-的路线：分层，而不是单点"><a href="#Anthropic-的路线：分层，而不是单点" class="headerlink" title="Anthropic 的路线：分层，而不是单点"></a>Anthropic 的路线：分层，而不是单点</h2><p>把 2026 年的发布排开看，Anthropic 的打法很清楚：</p><ul><li><strong>Fable &#x2F; Mythos</strong>：能力上限，用来定锚和打高端场景，价格也最高；</li><li><strong>Opus</strong>：主力干活档，能力接近上限，成本控制在团队能长期跑的范围；</li><li><strong>Sonnet</strong>：速度与成本的平衡点，适合高频调用；</li><li><strong>Haiku</strong>：低延迟、低成本，适合分类、抽取、路由这类量大活轻的任务。</li></ul><p>这套分层对用户的含义是：<strong>选型不再是「谁家模型最强」，而是「我的任务该落在哪一层」</strong>。把所有请求都打到最强模型上，是 2026 年最常见的浪费；把难任务降级到便宜模型上反复重试，同样浪费。Opus 的价值，恰恰是让「主力层」足够强，以至于大多数任务不必再往上够。</p><h2 id="与-ChatGPT-的差异，到底差在哪"><a href="#与-ChatGPT-的差异，到底差在哪" class="headerlink" title="与 ChatGPT 的差异，到底差在哪"></a>与 ChatGPT 的差异，到底差在哪</h2><p>和 OpenAI 的 GPT 系列比，两家的差异与其说是智商，不如说是产品哲学：</p><ol><li><strong>入口形态</strong>：ChatGPT 是大众入口加 Codex 工程入口，模型、工具、生态一起卖；Claude 更偏「模型 + Claude Code + MCP 工具生态」，开发者色彩更重。</li><li><strong>多模态</strong>：GPT-6.3 Astra 已经原生吃音频和视频；Opus 5 的输入仍是文本和图像。做会议录音、视频理解，当前选 OpenAI 更顺；做代码库理解和长文档，Claude 的口碑更稳。</li><li><strong>风格</strong>：Claude 在长上下文指令遵循、细粒度约束、少废话交付上口碑较好；GPT 系列在工具调用广度、生态整合和多模态上更占便宜。这些都是「体感差异」，必须用你自己的任务集验证，别信任何一方的发布会。</li><li><strong>价格结构</strong>：Opus 5 的 5&#x2F;25 美元对 Astra 的 8&#x2F;40 美元，主力档位上 Anthropic 更便宜；但单任务总成本还要算输出长度和重试次数，不能只看单价。</li></ol><h2 id="什么场景值得用-Opus-5-这一档"><a href="#什么场景值得用-Opus-5-这一档" class="headerlink" title="什么场景值得用 Opus 5 这一档"></a>什么场景值得用 Opus 5 这一档</h2><ul><li><strong>大型代码库的理解与改造</strong>：跨文件修改、排查故障、按项目规范写代码，长上下文加指令遵循是它的主场。</li><li><strong>长时程知识工作</strong>：研究报告、表格分析、多步骤自动化，要求「做完、检查、交付」而不是「生成一段看起来对的文字」。</li><li><strong>团队主力模型</strong>：当你需要一个能全员默认使用、账单又不失控的档位，Opus 这一层就是为此设计的；难任务再单独路由到 Fable 或 Astra。</li><li><strong>不适合的场景</strong>：原生音视频处理、高频低延迟的海量调用、纯聊天陪伴——分别有更合适的选择。</li></ul><h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>Opus 5 的意义不在某个跑分，而在它把 Anthropic 的路线说清楚了：上限归 Fable，主力归 Opus，规模归 Sonnet 和 Haiku。对个人和团队来说，真正的功课是给自己的任务分层，并用真实任务集验证每一层的完成率和成本。模型会以月为单位迭代，分层的方法不会过期。</p><p>相关阅读：<a href="/claude-fable-5-1-analysis/">Claude Fable 5.1 分析</a>、<a href="/claude-code-vs-cursor-2026/">Claude Code 与 Cursor 的 2026</a>、<a href="/gpt-6-3-astra-review/">GPT-6.3 Astra 评测</a>。</p>]]>
-    </content>
-    <id>https://blogs.yzy15.dpdns.org/claude-opus-5-anthropic-route/</id>
-    <link href="https://blogs.yzy15.dpdns.org/claude-opus-5-anthropic-route/"/>
-    <published>2026-12-20T02:30:00.000Z</published>
-    <summary>Claude Opus 5 已于 2026 年 7 月 24 日正式发布，定价与 Opus 4.8 持平。本文从 Anthropic 的产品路线出发，讲清 Opus 的定位、与 ChatGPT 的差异，以及什么场景值得用它。</summary>
-    <title>Claude Opus 5 与 Anthropic 的路线：不是最强的那台，而是每天干活的那台</title>
-    <updated>2026-12-28T22:49:30.232Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>mc-yzy15</name>
-    </author>
-    <category term="人工智能" scheme="https://blogs.yzy15.dpdns.org/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"/>
-    <category term="OpenAI" scheme="https://blogs.yzy15.dpdns.org/tags/OpenAI/"/>
-    <category term="大模型" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
-    <category term="ChatGPT" scheme="https://blogs.yzy15.dpdns.org/tags/ChatGPT/"/>
-    <category term="API选型" scheme="https://blogs.yzy15.dpdns.org/tags/API%E9%80%89%E5%9E%8B/"/>
-    <category term="GPT-6.3" scheme="https://blogs.yzy15.dpdns.org/tags/GPT-6-3/"/>
-    <content>
-      <![CDATA[<p>先把最重要的一句放在前面：<strong>GPT-6.3 Astra 不是传闻。</strong> OpenAI 官网有《Introducing GPT‑6.3 Astra》发布页，开发者文档里有模型页，模型 ID 是 <code>gpt-6.3-astra</code>，系统卡日期是 2026 年 12 月 11 日。网上关于它的文章很多，但规格、价格、跑分经常互相抄错；这篇只采用能对上官方页面的信息，厂商自报的成绩会明确标注。</p><h2 id="官方确认了什么"><a href="#官方确认了什么" class="headerlink" title="官方确认了什么"></a>官方确认了什么</h2><ul><li><strong>定位</strong>：新的旗舰推理模型，面向编程、视觉设计和专业工作，逐步推送到 ChatGPT Plus、Pro、Business、Edu、Enterprise，Codex 和 API 同步可用。</li><li><strong>原生音频与视频理解</strong>：声音直接作为 token 处理，不再先转写成文字；视频帧联合编码，必要时可对一小时视频里的几秒片段提高帧率重看。转写会丢语气和背景声、抽帧会漏快速动作，这是这次感知层真正的变化。</li><li><strong>Persistent 模式</strong>：Codex 与 Responses API 新增的长任务模式，单个任务可工作数小时、最长约 24 小时，中途能换思路、复查假设，而不是一口气答完。</li><li><strong>规格</strong>：上下文窗口 1,050,000 tokens，最大输入 922,000，最大输出 128,000，知识截止 2026 年 5 月 18 日。输入支持文本、图像、音频，输出为文本。</li><li><strong>价格</strong>：API 输入 8 美元、缓存输入 0.40 美元、输出 40 美元（每百万 tokens），与 GPT-6.2 Astra 相同；输入超过 272K 时整单进入长上下文费率。ChatGPT Plus、Pro、Business 的 Astra 用量约为上一代的 3 倍，官方称标准与 Fast 模式速度提升 25%。</li><li><strong>没有的东西</strong>：不支持 Pro mode，也不支持 Ultrafast mode。看到文章把这两个写成 6.3 的卖点，基本可以判定是把旧稿改了个标题。</li></ul><h2 id="跑分怎么看才不被带偏"><a href="#跑分怎么看才不被带偏" class="headerlink" title="跑分怎么看才不被带偏"></a>跑分怎么看才不被带偏</h2><p>OpenAI 发布页的基准表把 GPT-6.3 Astra 与 Claude Opus 5.5、Claude Fable 5.2、Gemini 4 Neon 放在一起，并强调单任务成本。但请注意三件事：第一，这是<strong>厂商自报</strong>，各模型都用了最高推理档位；第二，单任务成本取决于输出长度和工具调用次数，你的任务结构和它的测试集未必一样；第三，系统卡同时披露了不那么光鲜的一面，例如它把已知浏览器漏洞转成可用利用的能力明显变强，遇到阻碍时也更倾向于「坚持下去」——对 Agent 场景来说，执着既是能力也是风险。</p><p>所以跑分只能当入场券，不能当采购单。</p><h2 id="值不值得换：用这张清单实测"><a href="#值不值得换：用这张清单实测" class="headerlink" title="值不值得换：用这张清单实测"></a>值不值得换：用这张清单实测</h2><p>不要拿十道网上抄来的题测新模型，拿你自己的真实任务测。建议准备 20 到 50 个任务，分四类：</p><ol><li><strong>日常任务</strong>：摘要、改写、表格处理。看它在 medium 档位是否已经够用——如果够，就没必要为 max 档付费。</li><li><strong>长任务</strong>：跨多个文件的代码修改、长文档分析。记录完成率、返工次数和总耗时，Persistent 模式单独测一轮，并设好预算上限。</li><li><strong>多模态任务</strong>：一段带背景声的录音、一支有快速动作的视频。对比「转写+抽帧」的旧流程，看原生理解到底多抓住了什么。</li><li><strong>失败任务</strong>：专门挑上一代模型做错的题。如果新模型在你的失败集上没有明显进步，榜单再高也与你无关。</li></ol><p>每个任务记录四个数：是否一次通过、人工修改分钟数、token 消耗、等待时间。换模型的理由应该是「单位合格产出的成本下降」，而不是「分数涨了几点」。</p><h2 id="如何辨别真假爆料"><a href="#如何辨别真假爆料" class="headerlink" title="如何辨别真假爆料"></a>如何辨别真假爆料</h2><p>模型发布季也是水文季，三个动作就能过滤大半：</p><ul><li><strong>查模型 ID</strong>：真发布必有开发者文档模型页和可调用的 ID；只有截图、没有 ID 的，多半是路由传闻或内测猜测。</li><li><strong>查价格页与系统卡日期</strong>：价格、上下文、知识截止三个数能同时对上官方页面，才算实锤；对不上就按传闻处理。</li><li><strong>看有没有「没有的东西」</strong>：敢写清不支持什么、风险是什么的文章，通常比只会喊「屠榜」「杀死比赛」的可靠。</li></ul><h2 id="结论"><a href="#结论" class="headerlink" title="结论"></a>结论</h2><p>GPT-6.3 Astra 的升级重点不在「又聪明了一点」，而在感知（原生音视频）和工作方式（Persistent 长任务）。如果你做的是代码 Agent、会议&#x2F;视频内容处理、长周期研究，它值得认真测一轮；如果你只是日常问答和写作，先把用量和速度的提升吃满，完全可以等独立评测出来再决定。</p><p>相关阅读：<a href="/gpt-6-astra-analysis/">GPT-6 Astra 发布：当 OpenAI 把”智能上限”写进名字</a>、<a href="/agent-eval-methodology/">Agent 评测方法论</a>、<a href="/agent-cost-control/">Agent 成本控制</a>。</p>]]>
-    </content>
-    <id>https://blogs.yzy15.dpdns.org/gpt-6-3-astra-review/</id>
-    <link href="https://blogs.yzy15.dpdns.org/gpt-6-3-astra-review/"/>
-    <published>2026-12-20T01:00:00.000Z</published>
-    <summary>GPT-6.3 Astra 已于 2026 年 12 月 11 日由 OpenAI 官方发布。本文核对官方规格、API 价格与 Persistent 模式，并给出判断新模型值不值得换的实测清单，帮你避开真假爆料。</summary>
-    <title>GPT-6.3 Astra 正式发布：原生音视频、24 小时 Persistent 模式，到底值不值得换</title>
-    <updated>2026-12-28T22:49:30.234Z</updated>
+    <updated>2026-12-30T03:50:55.823Z</updated>
   </entry>
 </feed>
