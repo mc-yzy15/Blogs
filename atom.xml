@@ -11,7 +11,67 @@
   <rights>All rights reserved 2026, mc-yzy15</rights>
   <subtitle>技术教程 | 编程经验 | 学习笔记</subtitle>
   <title>Yzy15's Blog - 技术分享与生活记录</title>
-  <updated>2026-12-30T03:50:55.831Z</updated>
+  <updated>2026-12-31T00:49:36.960Z</updated>
+  <entry>
+    <author>
+      <name>mc-yzy15</name>
+    </author>
+    <category term="服务器运维" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"/>
+    <category term="Docker" scheme="https://blogs.yzy15.dpdns.org/tags/Docker/"/>
+    <category term="日志轮转" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%97%A5%E5%BF%97%E8%BD%AE%E8%BD%AC/"/>
+    <category term="磁盘" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%A3%81%E7%9B%98/"/>
+    <category term="json-file" scheme="https://blogs.yzy15.dpdns.org/tags/json-file/"/>
+    <category term="运维" scheme="https://blogs.yzy15.dpdns.org/tags/%E8%BF%90%E7%BB%B4/"/>
+    <content>
+      <![CDATA[<p>磁盘告警，<code>df -h</code> 一看根分区 100%，<code>du</code> 一层层追下去，最后发现是 <code>/var/lib/docker/containers/</code> 下面某个容器的 <code>*-json.log</code> 有几十 GB。这几乎是每个自建服务器的人都经历过一次的剧情，根源只有一句话：Docker 默认的 json-file 日志驱动不做轮转，容器活多久，日志长多久。</p><h2 id="先算一笔账"><a href="#先算一笔账" class="headerlink" title="先算一笔账"></a>先算一笔账</h2><p>轮转参数就两个：<code>max-size</code> 是单个日志文件上限，<code>max-file</code> 是保留几个。最坏占用 &#x3D; 两者乘积。<code>10m × 3</code> 就是每个容器最多 30MB，二十个容器封顶 600MB，心里有数。反过来，不设上限时，一个每秒打十行日志的服务，一天就是几百 MB，几个月吃掉整块盘毫不奇怪。</p><h2 id="两种配法，优先全局"><a href="#两种配法，优先全局" class="headerlink" title="两种配法，优先全局"></a>两种配法，优先全局</h2><p>全局配法改 <code>/etc/docker/daemon.json</code>，之后新建的容器全部生效：</p><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;log-driver&quot;</span><span class="punctuation">:</span> <span class="string">&quot;json-file&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;log-opts&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span></span><br><span class="line">    <span class="attr">&quot;max-size&quot;</span><span class="punctuation">:</span> <span class="string">&quot;10m&quot;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="attr">&quot;max-file&quot;</span><span class="punctuation">:</span> <span class="string">&quot;3&quot;</span></span><br><span class="line">  <span class="punctuation">&#125;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure><p>这段 JSON 我用 Python 的 json 解析验证过语法无误。改完要重启 Docker 守护进程才生效，重启会连带重启容器（除非开了 live-restore），挑低峰期做。</p><p>单容器配法适合个别话痨服务，Compose 里写在服务下面：</p><figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">app:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">your-app:latest</span></span><br><span class="line">    <span class="attr">logging:</span></span><br><span class="line">      <span class="attr">driver:</span> <span class="string">json-file</span></span><br><span class="line">      <span class="attr">options:</span></span><br><span class="line">        <span class="attr">max-size:</span> <span class="string">&quot;10m&quot;</span></span><br><span class="line">        <span class="attr">max-file:</span> <span class="string">&quot;3&quot;</span></span><br></pre></td></tr></table></figure><p>命令行则是 <code>docker run --log-opt max-size=10m --log-opt max-file=3</code>。</p><h2 id="最容易踩的坑：改了不生效"><a href="#最容易踩的坑：改了不生效" class="headerlink" title="最容易踩的坑：改了不生效"></a>最容易踩的坑：改了不生效</h2><p>日志配置是在容器创建时定死的。改了 daemon.json 或 Compose 文件，已经在跑的容器不会自动套用，必须重建容器（Compose 是 <code>docker compose up -d</code> 触发重建，注意确认它真的重建了，而不是因为配置没变化被跳过）。验证方法：<code>docker inspect 容器名 --format &#39;&#123;&#123;.HostConfig.LogConfig&#125;&#125;&#39;</code>，看 max-size 是否出现在输出里。</p><p>第二个坑是存量大日志的处理。直接 <code>rm</code> 掉正在被写的 json.log 文件，磁盘空间不会立刻释放——文件被进程持有，删除只是摘了目录项，要等容器重启才真正回收。正确做法是截断：<code>truncate -s 0 /var/lib/docker/containers/&lt;id&gt;/&lt;id&gt;-json.log</code>，空间立刻回来，容器也不用停。截断前先确认这份日志没有留存价值，或者先拷一份走。</p><h2 id="轮转之外的三件事"><a href="#轮转之外的三件事" class="headerlink" title="轮转之外的三件事"></a>轮转之外的三件事</h2><p>第一，应用自己别无节制打日志。DEBUG 级别开在生产、每个请求打全量报文，轮转只是止血。日志量本身应该有预算。</p><p>第二，磁盘监控要带趋势告警。只在 90% 时告警，留给你的反应时间取决于写入速度；按“预计几天写满”告警，或者对 docker 目录单独设容量阈值，都比根分区百分比更早。</p><p>第三，长期留存的日志不要只靠容器本地文件。需要审计或排查历史问题，就把日志发到集中式系统，容器本地只保留短期缓冲，轮转参数就可以设得更小。本地日志的定位是“最近几小时发生了什么”，不是档案库。</p><p>把全局轮转配上、存量容器逐个重建验证一遍，这个问题就从“迟早爆一次”变成“封顶 600MB 的已知项”，这是性价比最高的运维动作之一。</p><p>延伸阅读：</p><ul><li><a href="https://blogs.yzy15.dpdns.org/windows-registry-hive-permissions-guide/">Windows 注册表到底存在哪</a></li><li><a href="https://blogs.yzy15.dpdns.org/csdn-ai-water-rag-tutorial-reality/">拆解 CSDN 的 RAG 水文套路</a></li></ul>]]>
+    </content>
+    <id>https://blogs.yzy15.dpdns.org/docker-log-rotation-disk-full-guide/</id>
+    <link href="https://blogs.yzy15.dpdns.org/docker-log-rotation-disk-full-guide/"/>
+    <published>2026-12-31T12:45:00.000Z</published>
+    <summary>Docker 默认 json-file 日志不轮转，一个话痨容器就能吃光磁盘。讲清全局与单容器两种配法、为什么改完要重建容器、以及存量大日志怎么安全处理。</summary>
+    <title>Docker 把磁盘写满的经典剧情：容器日志轮转要在建容器之前配</title>
+    <updated>2026-12-31T00:49:36.960Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>mc-yzy15</name>
+    </author>
+    <category term="服务器运维" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"/>
+    <category term="TLS" scheme="https://blogs.yzy15.dpdns.org/tags/TLS/"/>
+    <category term="证书" scheme="https://blogs.yzy15.dpdns.org/tags/%E8%AF%81%E4%B9%A6/"/>
+    <category term="Let's Encrypt" scheme="https://blogs.yzy15.dpdns.org/tags/Let-s-Encrypt/"/>
+    <category term="监控" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%9B%91%E6%8E%A7/"/>
+    <category term="OpenSSL" scheme="https://blogs.yzy15.dpdns.org/tags/OpenSSL/"/>
+    <content>
+      <![CDATA[<p>证书过期是那种“明明配了自动续期，却还是全站红锁”的事故。复盘下来原因通常不是续期工具没跑，而是续期成功了、服务没加载新证书，或者域名解析切走了、验证一直失败而没人看。监控如果只盯着本地证书文件，恰恰会漏掉这两类。</p><h2 id="查线上出示的证书，不是查磁盘文件"><a href="#查线上出示的证书，不是查磁盘文件" class="headerlink" title="查线上出示的证书，不是查磁盘文件"></a>查线上出示的证书，不是查磁盘文件</h2><p>用户连上来的 TLS 握手里，服务器实际出示哪张证书，那张才是要监控的对象。本地文件更新了但 Nginx 没 reload、负载均衡后面的某台机器没同步、CDN 回源证书和边缘证书不是一张，这些情况查文件全是绿的，查线上立刻现形。</p><p>用 openssl 一行就能拿到线上证书的到期时间：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> | openssl s_client -connect example.com:443 -servername example.com 2&gt;/dev/null \</span><br><span class="line">  | openssl x509 -noout -enddate</span><br></pre></td></tr></table></figure><p><code>-servername</code> 不能省：一台服务器挂多个域名时，不带 SNI 拿到的可能是默认站点的证书，监控了个寂寞。</p><h2 id="用-checkend-做阈值判断"><a href="#用-checkend-做阈值判断" class="headerlink" title="用 checkend 做阈值判断"></a>用 checkend 做阈值判断</h2><p><code>openssl x509 -checkend 秒数</code> 是为脚本设计的：证书在给定秒数内过期就返回非零退出码。我在本地用一张 10 天有效期的自签证书实测过：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">openssl req -x509 -newkey rsa:2048 -keyout k.pem -out c.pem -days 10 -nodes -subj <span class="string">&quot;/CN=example.test&quot;</span></span><br><span class="line">openssl x509 -<span class="keyword">in</span> c.pem -noout -enddate -checkend $((<span class="number">14</span>*<span class="number">86400</span>))</span><br><span class="line"><span class="comment"># 输出 Certificate will expire，退出码 1</span></span><br><span class="line">openssl x509 -<span class="keyword">in</span> c.pem -noout -checkend $((<span class="number">3</span>*<span class="number">86400</span>))</span><br><span class="line"><span class="comment"># 输出 Certificate will not expire，退出码 0</span></span><br></pre></td></tr></table></figure><p>把线上证书管道进来，组合成一个可以直接放进 cron 或监控探针的检查：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#!/bin/sh</span></span><br><span class="line"><span class="comment"># 用法: check-cert.sh example.com 14  （14 天内过期则失败）</span></span><br><span class="line">host=<span class="string">&quot;<span class="variable">$1</span>&quot;</span>; days=<span class="string">&quot;<span class="variable">$&#123;2:-14&#125;</span>&quot;</span></span><br><span class="line"><span class="built_in">echo</span> | openssl s_client -connect <span class="string">&quot;<span class="variable">$host</span>:443&quot;</span> -servername <span class="string">&quot;<span class="variable">$host</span>&quot;</span> 2&gt;/dev/null \</span><br><span class="line">  | openssl x509 -noout -checkend $((days*<span class="number">86400</span>)) &gt;/dev/null</span><br></pre></td></tr></table></figure><p>退出码非零就告警，不用解析日期字符串，也不用担心时区格式。</p><h2 id="阈值设多少"><a href="#阈值设多少" class="headerlink" title="阈值设多少"></a>阈值设多少</h2><p>Let’s Encrypt 证书有效期 90 天，续期工具默认在剩余 30 天时尝试续。所以监控阈值要分两级：剩余 21 天还没续上，说明自动续期大概率已经出问题，发普通告警去排查；剩余 7 天，发紧急告警，因为这时人工介入的时间已经不多。只设一个“过期前 3 天”的一级阈值，等于把排查窗口压缩到周末和假期里。</p><p>还要监控续期链路本身，而不只是结果：续期定时器上次运行是否成功、验证用的 80 端口或 DNS 记录是否还通、部署钩子（deploy hook）有没有把新证书推到所有机器并 reload。结果监控是兜底，链路监控才是提前量。</p><h2 id="几个容易漏的点"><a href="#几个容易漏的点" class="headerlink" title="几个容易漏的点"></a>几个容易漏的点</h2><p>第一，内部服务、数据库、消息队列之间的 TLS 证书同样会过期，而且往往是自签的长有效期证书，没人记得它存在。把所有证书列一张清单，哪怕是表格，也比靠记忆强。</p><p>第二，证书链不完整时浏览器可能靠缓存补齐而暂时正常，换个客户端就报错。监控时顺带验证链完整性，比只看到期时间多一层保障。</p><p>第三，告警要发到有人看的地方。证书监控最常见的死法不是没配，而是告警进了没人订阅的邮箱。</p><p>延伸阅读：</p><ul><li><a href="https://blogs.yzy15.dpdns.org/nginx-proxy-timeout-tuning-guide/">Nginx 反向代理超时别乱改</a></li><li><a href="https://blogs.yzy15.dpdns.org/systemd-service-restart-watchdog-guide/">systemd 服务重启与看门狗</a></li></ul>]]>
+    </content>
+    <id>https://blogs.yzy15.dpdns.org/tls-certificate-expiry-monitoring-guide/</id>
+    <link href="https://blogs.yzy15.dpdns.org/tls-certificate-expiry-monitoring-guide/"/>
+    <published>2026-12-31T06:30:00.000Z</published>
+    <summary>自动续期不等于不会过期。讲清为什么监控要查线上实际出示的证书、用 openssl 一行命令判断剩余天数、以及告警阈值怎么设。</summary>
+    <title>证书过期才发现续期失败：TLS 到期监控要查线上而不是查文件</title>
+    <updated>2026-12-31T00:49:36.968Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>mc-yzy15</name>
+    </author>
+    <category term="服务器运维" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"/>
+    <category term="容器" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%AE%B9%E5%99%A8/"/>
+    <category term="Linux" scheme="https://blogs.yzy15.dpdns.org/tags/Linux/"/>
+    <category term="OOM" scheme="https://blogs.yzy15.dpdns.org/tags/OOM/"/>
+    <category term="cgroup" scheme="https://blogs.yzy15.dpdns.org/tags/cgroup/"/>
+    <category term="内存" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%86%85%E5%AD%98/"/>
+    <content>
+      <![CDATA[<p>服务半夜重启，日志最后一行什么都没留下，监控上宿主机内存还剩一半。这种“无声消失”十有八九是 OOM，但 OOM 分两种，查错地方就会得出“内存明明够”的错误结论。</p><h2 id="两种-OOM，触发条件完全不同"><a href="#两种-OOM，触发条件完全不同" class="headerlink" title="两种 OOM，触发条件完全不同"></a>两种 OOM，触发条件完全不同</h2><p>第一种是整机 OOM：物理内存加 swap 全部耗尽，内核按 oom_score 挑一个进程杀掉，<code>dmesg</code> 里会有完整的 <code>Out of memory: Killed process</code> 记录，附带当时所有进程的内存清单。</p><p>第二种是 cgroup OOM：容器或 systemd 服务设了内存上限，这个组内的用量撞到上限，内核只在这个组里挑进程杀。宿主机总内存可能只用了 30%，但对这个容器来说已经“没内存了”。Docker 的 <code>--memory</code>、Compose 的 <code>mem_limit</code>、systemd 的 <code>MemoryMax=</code> 都是在设这个上限。Kubernetes 里 Pod 显示 <code>OOMKilled</code>、退出码 137，通常就是这一类。</p><h2 id="去哪看证据"><a href="#去哪看证据" class="headerlink" title="去哪看证据"></a>去哪看证据</h2><p>cgroup v2 下，每个组在 <code>/sys/fs/cgroup/</code> 有对应目录，三个文件最有用：</p><ul><li><code>memory.max</code>：硬上限，<code>max</code> 表示不限；</li><li><code>memory.current</code>：当前用量，注意它包含 page cache，不是纯进程内存；</li><li><code>memory.events</code>：事件计数，其中的 <code>oom_kill</code> 是这个组里发生过几次 OOM 杀进程，<code>max</code> 是撞上限的次数。</li></ul><p>一个最小的自查脚本（已实测，读不到的文件会显示 None，比如某些环境只挂了部分文件）：</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pathlib</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">read</span>(<span class="params">p</span>):</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">return</span> pathlib.Path(p).read_text().strip()</span><br><span class="line">    <span class="keyword">except</span> OSError:</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> name <span class="keyword">in</span> (<span class="string">&quot;memory.max&quot;</span>, <span class="string">&quot;memory.current&quot;</span>, <span class="string">&quot;memory.events&quot;</span>, <span class="string">&quot;memory.pressure&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(name, read(<span class="string">f&quot;/sys/fs/cgroup/<span class="subst">&#123;name&#125;</span>&quot;</span>))</span><br></pre></td></tr></table></figure><p><code>memory.pressure</code> 是 PSI 压力指标，<code>some avg10</code> 表示最近 10 秒里有任务因内存等待的时间占比。它持续大于 0，说明这个组已经在频繁回收页面，离撞上限不远，比只看用量百分比更早报警。</p><h2 id="三个常见误判"><a href="#三个常见误判" class="headerlink" title="三个常见误判"></a>三个常见误判</h2><p>第一，把 <code>memory.current</code> 当进程内存。它包含文件缓存，数据库、日志密集型服务这个数字天然偏大。想看真实匿名内存，要读 <code>memory.stat</code> 里的 <code>anon</code> 一行。很多“容器内存占用 90%”的告警，其实大半是可回收的缓存。</p><p>第二，只调大限额不查泄漏。<code>oom_kill</code> 计数隔几天涨一次、每次都在业务高峰，先看进程 RSS 的长期趋势：单调爬升是泄漏，阶梯式上涨多半是缓存无上限。调大限额只是把爆炸推迟。</p><p>第三，限额设得比应用自己的缓存还小。比如给 JVM 容器 512MB，却没给堆设上限，JVM 按宿主机内存算出几个 GB 的堆，必然被杀。应用层内存参数（堆大小、连接池、缓存上限）必须和 cgroup 限额对齐，预留至少 20% 给堆外内存和系统开销。</p><h2 id="限额怎么定才合理"><a href="#限额怎么定才合理" class="headerlink" title="限额怎么定才合理"></a>限额怎么定才合理</h2><p>先不限额跑一个完整业务周期，记录 <code>memory.peak</code>（cgroup v2 有这个文件，记录历史峰值）和 <code>anon</code> 的峰值，再按峰值的 1.3 到 1.5 倍设 <code>memory.max</code>，同时设一个稍低的 <code>memory.high</code> 做软限：超过 soft limit 时内核先回收、限速，而不是直接杀进程，给你留出观察和告警的时间。最后把 <code>memory.events</code> 的 <code>oom_kill</code> 计数接入监控，涨了就告警——OOM 应该是被监控到的事件，而不是靠用户投诉发现的事故。</p><p>延伸阅读：</p><ul><li><a href="https://blogs.yzy15.dpdns.org/postgresql-shared-buffers-tuning-myths/">PostgreSQL shared_buffers 不是越大越好</a></li><li><a href="https://blogs.yzy15.dpdns.org/redis-maxmemory-eviction-policy-guide/">Redis maxmemory 与淘汰策略怎么选</a></li></ul>]]>
+    </content>
+    <id>https://blogs.yzy15.dpdns.org/linux-oom-cgroup-memory-guide/</id>
+    <link href="https://blogs.yzy15.dpdns.org/linux-oom-cgroup-memory-guide/"/>
+    <published>2026-12-31T01:15:00.000Z</published>
+    <summary>进程无声消失、宿主机内存却还剩很多，多半是 cgroup 限额触发的 OOM。讲清两种 OOM 的区别、去哪看计数、以及限额该怎么定。</summary>
+    <title>容器被 OOM 杀掉却查不到：先分清 cgroup 限额和整机内存不足</title>
+    <updated>2026-12-31T00:49:36.963Z</updated>
+  </entry>
   <entry>
     <author>
       <name>mc-yzy15</name>
@@ -29,15 +89,15 @@
     <published>2026-12-30T12:15:00.000Z</published>
     <summary>asyncio.timeout 怎么用、CancelledError 为什么必须往外抛、gather 取消时子任务去哪了。用可运行代码讲清异步取消的三个常见坑。</summary>
     <title>Python asyncio 超时与取消：timeout 上下文和 CancelledError 的正确姿势</title>
-    <updated>2026-12-30T03:50:55.831Z</updated>
+    <updated>2026-12-31T00:49:36.965Z</updated>
   </entry>
   <entry>
     <author>
       <name>mc-yzy15</name>
     </author>
     <category term="服务器运维" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"/>
-    <category term="systemd" scheme="https://blogs.yzy15.dpdns.org/tags/systemd/"/>
     <category term="Linux" scheme="https://blogs.yzy15.dpdns.org/tags/Linux/"/>
+    <category term="systemd" scheme="https://blogs.yzy15.dpdns.org/tags/systemd/"/>
     <category term="服务管理" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9C%8D%E5%8A%A1%E7%AE%A1%E7%90%86/"/>
     <category term="Watchdog" scheme="https://blogs.yzy15.dpdns.org/tags/Watchdog/"/>
     <content>
@@ -48,7 +108,7 @@
     <published>2026-12-30T06:40:00.000Z</published>
     <summary>进程还在但不干活，Restart=always 救不了。讲清 Restart 策略的适用边界，以及 WatchdogSec 如何检测假死并自动拉起。</summary>
     <title>systemd 服务老是假死：Restart 策略和 Watchdog 才是正解</title>
-    <updated>2026-12-30T03:50:55.832Z</updated>
+    <updated>2026-12-31T00:49:36.967Z</updated>
   </entry>
   <entry>
     <author>
@@ -68,7 +128,7 @@
     <published>2026-12-30T01:20:00.000Z</published>
     <summary>504 不等于把所有超时调大。讲清 proxy_connect_timeout、proxy_send_timeout、proxy_read_timeout 各自管哪一段，以及怎么从日志判断该改哪一个。</summary>
     <title>Nginx 反向代理超时别乱改：connect、send、read 三个超时各管一段</title>
-    <updated>2026-12-30T03:50:55.830Z</updated>
+    <updated>2026-12-31T00:49:36.964Z</updated>
   </entry>
   <entry>
     <author>
@@ -86,7 +146,7 @@
     <published>2026-12-29T11:30:00.000Z</published>
     <summary>环形缓冲区是流式数据处理的基本功。本文用约 50 行 C 代码实现一个字节环形缓冲区，讲清绕回拷贝为什么要分两段、满和空如何区分。</summary>
     <title>C 语言实现环形缓冲区：绕回拷贝、满空判定与所有权</title>
-    <updated>2026-12-30T03:50:55.823Z</updated>
+    <updated>2026-12-31T00:49:36.956Z</updated>
   </entry>
   <entry>
     <author>
@@ -104,7 +164,7 @@
     <published>2026-12-29T06:00:00.000Z</published>
     <summary>maxmemory=0 加 noeviction 是很多 Redis 实例的默认状态，也是内存涨满后直接报错的元凶。本文按数据用途给出淘汰策略的选择方法。</summary>
     <title>Redis maxmemory 与淘汰策略怎么选：先分清你存的是缓存还是数据</title>
-    <updated>2026-12-30T03:50:55.831Z</updated>
+    <updated>2026-12-31T00:49:36.966Z</updated>
   </entry>
   <entry>
     <author>
@@ -122,7 +182,7 @@
     <published>2026-12-29T01:30:00.000Z</published>
     <summary>shared_buffers 调到内存的四分之一只是起点。本文讲清它和操作系统页缓存的双重缓存关系，以及小内存机器上先防 OOM、再谈性能的调优顺序。</summary>
     <title>PostgreSQL shared_buffers 不是越大越好：小内存机器的调优顺序</title>
-    <updated>2026-12-30T03:50:55.831Z</updated>
+    <updated>2026-12-31T00:49:36.965Z</updated>
   </entry>
   <entry>
     <author>
@@ -141,7 +201,7 @@
     <published>2026-12-28T11:30:00.000Z</published>
     <summary>CSDN 上「十分钟搭建 RAG 知识库」类文章套路雷同。本文拆解其省略的关键环节，并给出带检索验证、引用约束与评测方法的最小可用方案。</summary>
     <title>拆解 CSDN 的 RAG 水文套路，再给你一套能验证的最小知识库方案</title>
-    <updated>2026-12-30T03:50:55.826Z</updated>
+    <updated>2026-12-31T00:49:36.959Z</updated>
   </entry>
   <entry>
     <author>
@@ -149,9 +209,9 @@
     </author>
     <category term="技术教程" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/>
     <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/tags/Windows/"/>
-    <category term="注册表" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%B3%A8%E5%86%8C%E8%A1%A8/"/>
-    <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
     <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
+    <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
+    <category term="注册表" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%B3%A8%E5%86%8C%E8%A1%A8/"/>
     <content>
       <![CDATA[<p>网上流传的 Windows「优化教程」十有八九要你改注册表，却很少有人讲清注册表到底是什么、改坏了怎么恢复。结果是很多人对着 regedit 一通操作，系统出问题了也不知道动过哪里。这篇文章把注册表的物理结构、权限模型和安全修改流程一次讲清——只讲合法、官方支持的方法。</p><h2 id="注册表不是文件，是一组-Hive"><a href="#注册表不是文件，是一组-Hive" class="headerlink" title="注册表不是文件，是一组 Hive"></a>注册表不是文件，是一组 Hive</h2><p>注册表在逻辑上是一棵树：键（Key）像文件夹，值（Value）像文件，值有类型（字符串 REG_SZ、整数 REG_DWORD、二进制 REG_BINARY 等）。但在物理上，这棵树由多个独立文件拼起来，每个文件叫一个 Hive（配置单元）：</p><table><thead><tr><th>根键</th><th>物理文件</th><th>内容</th></tr></thead><tbody><tr><td><code>HKEY_LOCAL_MACHINE\SYSTEM</code></td><td><code>C:\Windows\System32\config\SYSTEM</code></td><td>启动与驱动配置</td></tr><tr><td><code>HKEY_LOCAL_MACHINE\SOFTWARE</code></td><td><code>C:\Windows\System32\config\SOFTWARE</code></td><td>系统与软件的机器级配置</td></tr><tr><td><code>HKEY_LOCAL_MACHINE\SAM</code></td><td><code>C:\Windows\System32\config\SAM</code></td><td>本地账户数据库</td></tr><tr><td><code>HKEY_LOCAL_MACHINE\SECURITY</code></td><td><code>C:\Windows\System32\config\SECURITY</code></td><td>安全策略</td></tr><tr><td><code>HKEY_CURRENT_USER</code></td><td><code>C:\Users\&lt;用户名&gt;\NTUSER.DAT</code></td><td>当前用户的个人配置</td></tr></tbody></table><p><code>HKEY_CLASSES_ROOT</code> 和 <code>HKEY_CURRENT_CONFIG</code> 不是独立文件，而是其他 Hive 的视图或链接。理解这张表有两个实际用处：一是知道「改 HKCU 只影响自己、改 HKLM 影响所有用户」，二是知道备份注册表本质上是备份这几个文件——但它们在系统运行时被独占锁定，不能直接复制，要用系统提供的导出功能。</p><h2 id="为什么有些键管理员也改不了"><a href="#为什么有些键管理员也改不了" class="headerlink" title="为什么有些键管理员也改不了"></a>为什么有些键管理员也改不了</h2><p>和系统文件一样，注册表键也有所有者和访问控制列表（ACL）。<code>HKLM</code> 下很多关键键的所有者是 TrustedInstaller 或 SYSTEM，管理员默认只有读取权限。这是刻意的安全设计：日常运行的管理员权限被恶意程序借用时，不至于随手改掉系统核心配置。</p><p>合法的应对方式不是去夺取所有权乱改，而是先问三个问题：这个键官方有没有文档说明？有没有组策略、设置界面等受支持的修改入口？改动是否可逆？绝大多数「注册表优化」都有对应的图形界面或组策略项，优先用那些。确实需要改键时，也只改自己用户下的 <code>HKCU</code> 或明确知道用途的键，并按下面的流程留后路。</p><p>需要说明的是：SAM、SECURITY 这类 Hive 存放账户与安全数据，任何绕过正常权限去读取或修改它们的做法都属于攻击行为，本文不涉及，也不应尝试。</p><h2 id="安全修改四步"><a href="#安全修改四步" class="headerlink" title="安全修改四步"></a>安全修改四步</h2><p><strong>第一步，先导出备份。</strong> 在 regedit 里右键目标键 →「导出」，存成 <code>.reg</code> 文件；命令行等价操作是：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">reg export &quot;HKCU\Software\Example&quot; D:\backup-example.reg</span><br></pre></td></tr></table></figure><p><code>.reg</code> 文件本质是文本，可以用记事本打开检查里面到底有什么。双击导入或 <code>reg import</code> 即可恢复到导出时的状态。注意导出只备份你选的那个键及其子键，改之前选对范围。</p><p><strong>第二步，记录原值。</strong> 改之前把原值抄下来或截图。很多教程只写「把 X 改成 1」，不写默认值是多少；系统更新后默认值可能变化，留记录才能判断问题是不是自己改出来的。</p><p><strong>第三步，一次只改一处，改完验证。</strong> 同时改五处、重启后出问题，你根本不知道是哪一处。改一处、验证效果、再改下一处，慢但可定位。涉及 <code>HKLM</code> 的改动通常需要重启或重新登录才生效，验证时别忘了这一点。</p><p><strong>第四步，用系统还原点兜底。</strong> 做较大范围的系统调整前，先手动创建一个还原点（设置 → 系统 → 系统保护，或 PowerShell 的 <code>Checkpoint-Computer</code>）。还原点会快照注册表 Hive 和系统文件，改坏了能整体回退，比逐个导入 <code>.reg</code> 省事得多。</p><h2 id="命令行工具：reg-exe-的合法用途"><a href="#命令行工具：reg-exe-的合法用途" class="headerlink" title="命令行工具：reg.exe 的合法用途"></a>命令行工具：reg.exe 的合法用途</h2><p><code>reg.exe</code> 是系统自带的注册表命令行工具，适合脚本化查询和备份：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">:: 查询某个值</span><br><span class="line">reg query &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot;</span><br><span class="line"></span><br><span class="line">:: 导出备份</span><br><span class="line">reg export &quot;HKCU\Software\Microsoft\Windows\CurrentVersion\Run&quot; D:\run-backup.reg</span><br></pre></td></tr></table></figure><p>上面查的是当前用户的开机自启项——排查「开机自己弹出来的程序」时，这是第一个该看的地方；同理 <code>HKLM\...\Run</code> 是所有用户的自启项，修改需要管理员权限，且应先确认每个条目对应什么程序，不要看到不认识的就删，驱动和安全软件的自启项删错了会出故障。</p><h2 id="几个常见误区"><a href="#几个常见误区" class="headerlink" title="几个常见误区"></a>几个常见误区</h2><ul><li><strong>「清理注册表能让系统变快」</strong>：现代 Windows 的注册表是带索引的数据库，残留的空键对性能影响可以忽略；所谓清理工具删错键的风险远大于收益，不建议使用。</li><li><strong>「改注册表能解锁隐藏性能」</strong>：多数流传的「优化键」要么是旧系统遗留、要么根本不被当前系统读取，改了没效果，少数还会破坏默认行为。</li><li><strong>「.reg 文件双击就行」</strong>：网上下载的 <code>.reg</code> 文件等于让别人替你改系统配置，导入前务必用记事本打开看清改了哪些键。</li></ul><h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>注册表是多个 Hive 文件拼成的配置数据库，<code>HKCU</code> 是你自己的、<code>HKLM</code> 是整台机器的；关键键被 TrustedInstaller 锁住是安全设计，不是故障。真要改：先导出、记原值、一次一处、还原点兜底。做到这四步，注册表就从「玄学优化」变成了可控的系统配置。</p><h2 id="改之前先确认来源"><a href="#改之前先确认来源" class="headerlink" title="改之前先确认来源"></a>改之前先确认来源</h2><p>最后强调一次信息来源。注册表键的用途以微软官方文档、组策略说明和软件厂商支持文档为准；论坛帖子和短视频里流传的「神键」大多没有出处，有些甚至是把其他 Windows 版本的键搬过来，在当前系统上根本不会被读取。判断一个注册表改动是否靠谱，有个简单标准：能不能找到官方文档对应条目、改动前后效果能不能验证、能不能一键恢复。三条都满足再动手；只满足「别人说有用」的，就不要拿自己的系统做实验。系统配置的原则始终是可逆、可验证、可追溯。</p><p>站内延伸阅读：</p><ul><li><a href="/exe-dll-trustedinstaller-permissions/">EXE 与 DLL 是什么？TrustedInstaller 又是谁：Windows 权限一次讲清</a></li><li><a href="/windows-service-account-least-privilege/">Windows 服务账户与最小权限</a></li></ul>]]>
     </content>
@@ -160,7 +220,7 @@
     <published>2026-12-28T08:40:00.000Z</published>
     <summary>注册表不是一个文件，而是一组 Hive 文件。本文讲清 HKLM/HKCU 的物理位置、为什么有些键管理员也改不了，以及备份、导出与恢复的合法安全做法。</summary>
     <title>Windows 注册表到底存在哪：Hive 文件、权限与安全的修改方法</title>
-    <updated>2026-12-30T03:50:55.834Z</updated>
+    <updated>2026-12-31T00:49:36.969Z</updated>
   </entry>
   <entry>
     <author>
@@ -179,7 +239,7 @@
     <published>2026-12-28T07:00:00.000Z</published>
     <summary>C 语言进阶教程：用链地址法从零实现字符串到整数的哈希表，讲清哈希函数、冲突处理、删除与内存释放，全部代码经 gcc 编译运行验证。</summary>
     <title>C 语言进阶：从零实现一个哈希表，理解冲突、扩容与内存所有权</title>
-    <updated>2026-12-30T03:50:55.823Z</updated>
+    <updated>2026-12-31T00:49:36.956Z</updated>
   </entry>
   <entry>
     <author>
@@ -198,7 +258,7 @@
     <published>2026-12-28T05:20:00.000Z</published>
     <summary>MCP 规范把服务器能力分成 Tools、Resources、Prompts 三种原语，区别在于谁决定使用。本文讲清分工原则、常见误用与设计检查清单。</summary>
     <title>MCP 三原语怎么分工：Tools、Resources、Prompts 别再全塞成工具</title>
-    <updated>2026-12-30T03:50:55.829Z</updated>
+    <updated>2026-12-31T00:49:36.964Z</updated>
   </entry>
   <entry>
     <author>
@@ -217,7 +277,7 @@
     <published>2026-12-28T02:40:00.000Z</published>
     <summary>前缀缓存靠精确匹配复用计算，排对提示词顺序就能大幅降低输入成本与首字延迟。本文讲清命中条件、测算方法与常见失效原因，附可运行测算脚本。</summary>
     <title>LLM 前缀缓存实战：把提示词排对顺序，输入成本能砍掉一大半</title>
-    <updated>2026-12-30T03:50:55.829Z</updated>
+    <updated>2026-12-31T00:49:36.963Z</updated>
   </entry>
   <entry>
     <author>
@@ -236,7 +296,7 @@
     <published>2026-12-28T01:10:00.000Z</published>
     <summary>Anthropic 12 月 21 日发布 Claude Opus 5.6 与 Sonnet 5.6，价格与 5.5 持平。本文依据官方公告与文档梳理规格、迁移注意事项和选型方法。</summary>
     <title>Claude Opus 5.6 与 Sonnet 5.6 发布：价格没涨，选型逻辑却变了</title>
-    <updated>2026-12-30T03:50:55.825Z</updated>
+    <updated>2026-12-31T00:49:36.959Z</updated>
   </entry>
   <entry>
     <author>
@@ -255,7 +315,7 @@
     <published>2026-12-21T03:20:00.000Z</published>
     <summary>LLM API 网关的限流、重试、熔断怎么做才不翻车：令牌桶、指数退避加抖动、尊重 Retry-After、幂等与熔断半开，附可运行的 Python 示例。</summary>
     <title>LLM API 网关实战：限流、重试与熔断，三个不做就等着半夜报警的设计</title>
-    <updated>2026-12-30T03:50:55.829Z</updated>
+    <updated>2026-12-31T00:49:36.963Z</updated>
   </entry>
   <entry>
     <author>
@@ -263,9 +323,9 @@
     </author>
     <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/categories/Windows/"/>
     <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/tags/Windows/"/>
-    <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
-    <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
     <category term="服务账户" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9C%8D%E5%8A%A1%E8%B4%A6%E6%88%B7/"/>
+    <category term="权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9D%83%E9%99%90/"/>
+    <category term="系统原理" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E5%8E%9F%E7%90%86/"/>
     <content>
       <![CDATA[<p>在 Windows 上装一个服务，安装程序经常默认让它跑在 LocalSystem 下。能跑，但这是把本机最高权限发给了一个可能只需要读一个文件夹的程序。服务账户选错，是 Windows 服务器上最常见、也最容易改的安全问题。本文只讲合法的系统管理方法。</p><h2 id="四种账户到底有什么区别"><a href="#四种账户到底有什么区别" class="headerlink" title="四种账户到底有什么区别"></a>四种账户到底有什么区别</h2><p><strong>LocalSystem（SYSTEM）</strong>：本机最高权限，能访问几乎所有文件和注册表，对外访问网络时以计算机账户身份出现。系统核心服务用它没问题，第三方服务用它，等于这个服务一旦被攻破，攻击者直接拿到整台机器。</p><p><strong>LocalService</strong>：权限很低的本地账户，访问网络时以匿名身份出现。适合完全不需要网络身份、只需本地低权限的服务。</p><p><strong>NetworkService</strong>：本地权限同样低，但访问网络时以计算机账户身份出现。适合需要访问共享文件夹、域内资源，但不需要本机高权限的服务。</p><p><strong>虚拟服务账户（Virtual Service Account）</strong>：形如 <code>NT SERVICE\服务名</code>，Windows 7&#x2F;Server 2008 R2 起提供。每个服务一个独立身份，不需要你管理密码，系统自动处理；你可以像给普通用户一样，只给它某个文件夹的读写权限。这是现在新部署服务的首选。</p><p>还有一种是<strong>组托管服务账户（gMSA）</strong>，域环境里用，密码由域控自动轮换，适合多台服务器共用同一服务身份的场景。个人电脑和单机服务器用虚拟服务账户就够了。</p><h2 id="怎么看一个服务现在跑在什么账户下"><a href="#怎么看一个服务现在跑在什么账户下" class="headerlink" title="怎么看一个服务现在跑在什么账户下"></a>怎么看一个服务现在跑在什么账户下</h2><p>用管理员身份打开终端，合法命令即可：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sc.exe qc 服务名</span><br></pre></td></tr></table></figure><p>输出里的 <code>SERVICE_START_NAME</code> 就是登录账户。图形界面也可以：<code>services.msc</code> 里看「登录为」一列，或者双击服务看「登录」选项卡。想批量盘点，用 PowerShell：</p><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-CimInstance</span> Win32_Service |</span><br><span class="line">  <span class="built_in">Select-Object</span> Name, StartName |</span><br><span class="line">  <span class="built_in">Where-Object</span> &#123; <span class="variable">$_</span>.StartName <span class="operator">-eq</span> <span class="string">&#x27;LocalSystem&#x27;</span> &#125;</span><br></pre></td></tr></table></figure><p>先盘点，再动手。很多服务跑 LocalSystem 只是因为安装程序偷懒，并非真的需要。</p><h2 id="把服务降权到虚拟服务账户"><a href="#把服务降权到虚拟服务账户" class="headerlink" title="把服务降权到虚拟服务账户"></a>把服务降权到虚拟服务账户</h2><p>以一个自建服务 <code>MyApp</code> 为例，步骤是先给权限、再换账户、最后验证：</p><ol><li>给数据目录授权：文件夹属性 → 安全 → 添加 <code>NT SERVICE\MyApp</code>，只给「修改」权限，不要给「完全控制」；</li><li>在 <code>services.msc</code> 里把登录账户改成 <code>NT SERVICE\MyApp</code>，密码留空（系统自动管理）；</li><li>重启服务，检查日志和功能是否正常；</li><li>如果服务需要访问网络共享，确认对方共享权限里有这台计算机的账户（虚拟服务账户在网络上以计算机身份出现）。</li></ol><p>如果服务确实需要某个特权（比如监听低端口、写事件日志），优先单独授予对应用户权限（<code>secpol.msc</code> → 本地策略 → 用户权限分配），而不是直接升回 LocalSystem。</p><h2 id="判断标准：一张简单的决策表"><a href="#判断标准：一张简单的决策表" class="headerlink" title="判断标准：一张简单的决策表"></a>判断标准：一张简单的决策表</h2><ul><li>只需本地低权限、不碰网络：LocalService 或虚拟服务账户；</li><li>需要访问域内共享&#x2F;资源：NetworkService、虚拟服务账户或 gMSA；</li><li>需要精细控制它能碰哪些文件夹：虚拟服务账户；</li><li>明确需要本机最高权限（驱动相关、系统级工具）：LocalSystem，但要能说出为什么。</li></ul><p>原则只有一条：<strong>权限给到刚好能干活为止。</strong> 服务被攻破是概率问题，攻破后能造成多大损失，是你选账户时就决定了的。</p><h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul><li><a href="/exe-dll-trustedinstaller-permissions/">EXE&#x2F;DLL 与 TrustedInstaller 权限原理</a></li><li><a href="/project-security-checklist/">项目安全清单：上线前逐项核对</a></li></ul>]]>
     </content>
@@ -274,7 +334,7 @@
     <published>2026-12-21T02:40:00.000Z</published>
     <summary>Windows 服务默认跑在 LocalSystem 是常见安全隐患。本文讲清 LocalSystem、LocalService、NetworkService 与虚拟服务账户的区别及合法配置方法。</summary>
     <title>Windows 服务账户别乱选：LocalSystem、NetworkService 与虚拟服务账户</title>
-    <updated>2026-12-30T03:50:55.834Z</updated>
+    <updated>2026-12-31T00:49:36.969Z</updated>
   </entry>
   <entry>
     <author>
@@ -293,7 +353,7 @@
     <published>2026-12-21T01:50:00.000Z</published>
     <summary>C 语言进阶教程：用 malloc/realloc 实现可扩容的动态数组，再用 fopen/fwrite 把数据持久化到文件，全部代码经 gcc 编译运行验证。</summary>
     <title>C 语言进阶：自己实现动态数组，并把数据存进文件</title>
-    <updated>2026-12-30T03:50:55.823Z</updated>
+    <updated>2026-12-31T00:49:36.956Z</updated>
   </entry>
   <entry>
     <author>
@@ -312,7 +372,7 @@
     <published>2026-12-21T00:45:00.000Z</published>
     <summary>Anthropic 现行 Claude 阵容为 Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 四档。本文按任务类型与成本给出选型方法，避免一律上最贵的。</summary>
     <title>Claude 四档模型怎么选：Fable 5.2、Opus 5.5、Sonnet 5.5、Haiku 5.5 选型表</title>
-    <updated>2026-12-30T03:50:55.825Z</updated>
+    <updated>2026-12-31T00:49:36.959Z</updated>
   </entry>
   <entry>
     <author>
@@ -331,65 +391,6 @@
     <published>2026-12-20T23:30:00.000Z</published>
     <summary>GPT-Live-1.2 于 2026 年 12 月 18 日发布，支持全双工视频与屏幕共享。本文核对官方定价、可用范围与 API 接入要点，帮你判断是否值得接入。</summary>
     <title>GPT-Live-1.2 全双工视频实测指南：能听能说还能看，开发者该怎么接入</title>
-    <updated>2026-12-30T03:50:55.828Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>mc-yzy15</name>
-    </author>
-    <category term="技术随笔" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%8A%80%E6%9C%AF%E9%9A%8F%E7%AC%94/"/>
-    <category term="大模型" scheme="https://blogs.yzy15.dpdns.org/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/"/>
-    <category term="CSDN" scheme="https://blogs.yzy15.dpdns.org/tags/CSDN/"/>
-    <category term="AI水文" scheme="https://blogs.yzy15.dpdns.org/tags/AI%E6%B0%B4%E6%96%87/"/>
-    <category term="本地部署" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2/"/>
-    <category term="Ollama" scheme="https://blogs.yzy15.dpdns.org/tags/Ollama/"/>
-    <content>
-      <![CDATA[<p>在 CSDN 搜「本地部署大模型」或「免费 API」，你会看到几百篇结构一模一样的文章：标题带「零成本」「保姆级」「一文搞懂」，正文从「随着 AI 技术的飞速发展」讲起，贴几条命令，最后附一个来路不明的 API 中转站链接。这些文章大多不是人写的，也不是给人看的——它们是给搜索引擎和广告主看的。这篇先拆套路，再把这个主题真正能用的方案写给你。</p><h2 id="水文的五个典型特征"><a href="#水文的五个典型特征" class="headerlink" title="水文的五个典型特征"></a>水文的五个典型特征</h2><ol><li><strong>标题承诺与正文无关</strong>：「零成本替换云 API」点进去，通篇不谈成本，只贴安装命令。真正的零成本要算硬件、电费和维护时间，水文从不算账。</li><li><strong>命令对、语境错</strong>：命令本身可能是对的，但版本、系统、硬件条件全缺失。你照着做报错，文章里没有排查部分，因为作者自己也没跑过。</li><li><strong>关键处留白</strong>：模型选哪个、显存要多少、并发怎么办、数据安全怎么保证——全用「根据实际情况调整」糊弄过去。恰恰是这些地方决定方案能不能用。</li><li><strong>夹带私货</strong>：讲到一半突然推荐某个 API 中转站、某张云服务器优惠券，链接带推广参数。这类文章的真正目的就是这个链接。</li><li><strong>时效造假</strong>：模型名、工具版本停留在一年前，标题却写着「2026 最新」。AI 领域半年就是一代，旧文换标题是水文的基本操作。</li></ol><p>识别方法很简单：<strong>看作者有没有算账、有没有报错排查、有没有说清「不适合谁」</strong>。三样都没有，直接关掉。</p><h2 id="真方案：本地部署大模型，先算硬件账"><a href="#真方案：本地部署大模型，先算硬件账" class="headerlink" title="真方案：本地部署大模型，先算硬件账"></a>真方案：本地部署大模型，先算硬件账</h2><p>本地部署的价值是数据不出内网、没有调用费、断网可用；代价是硬件和能力上限。先按显存选模型（4-bit 量化为参考）：</p><table><thead><tr><th>显存</th><th>适合的模型规模</th><th>体验预期</th></tr></thead><tbody><tr><td>6–8GB</td><td>7B–8B 量化</td><td>日常问答、摘要、简单代码可用</td></tr><tr><td>12–16GB</td><td>14B 量化</td><td>代码与推理明显更稳</td></tr><tr><td>24GB</td><td>32B 量化</td><td>接近可用生产力工具</td></tr><tr><td>无独显</td><td>3B–4B 或 CPU 推理</td><td>只能体验，速度慢</td></tr></tbody></table><p>没有合适显卡就别硬上本地，云 API 按量付费对低频使用反而更便宜——这句话水文永远不会告诉你。</p><h2 id="实操：Ollama-三步跑通本地-API"><a href="#实操：Ollama-三步跑通本地-API" class="headerlink" title="实操：Ollama 三步跑通本地 API"></a>实操：Ollama 三步跑通本地 API</h2><p>Ollama 是目前最省事的本地推理工具，安装后拉模型、起服务：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1. 安装（Linux/macOS；Windows 用官网安装包）</span></span><br><span class="line">curl -fsSL https://ollama.com/install.sh | sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 拉取并运行模型（按显存换模型名）</span></span><br><span class="line">ollama pull qwen3:8b</span><br><span class="line">ollama run qwen3:8b</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 验证本地 API（OpenAI 兼容接口）</span></span><br><span class="line">curl http://localhost:11434/v1/chat/completions \</span><br><span class="line">  -H <span class="string">&quot;Content-Type: application/json&quot;</span> \</span><br><span class="line">  -d <span class="string">&#x27;&#123;&quot;model&quot;:&quot;qwen3:8b&quot;,&quot;messages&quot;:[&#123;&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;用一句话解释什么是大模型推理&quot;&#125;]&#125;&#x27;</span></span><br></pre></td></tr></table></figure><p>第三步能返回 JSON，就说明本地服务已经是标准接口：你项目里把 OpenAI SDK 的 <code>base_url</code> 改成 <code>http://localhost:11434/v1</code>，其余代码不用动。</p><h2 id="水文不讲的四个坑"><a href="#水文不讲的四个坑" class="headerlink" title="水文不讲的四个坑"></a>水文不讲的四个坑</h2><ul><li><strong>并发</strong>：本地单实例默认串行处理请求，多人同时用会排队。内部工具要加队列，或用 <code>OLLAMA_NUM_PARALLEL</code> 提高并发，但会瓜分显存。</li><li><strong>上下文长度</strong>：模型标称的上下文不等于你显存能跑满的长度，长文档任务要实测，别按标称值设计。</li><li><strong>Docker 里的 localhost</strong>：容器内访问宿主机的 Ollama 不能填 localhost，要填宿主机局域网 IP，并让 Ollama 监听 <code>0.0.0.0</code>——但监听全网卡意味着局域网可达，务必配合防火墙，别把本地 API 裸奔到公网。</li><li><strong>能力边界</strong>：8B 模型写摘要、抽字段、做分类很稳；复杂推理、多轮工具调用、长代码生成会明显露怯。正确架构是本地兜底日常请求，难题路由到云端强模型，而不是二选一。</li></ul><h2 id="验收标准"><a href="#验收标准" class="headerlink" title="验收标准"></a>验收标准</h2><p>跑通不算完，用这三条验收：连续发 20 个真实任务看成功率；测首 token 延迟和生成速度是否在可接受范围；断网状态下确认服务仍可用。三条都过，本地部署才算真正落地。</p><h2 id="结语"><a href="#结语" class="headerlink" title="结语"></a>结语</h2><p>CSDN 水文的问题不在于 AI 参与写作，而在于没人验证、没人负责、只为流量。判断一篇文章值不值得看，就看它敢不敢算账、敢不敢写失败情况、敢不敢说「这方案不适合你」。能做到这三点的文章，哪怕是 AI 辅助写的，也值得收藏。</p><p>相关阅读：<a href="/local-model-deployment-guide-2026/">本地模型部署指南</a>、<a href="/chatgpt-agent-knowledge-engineering/">ChatGPT + Agent + 知识工程</a>、<a href="/prompt-injection-ai-security/">提示注入与 Agent 安全</a>。</p>]]>
-    </content>
-    <id>https://blogs.yzy15.dpdns.org/csdn-ai-water-posts-local-llm/</id>
-    <link href="https://blogs.yzy15.dpdns.org/csdn-ai-water-posts-local-llm/"/>
-    <published>2026-12-20T10:00:00.000Z</published>
-    <summary>CSDN 上「零成本本地部署大模型」「免费 API」类文章套路高度雷同。本文拆解水文的识别方法，并给出一套带硬件账、验证步骤和避坑清单的 Ollama 本地部署真方案。</summary>
-    <title>拆解 CSDN 的 AI 水文套路，再给你一套真能跑的本地大模型方案</title>
-    <updated>2026-12-30T03:50:55.826Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>mc-yzy15</name>
-    </author>
-    <category term="技术教程" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/>
-    <category term="Windows" scheme="https://blogs.yzy15.dpdns.org/tags/Windows/"/>
-    <category term="DLL" scheme="https://blogs.yzy15.dpdns.org/tags/DLL/"/>
-    <category term="EXE" scheme="https://blogs.yzy15.dpdns.org/tags/EXE/"/>
-    <category term="TrustedInstaller" scheme="https://blogs.yzy15.dpdns.org/tags/TrustedInstaller/"/>
-    <category term="系统权限" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%B3%BB%E7%BB%9F%E6%9D%83%E9%99%90/"/>
-    <content>
-      <![CDATA[<p>每个 Windows 用户都遇到过这一幕：想删一个系统文件，系统说你没有权限；你明明是管理员，点「以管理员身份运行」还是不行，最后弹窗告诉你需要 TrustedInstaller 的权限。这篇文章把 EXE、DLL 和 TrustedInstaller 三件事一次讲清。</p><h2 id="EXE-与-DLL：同一种文件，两种角色"><a href="#EXE-与-DLL：同一种文件，两种角色" class="headerlink" title="EXE 与 DLL：同一种文件，两种角色"></a>EXE 与 DLL：同一种文件，两种角色</h2><p>EXE 和 DLL 底层是同一种格式，叫 PE（Portable Executable）。文件开头有 DOS 头和 PE 头，里面记录了代码段、数据段、导入表（我需要哪些外部函数）、导出表（我提供哪些函数）等信息。区别在角色：</p><ul><li><strong>EXE 是入口</strong>：双击后操作系统为它创建进程，从它的入口点开始执行。</li><li><strong>DLL 是共享库</strong>：它不能独立运行，而是被某个进程加载进自己的地址空间，提供现成的函数。多个程序可以共用同一个 DLL，省内存也方便统一更新——系统更新时替换一个 DLL，一批程序同时受益。</li></ul><p>程序启动时，Windows 加载器会读 EXE 的导入表，逐个找到依赖的 DLL 并加载，再把函数地址填好，程序才能跑。找不到 DLL 或版本不对，就是经典的「由于找不到 xxx.dll，无法继续执行代码」。DLL 的查找有固定顺序（程序所在目录、系统目录等），这也是为什么把来路不明的 DLL 丢进程序目录是危险操作——等于让程序执行陌生人的代码。</p><h2 id="为什么系统文件改不了"><a href="#为什么系统文件改不了" class="headerlink" title="为什么系统文件改不了"></a>为什么系统文件改不了</h2><p>Windows 的权限不只看「是不是管理员」，还看文件的所有者（Owner）和访问控制列表（ACL）。<code>C:\Windows</code> 下大多数系统文件的所有者不是你，也不是 Administrators 组，而是 <strong>TrustedInstaller</strong>。管理员默认只有读取和执行权限，没有修改和删除权限。</p><p>这是刻意设计：管理员账户是日常使用中最高频被攻击的目标。如果管理员能随手改系统文件，任何以管理员权限运行的恶意程序都能替换系统组件、长期潜伏。把系统文件锁在 TrustedInstaller 名下，等于给系统完整性加了一道与日常权限隔离的墙。</p><h2 id="TrustedInstaller-到底是什么"><a href="#TrustedInstaller-到底是什么" class="headerlink" title="TrustedInstaller 到底是什么"></a>TrustedInstaller 到底是什么</h2><p>TrustedInstaller 是 Windows Modules Installer 服务（服务名就是 TrustedInstaller）使用的特殊账户，正式名称是 <code>NT SERVICE\TrustedInstaller</code>。它的职责是安装、修改和删除 Windows 更新与系统组件：打补丁、启用&#x2F;关闭 Windows 功能、修复系统文件时，都是它在动手。</p><p>关键区别在这里：</p><table><thead><tr><th></th><th>管理员</th><th>TrustedInstaller</th></tr></thead><tbody><tr><td>身份</td><td>你的账户所属组</td><td>系统服务账户</td></tr><tr><td>能装软件、改设置</td><td>能</td><td>不负责</td></tr><tr><td>能改系统文件</td><td>默认不能</td><td>能，这是它的本职</td></tr><tr><td>日常登录使用</td><td>是</td><td>否</td></tr></tbody></table><p>所以「我是管理员为什么还不行」答案很简单：管理员管的是这台机器的使用，TrustedInstaller 管的是系统本身的完整性，两把钥匙开两把锁。</p><h2 id="系统文件出问题，合法的修复路径"><a href="#系统文件出问题，合法的修复路径" class="headerlink" title="系统文件出问题，合法的修复路径"></a>系统文件出问题，合法的修复路径</h2><p>不要一上来就想着抢权限。系统自带了正规工具，按顺序用：</p><figure class="highlight bat"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">:: <span class="number">1</span>. 扫描并修复受保护的系统文件</span><br><span class="line">sfc /scannow</span><br><span class="line"></span><br><span class="line">:: <span class="number">2</span>. 如果 sfc 修不好，先修复组件存储，再重跑 sfc</span><br><span class="line">DISM /Online /Cleanup-Image /RestoreHealth</span><br><span class="line">sfc /scannow</span><br></pre></td></tr></table></figure><ul><li><code>sfc</code> 会校验系统文件签名，发现被篡改或损坏就从组件存储恢复官方版本；</li><li><code>DISM</code> 修复的是组件存储本身，必要时从 Windows Update 拉取干净文件；</li><li>两者都以管理员身份在终端运行即可，不需要也不应该去动 TrustedInstaller 的权限。</li></ul><h2 id="关于「获取所有权」：能做，但要想清楚"><a href="#关于「获取所有权」：能做，但要想清楚" class="headerlink" title="关于「获取所有权」：能做，但要想清楚"></a>关于「获取所有权」：能做，但要想清楚</h2><p>网上很多教程教用 <code>takeown</code> 和 <code>icacls</code> 把系统文件所有权抢过来再删除。这在技术上可行，但风险要说清：</p><ol><li>改了所有者和 ACL 后，Windows 更新可能因为校验失败而报错，系统进入难以修复的状态；</li><li>被你「解锁」的系统文件，从此对管理员权限的恶意程序也不设防；</li><li>删错一个关键 DLL，系统可能直接蓝屏或无法启动，修复成本远高于当初想解决的问题。</li></ol><p>合理的使用场景只有一个：你明确知道自己在改什么、改完如何还原、且有完整备份。否则，遇到 TrustedInstaller 拦路，先想想是不是该用 sfc&#x2F;DISM、卸载程序或系统还原，而不是抢钥匙。</p><h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>EXE 是程序入口，DLL 是共享的代码库，加载器按导入表把它们拼起来运行；TrustedInstaller 是守护系统文件的服务账户，管理员改不了系统文件是安全设计而非故障。理解这三层关系，你再看 Windows 的报错弹窗，就知道它在保护什么、该用哪把钥匙开门。</p><p>相关阅读：<a href="/c-language-beginner-guide/">C 语言入门教程</a>、<a href="/project-security-checklist/">上线前必做：个人项目安全体检清单</a>。</p>]]>
-    </content>
-    <id>https://blogs.yzy15.dpdns.org/exe-dll-trustedinstaller-permissions/</id>
-    <link href="https://blogs.yzy15.dpdns.org/exe-dll-trustedinstaller-permissions/"/>
-    <published>2026-12-20T08:00:00.000Z</published>
-    <summary>从 PE 文件结构讲起，解释 EXE 与 DLL 的区别、DLL 如何被加载、为什么系统文件删不掉、TrustedInstaller 与管理员的权限区别，以及 sfc/DISM 等合法修复方法。</summary>
-    <title>EXE 与 DLL 是什么？TrustedInstaller 又是谁：Windows 权限一次讲清</title>
-    <updated>2026-12-30T03:50:55.827Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>mc-yzy15</name>
-    </author>
-    <category term="技术教程" scheme="https://blogs.yzy15.dpdns.org/categories/%E6%8A%80%E6%9C%AF%E6%95%99%E7%A8%8B/"/>
-    <category term="C语言" scheme="https://blogs.yzy15.dpdns.org/tags/C%E8%AF%AD%E8%A8%80/"/>
-    <category term="编程入门" scheme="https://blogs.yzy15.dpdns.org/tags/%E7%BC%96%E7%A8%8B%E5%85%A5%E9%97%A8/"/>
-    <category term="指针" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%8C%87%E9%92%88/"/>
-    <category term="教程" scheme="https://blogs.yzy15.dpdns.org/tags/%E6%95%99%E7%A8%8B/"/>
-    <content>
-      <![CDATA[<p>C 语言难学，难的往往不是语法，而是第一步：环境装不上、报错看不懂、写了半天不知道程序到底怎么跑起来。这篇教程按「先跑通，再理解」的顺序来，所有代码都可以直接复制编译。</p><h2 id="第一步：装编译器"><a href="#第一步：装编译器" class="headerlink" title="第一步：装编译器"></a>第一步：装编译器</h2><p>C 程序需要先被编译成机器能执行的程序，负责这件事的工具叫编译器，最常用的是 GCC。</p><ul><li><strong>Windows</strong>：安装 MSYS2，在它的终端里执行 <code>pacman -S mingw-w64-ucrt-x86_64-gcc</code>，然后把 <code>C:\msys64\ucrt64\bin</code> 加入系统 PATH。也可以用 Visual Studio 自带的 MSVC，但命令行体验不如 GCC 直观。</li><li><strong>macOS</strong>：终端执行 <code>xcode-select --install</code>，会装上 clang（用法与 gcc 基本一致）。</li><li><strong>Linux</strong>：Debian&#x2F;Ubuntu 执行 <code>sudo apt install gcc</code>，Fedora 执行 <code>sudo dnf install gcc</code>。</li></ul><p>装完在终端输入 <code>gcc --version</code>，能打印版本号就说明就绪。</p><h2 id="第二步：第一个程序"><a href="#第二步：第一个程序" class="headerlink" title="第二步：第一个程序"></a>第二步：第一个程序</h2><p>新建文件 <code>hello.c</code>：</p><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;Hello, C!\n&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>编译并运行：</p><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">gcc -Wall -Wextra -o hello hello.c</span><br><span class="line">./hello</span><br></pre></td></tr></table></figure><p>逐行理解：<code>#include &lt;stdio.h&gt;</code> 引入标准输入输出库，<code>printf</code> 来自这里；<code>main</code> 是程序入口，操作系统从这里开始执行；<code>return 0</code> 表示正常结束。<code>-Wall -Wextra</code> 让编译器打开警告——<strong>警告不是噪音，它是免费的老师</strong>，初学阶段请把每条警告都看懂再往下走。</p><h2 id="第三步：变量与类型"><a href="#第三步：变量与类型" class="headerlink" title="第三步：变量与类型"></a>第三步：变量与类型</h2><p>变量是给一块内存起名字。C 要求先声明类型，因为不同类型占的空间和解释方式不同：</p><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="type">int</span> age = <span class="number">20</span>;          <span class="comment">/* 整数 */</span></span><br><span class="line">    <span class="type">double</span> height = <span class="number">1.75</span>;  <span class="comment">/* 小数 */</span></span><br><span class="line">    <span class="type">char</span> grade = <span class="string">&#x27;A&#x27;</span>;      <span class="comment">/* 单个字符 */</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;age=%d height=%.2f grade=%c\n&quot;</span>, age, height, grade);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p><code>%d</code>、<code>%.2f</code>、<code>%c</code> 是格式占位符，必须和后面的变量类型一一对应。对应错了，编译器会警告，运行时可能输出乱码甚至崩溃——这是新手最常见的坑之一。</p><h2 id="第四步：控制流——让程序做选择和重复"><a href="#第四步：控制流——让程序做选择和重复" class="headerlink" title="第四步：控制流——让程序做选择和重复"></a>第四步：控制流——让程序做选择和重复</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="type">int</span> sum = <span class="number">0</span>;</span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">1</span>; i &lt;= <span class="number">100</span>; i++) &#123;</span><br><span class="line">        sum += i;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (sum &gt; <span class="number">5000</span>) &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;sum=%d, big\n&quot;</span>, sum);</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">&quot;sum=%d, small\n&quot;</span>, sum);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p><code>for</code> 循环负责重复，<code>if/else</code> 负责分支。再加上 <code>while</code> 循环和 <code>switch</code>，就凑齐了控制流的全部家当。记住：条件里写比较用 <code>==</code>，写成单个 <code>=</code> 是赋值，编译器警告会提醒你。</p><h2 id="第五步：函数——把代码打包复用"><a href="#第五步：函数——把代码打包复用" class="headerlink" title="第五步：函数——把代码打包复用"></a>第五步：函数——把代码打包复用</h2><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">add</span><span class="params">(<span class="type">int</span> a, <span class="type">int</span> b)</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> a + b;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;3 + 4 = %d\n&quot;</span>, add(<span class="number">3</span>, <span class="number">4</span>));</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>函数声明写清三件事：返回类型、名字、参数。把重复逻辑抽成函数，程序才开始有结构。注意 C 里参数默认是「传值」：函数里改参数，不会影响外面的变量——想改外面的变量，就轮到指针出场了。</p><h2 id="第六步：指针入门——地址也是数据"><a href="#第六步：指针入门——地址也是数据" class="headerlink" title="第六步：指针入门——地址也是数据"></a>第六步：指针入门——地址也是数据</h2><p>指针就是「存地址的变量」。<code>&amp;x</code> 取变量 x 的地址，<code>*p</code> 取地址 p 指向的值：</p><figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">void</span> <span class="title function_">swap</span><span class="params">(<span class="type">int</span> *a, <span class="type">int</span> *b)</span> &#123;</span><br><span class="line">    <span class="type">int</span> tmp = *a;</span><br><span class="line">    *a = *b;</span><br><span class="line">    *b = tmp;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">(<span class="type">void</span>)</span> &#123;</span><br><span class="line">    <span class="type">int</span> x = <span class="number">1</span>, y = <span class="number">2</span>;</span><br><span class="line">    swap(&amp;x, &amp;y);</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">&quot;x=%d y=%d\n&quot;</span>, x, y);  <span class="comment">/* 输出 x=2 y=1 */</span></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><p>理解指针记住三条纪律：第一，指针必须指向有效的内存才能解引用，野指针是崩溃之源；第二，数组名在大多数场合会退化为指向首元素的指针，所以数组和指针总是一起出现；第三，用完 <code>malloc</code> 申请的内存要 <code>free</code>，这是进阶话题，但意识要从第一天建立。</p><h2 id="常见报错速查"><a href="#常见报错速查" class="headerlink" title="常见报错速查"></a>常见报错速查</h2><ul><li><code>undefined reference to ...</code>：链接阶段找不到函数实现，通常是忘了链接库或函数只有声明没有定义。</li><li><code>implicit declaration of function</code>：忘了 <code>#include</code> 对应的头文件。</li><li>程序一运行就崩：优先怀疑数组越界和野指针，用 <code>gcc -g -fsanitize=address</code> 编译再运行，sanitizer 会直接指出出事的那一行。</li></ul><h2 id="接下来学什么"><a href="#接下来学什么" class="headerlink" title="接下来学什么"></a>接下来学什么</h2><p>按顺序补：数组与字符串、结构体、文件读写、动态内存、多文件工程与 Makefile。每学一个概念就写一个小程序验证，不要只看不敲。C 的价值不在于写业务，而在于它逼你理解内存和机器——理解了这一层，再学任何语言都快。</p><p>相关阅读：<a href="/hexo-blog-deploy-guide/">从 0 到 1 搭博客</a>、<a href="/exe-dll-trustedinstaller-permissions/">EXE 与 DLL 原理</a>。</p>]]>
-    </content>
-    <id>https://blogs.yzy15.dpdns.org/c-language-beginner-guide/</id>
-    <link href="https://blogs.yzy15.dpdns.org/c-language-beginner-guide/"/>
-    <published>2026-12-20T06:00:00.000Z</published>
-    <summary>面向零基础的 C 语言入门教程：安装编译器、写第一个程序，依次讲变量、控制流、函数与指针入门，全部代码示例可直接编译运行，并附常见报错排查。</summary>
-    <title>C 语言入门教程：从装环境到指针，零基础写出第一个能跑的程序</title>
-    <updated>2026-12-30T03:50:55.823Z</updated>
+    <updated>2026-12-31T00:49:36.962Z</updated>
   </entry>
 </feed>
