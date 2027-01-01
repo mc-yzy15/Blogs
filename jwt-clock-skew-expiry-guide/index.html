@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设 | Yzy15's Blog - 技术分享与生活记录</title><meta name="author" content="mc-yzy15"><meta name="copyright" content="mc-yzy15"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="签发方和校验方时钟差几十秒，就会出现刚签发的令牌被判过期或未生效。讲清 exp、nbf、iat 的校验逻辑和 leeway 容忍值的合理设置。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设">
+<meta property="og:url" content="https://blogs.yzy15.dpdns.org/jwt-clock-skew-expiry-guide/">
+<meta property="og:site_name" content="Yzy15&#39;s Blog - 技术分享与生活记录">
+<meta property="og:description" content="签发方和校验方时钟差几十秒，就会出现刚签发的令牌被判过期或未生效。讲清 exp、nbf、iat 的校验逻辑和 leeway 容忍值的合理设置。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blogs.yzy15.dpdns.org/img/butterfly-icon.png">
+<meta property="article:published_time" content="2027-01-11T06:30:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T04:44:51.672Z">
+<meta property="article:author" content="mc-yzy15">
+<meta property="article:tag" content="JWT">
+<meta property="article:tag" content="安全">
+<meta property="article:tag" content="时钟同步">
+<meta property="article:tag" content="鉴权">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blogs.yzy15.dpdns.org/img/favicon.ico">
+<meta name="twitter:site" content="@mc_yzy15"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设",
+  "url": "https://blogs.yzy15.dpdns.org/jwt-clock-skew-expiry-guide/",
+  "image": "https://blogs.yzy15.dpdns.org/img/butterfly-icon.png",
+  "datePublished": "2027-01-11T06:30:00.000Z",
+  "dateModified": "2027-01-01T04:44:51.672Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "mc-yzy15",
+      "url": "https://yzy15.dpdns.org"
+    }
+  ]
+}
+</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Yzy15's Blog - 技术分享与生活记录",
+      "item": "https://blogs.yzy15.dpdns.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "开发实践",
+      "item": "https://blogs.yzy15.dpdns.org/categories/%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设",
+      "item": "https://blogs.yzy15.dpdns.org/jwt-clock-skew-expiry-guide/"
+    }
+  ]
+}
+</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blogs.yzy15.dpdns.org/jwt-clock-skew-expiry-guide/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-HK1JGTYX4N"></script><script>window.dataLayer = window.dataLayer || []
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date())
+gtag('config', 'G-HK1JGTYX4N')
+btf.addGlobalFn('pjaxComplete', () => {
+  gtag('config', 'G-HK1JGTYX4N', {'page_path': window.location.pathname})
+}, 'google_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/apple.css"><link rel="alternate" href="/atom.xml" title="Yzy15's Blog - 技术分享与生活记录" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yzy15's Blog - 技术分享与生活记录</span></a><a class="nav-page-title" href="/"><span class="site-name">JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">JWT 明明没过期却被拒：时钟偏差和 leeway 怎么设</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-11T06:30:00.000Z" title="发表于 2027-01-11 14:30:00">2027-01-11</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-01T04:44:51.672Z" title="更新于 2027-01-01 12:44:51">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5/">开发实践</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>用户刚登录就被踢回登录页，日志里写着令牌已过期，但签发时间明明是刚刚。这类问题十有八九不是代码逻辑错，而是两台机器的时钟对不上：签发方快了 30 秒，校验方按自己的时间算，令牌的过期时间 <code>exp</code> 已经落在过去了。</p>
+<h2 id="JWT-的时间字段怎么校验"><a href="#JWT-的时间字段怎么校验" class="headerlink" title="JWT 的时间字段怎么校验"></a>JWT 的时间字段怎么校验</h2><p>JWT 的载荷里有三个时间字段，都是 Unix 秒级时间戳：<code>iat</code> 是签发时间，<code>nbf</code> 是生效时间（在此之前不接受），<code>exp</code> 是过期时间（在此之后不接受）。校验方的判断很直白：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">now = <span class="number">1700000000</span></span><br><span class="line">exp = now - <span class="number">20</span>          <span class="comment"># 签发方时钟快，令牌看起来已过期 20 秒</span></span><br><span class="line"><span class="built_in">print</span>(now &lt; exp)        <span class="comment"># False，被拒</span></span><br><span class="line"><span class="built_in">print</span>(now &lt; exp + <span class="number">30</span>)   <span class="comment"># True，容忍 30 秒偏差后通过</span></span><br></pre></td></tr></table></figure>
+
+<p>实测结果就是这样：不设容忍直接拒绝，设了 30 秒 leeway 就通过。leeway（时钟容忍值）是主流 JWT 库都提供的参数，校验时把 <code>exp</code> 往后放宽 leeway 秒、<code>nbf</code> 往前放宽 leeway 秒，专门吸收机器之间的时钟误差。</p>
+<h2 id="leeway-设多少"><a href="#leeway-设多少" class="headerlink" title="leeway 设多少"></a>leeway 设多少</h2><p>先治根：所有机器开 NTP 同步，正常情况下偏差在毫秒到一秒量级。leeway 是兜底，不是替代品，设 30 到 60 秒足够覆盖偶发的同步漂移。设得太大等于变相延长令牌有效期——leeway 300 秒意味着过期 5 分钟内的令牌还能用，对短有效期令牌（比如 15 分钟）这已经是三分之一的延长，安全模型就被改了。</p>
+<p>反方向也一样：校验方时钟慢，令牌 <code>nbf</code> 在未来会被判「尚未生效」。排查时先对比两台机器的系统时间，别先盯着代码。</p>
+<h2 id="顺带把签名校验做对"><a href="#顺带把签名校验做对" class="headerlink" title="顺带把签名校验做对"></a>顺带把签名校验做对</h2><p>时间校验之前必须先验签名，否则攻击者改个 <code>exp</code> 就能续命。HS256 的签名是对 <code>header.payload</code> 两段 base64url 文本做 HMAC：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> base64, hashlib, hmac, json</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">b64</span>(<span class="params">x</span>): <span class="keyword">return</span> base64.urlsafe_b64encode(x).rstrip(<span class="string">b&#x27;=&#x27;</span>)</span><br><span class="line">header = b64(json.dumps(&#123;<span class="string">&#x27;alg&#x27;</span>: <span class="string">&#x27;HS256&#x27;</span>, <span class="string">&#x27;typ&#x27;</span>: <span class="string">&#x27;JWT&#x27;</span>&#125;).encode())</span><br><span class="line">payload = b64(json.dumps(&#123;<span class="string">&#x27;sub&#x27;</span>: <span class="string">&#x27;u1&#x27;</span>, <span class="string">&#x27;exp&#x27;</span>: exp&#125;).encode())</span><br><span class="line">sig = b64(hmac.new(<span class="string">b&#x27;secret&#x27;</span>, header + <span class="string">b&#x27;.&#x27;</span> + payload,</span><br><span class="line">                   hashlib.sha256).digest())</span><br><span class="line">token = header + <span class="string">b&#x27;.&#x27;</span> + payload + <span class="string">b&#x27;.&#x27;</span> + sig</span><br></pre></td></tr></table></figure>
+
+<p>生产环境用成熟库校验并显式指定允许的算法，拒绝 <code>alg: none</code>；HS256 用 32 字节以上随机密钥，写死在仓库里的密钥等于没有。</p>
+<p>排查顺序：先对时钟，再看 leeway，最后才怀疑令牌本身。</p>
+<p>延伸阅读：</p>
+<ul>
+<li><a href="https://blogs.yzy15.dpdns.org/tls-certificate-expiry-monitoring-guide/">证书过期才发现续期失败：TLS 到期监控</a></li>
+<li><a href="https://blogs.yzy15.dpdns.org/mcp-tools-resources-prompts-design/">MCP 三原语怎么分工</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="https://yzy15.dpdns.org">mc-yzy15</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blogs.yzy15.dpdns.org/jwt-clock-skew-expiry-guide/">https://blogs.yzy15.dpdns.org/jwt-clock-skew-expiry-guide/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。<strong>禁止商用</strong>。转载请注明来源 <a href="https://blogs.yzy15.dpdns.org" target="_blank">Yzy15's Blog - 技术分享与生活记录</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E5%AE%89%E5%85%A8/">安全</a><a class="post-meta__tags" href="/tags/JWT/">JWT</a><a class="post-meta__tags" href="/tags/%E9%89%B4%E6%9D%83/">鉴权</a><a class="post-meta__tags" href="/tags/%E6%97%B6%E9%92%9F%E5%90%8C%E6%AD%A5/">时钟同步</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>感谢您的支持，您的赞赏是我持续创作的动力！</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" target="_blank"><img class="post-qr-code-img" src="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" alt="微信赞赏"/ loading='lazy'></a><div class="post-qr-code-desc">微信赞赏</div></li></ul></div></div><div class="rec-card ad-slot ad-placement"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/file-upload-magic-bytes-validation-guide/" title="上传文件别只看扩展名：用魔数校验真实类型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">上传文件别只看扩展名：用魔数校验真实类型</div></div><div class="info-2"><div class="info-item-1">文件上传校验里最常见的写法是查扩展名：只允许 .jpg、.png。问题是扩展名是文件名的一部分，攻击者把脚本改名成 shell.jpg 就绕过去了；Content-Type 头同样是客户端自己填的，想写什么写什么。这两个信号都来自不可信的一方，不能作为安全判断依据。 魔数：文件自己声明的类型大多数二进制格式在文件开头有固定的字节序列，叫魔数（magic bytes）。PNG 永远以 89 50 4E 47 开头，JPEG 以 FF D8 FF 开头，PDF 以 %PDF 开头。读取文件前几个字节比对，就能知道它实际是什么： 123456789101112def sniff(data):    if data.startswith(b&#x27;\x89PNG\r\n\x1a\n&#x27;):        return &#x27;png&#x27;    if data.startswith(b&#x27;\xff\xd8\xff&#x27;):        return &#x27;jpeg&#x27;    if data.startswith(b&#x27;%PDF&...</div></div></div></a><a class="pagination-related" href="/cursor-pagination-vs-offset-guide/" title="分页越翻越慢还重复：游标分页为什么比 OFFSET 稳"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">分页越翻越慢还重复：游标分页为什么比 OFFSET 稳</div></div><div class="info-2"><div class="info-item-1">列表接口用 LIMIT 20 OFFSET 10000 翻到第 500 页时变慢，很多人第一反应是加索引。索引确实要加，但 OFFSET 本身有个结构问题：数据库必须先数出前面 10000 行再丢掉，翻得越深，丢得越多。另一个更隐蔽的问题是数据在翻页期间有插入时，同一条记录会在两页里重复出现，或者被直接跳过。 重复是怎么发生的用一列数字模拟：第一页取 1 到 5，期间有人插入了 0，第二页用 OFFSET 取到的就是 5 到 9，5 重复了。游标分页记住第一页最后一条的排序键，下一页从「大于 5」开始取，插入的数据在游标之前，不影响后面的页。 123456rows = list(range(1, 21))page1 = rows[:5]              # [1, 2, 3, 4, 5]rows.insert(0, 0)             # 翻页期间插入新数据page2_offset = rows[5:10]     # [5, 6, 7, 8, 9]，5 重复page2_cursor = [r for r in rows if r &gt; page1[-1]...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/project-security-checklist/" title="上线前必做：我的个人项目安全体检清单"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-02</div><div class="info-item-2">上线前必做：我的个人项目安全体检清单</div></div><div class="info-2"><div class="info-item-1">上线前必做：我的个人项目安全体检清单 前阵子我给自己所有对外开放的项目做了一次系统性的安全审查。说实话，过程相当丢人——我以为我写得挺安全的，结果查出一串「低级但致命」的问题：有接口裸奔在公网、有密钥可能进过日志、有出站请求能打到内网地址。这篇文章不是安全专家的说教，是一个普通开发者「被自己吓到之后」整理出的自查清单。所有面向公网、接收外部输入的项目，都建议在上线前照着过一遍。  为什么要做这件事：一次真实的惊吓事情起因很偶然。一个朋友半开玩笑地说要帮我「测试」一下接口，结果他花了不到半小时就找到两个问题：一个是某个调试接口居然不需要鉴权就能访问内部数据，另一个是某个功能存在被用来探测内网的风险。 那天晚上我把所有项目都翻出来复查，越查越心虚。最让我后怕的不是技术有多难，而是——这些问题全都不是「高深的漏洞」，而是「基本的卫生问题」。 写代码时只要多想一步就能避免，而我当时就是没多想那一步。 所以这篇清单的定位很清楚：不是让你成为安全专家，而是帮你把最基本的地基打牢。 地基不牢，上面盖多漂亮的楼都是白搭。 体检第一项：密钥和配置这是最基础、也最容易被忽视的一项。检查要点：  密钥...</div></div></div></a><a class="pagination-related" href="/llm-api-gateway-year-one/" title="自建 LLM API 网关一年复盘：鉴权、限流、渠道与账单，我踩过的坑"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-01</div><div class="info-item-2">自建 LLM API 网关一年复盘：鉴权、限流、渠道与账单，我踩过的坑</div></div><div class="info-2"><div class="info-item-1">自建 LLM API 网关一年复盘：鉴权、限流、渠道与账单，我踩过的坑 去年我把自己搭的 AI API 网关正式对外开放（就是博客里的「瀛光 API」），到现在刚好一年出头。这一年里，被 DDoS 问候过、被上游渠道限流过、被账单教过做人、也被自己写出来的安全漏洞吓出一身冷汗。这篇不是架构圣经，是一个小团队&#x2F;个人开发者视角的实战复盘，把那些「书上不会写、踩了才知道」的坑尽量讲清楚。  为什么要自己搭网关，而不是直接卖上游的 key先说动机。早期我做 AI 相关的小工具，直接在代码里调各家官方 API，各自维护 key、各自算账。很快发现三个痛点：  多供应商切换太痛。 官方 API 的格式、鉴权、限流策略各不相同，每次换渠道都要改代码。 账单和用量完全黑盒。 用户用了多少、花了我多少钱、谁在薅羊毛，统统不清楚。 key 泄露的代价太高。 官方 key 一旦泄露，要么被刷爆，要么只能整把作废重来。  所以我才决定在中间加一层「网关」：对外统一接口格式（OpenAI 兼容），对内做渠道路由、鉴权、配额和计量。 用户在网关拿一把独立的 key，我可以在中间做限流、做熔断、做账...</div></div></div></a><a class="pagination-related" href="/autonomous-workflow-audit/" title="自动化工作流的审计与可回滚设计"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-06</div><div class="info-item-2">自动化工作流的审计与可回滚设计</div></div><div class="info-2"><div class="info-item-1">自动化工作流的审计与可回滚设计当 Agent 从”回答问题”进化到”替你下单、发邮件、改配置、结报销”，企业上马的就不只是一个 AI 项目，而是一套需要被治理的生产系统。很多试点项目在 Demo 阶段惊艳全场，一进生产就出事，缺的不是模型能力，而是围绕自动化工作流的护栏设计。 第一层护栏：最小权限与动态授权Agent 不应拿到”一把万能钥匙”。合理做法是把任务拆成能力单元，每个单元只授予完成任务所需的最小权限，并采用动态授权：危险操作（转账、删除、发布）在执行前临时申请，超时自动失效。静态的”全量管理员”授权模式必须废弃，这是审计的前提——权限边界不清，事后根本说不清是谁在何时做了什么。 第二层护栏：全量、不可篡改的审计自动化系统的日志要比人工系统更严格，因为故障可能批量发生。审计至少要记录四个要素：谁发起的指令、模型看到了什么上下文、实际执行了什么动作、每个动作的结果。日志应做到只追加、不可篡改，并覆盖人-Agent 之间、Agent-系统之间的所有交互。一旦出问题，审计日志是定责、止损与改进的唯一依据。 第三层护栏：风险分级的人工闸门不是所有操作都要人批，但也不是任何操作都能...</div></div></div></a><a class="pagination-related" href="/file-upload-magic-bytes-validation-guide/" title="上传文件别只看扩展名：用魔数校验真实类型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-11</div><div class="info-item-2">上传文件别只看扩展名：用魔数校验真实类型</div></div><div class="info-2"><div class="info-item-1">文件上传校验里最常见的写法是查扩展名：只允许 .jpg、.png。问题是扩展名是文件名的一部分，攻击者把脚本改名成 shell.jpg 就绕过去了；Content-Type 头同样是客户端自己填的，想写什么写什么。这两个信号都来自不可信的一方，不能作为安全判断依据。 魔数：文件自己声明的类型大多数二进制格式在文件开头有固定的字节序列，叫魔数（magic bytes）。PNG 永远以 89 50 4E 47 开头，JPEG 以 FF D8 FF 开头，PDF 以 %PDF 开头。读取文件前几个字节比对，就能知道它实际是什么： 123456789101112def sniff(data):    if data.startswith(b&#x27;\x89PNG\r\n\x1a\n&#x27;):        return &#x27;png&#x27;    if data.startswith(b&#x27;\xff\xd8\xff&#x27;):        return &#x27;jpeg&#x27;    if data.startswith(b&#x27;%PDF&...</div></div></div></a><a class="pagination-related" href="/environment-variable-config-management-guide/" title="配置别写死在代码里：环境变量管理的四个规矩"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-09</div><div class="info-item-2">配置别写死在代码里：环境变量管理的四个规矩</div></div><div class="info-2"><div class="info-item-1">同一份代码要跑开发、测试、生产三个环境，配置写死在代码里，意味着每次换环境都要改代码、重新打包，还容易把生产密钥提交进仓库。环境变量是把配置和代码分开的最简单办法，但用得随手照样出事。 规矩一：启动时集中读取并校验不要在业务代码各处随手读环境变量。启动时集中读一遍，缺了必填项直接报错退出，而不是运行到半夜用到时才崩。失败要早、要响： 123456import osos.environ[&quot;PORT&quot;] = &quot;8080&quot;os.environ[&quot;DEBUG&quot;] = &quot;true&quot;port = int(os.environ[&quot;PORT&quot;])debug = os.environ[&quot;DEBUG&quot;].lower() in (&quot;1&quot;, &quot;true&quot;, &quot;yes&quot;)print(port, debug)  # 8080 True  本地实测：字符串转整数、布尔解析都正常。注意布尔值最容易翻车：环境变量里全是字符串，&quot...</div></div></div></a><a class="pagination-related" href="/cybercab-safety-first-week/" title="Cybercab 上路第一周的争议：让行、翻车与接管"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-04</div><div class="info-item-2">Cybercab 上路第一周的争议：让行、翻车与接管</div></div><div class="info-2"><div class="info-item-1">Cybercab 上路第一周的争议：让行、翻车与接管Cybercab 上线运营的第一周，社交媒体上的讨论就炸了锅：有人拍下它在路口过度谨慎地反复让行，有人记录到它面对复杂路况时的迟疑，也有关于远程接管的零星报道。这些争议并非全是坏消息——它们恰恰是”全无人运营”从演示走向真实的必然过程。 争议一：过度谨慎的”礼貌病”多位乘客与路人反映，Cybercab 在遇到其他车辆、行人或视线不清时会表现出”过度谨慎”：长时间停在路口不敢转、为让行一辆远处的车而迟迟不动。这是全无人系统的典型”安全偏置”——在没有安全员的兜底下，系统宁可保守也不冒险。对乘客这是体验问题（迟到），对行业这其实是设计使然：在安全与效率之间，第一代产品必然选择安全。 争议二：偶发的”非人行为”有视频显示 Cybercab 在某些场景下的行为不符合人类驾驶预期——比如在无保护左转时的犹豫、对特殊交通标志的理解偏差。这类”非人行为”提醒我们一个事实：自动驾驶的决策逻辑与人类不同，它不靠”懂交规”而靠”数据统计下的最安全选择”。 当训练数据没覆盖到的长尾情况出现时，系统的反应就会显得”怪”。随着里程积累，这类情况的频率应该...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">mc-yzy15</div><div class="author-info-description">Yzy15的个人博客 | 技术教程 · 编程经验 · 学习笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/mc-yzy15"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://yzy15.dpdns.org" target="_blank" title="个人主页"><i class="fas fa-home" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/mc-yzy15" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yingmoliuguang@yeah.net" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/1338637552" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00a1d6;"></i></a><a class="social-icon" href="https://t.me/ShuangXiang_Dddddavidd_bot" target="_blank" title="Telegram"><i class="fab fa-telegram" style="color: #0088cc;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #ff6600;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！AI 大模型、Agent 与编程教程，只写真实可用的方案。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#JWT-%E7%9A%84%E6%97%B6%E9%97%B4%E5%AD%97%E6%AE%B5%E6%80%8E%E4%B9%88%E6%A0%A1%E9%AA%8C"><span class="toc-number">1.</span> <span class="toc-text">JWT 的时间字段怎么校验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#leeway-%E8%AE%BE%E5%A4%9A%E5%B0%91"><span class="toc-number">2.</span> <span class="toc-text">leeway 设多少</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%BA%E5%B8%A6%E6%8A%8A%E7%AD%BE%E5%90%8D%E6%A0%A1%E9%AA%8C%E5%81%9A%E5%AF%B9"><span class="toc-number">3.</span> <span class="toc-text">顺带把签名校验做对</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/linux-umask-shared-directory-permissions/" title="共享目录总有人改不了文件：umask 和 setgid 一次讲清">共享目录总有人改不了文件：umask 和 setgid 一次讲清</a><time datetime="2027-01-17T06:30:00.000Z" title="发表于 2027-01-17 14:30:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/cron-timezone-dst-pitfalls/" title="定时任务在夏令时那天跑了两次或零次：时区坑排查">定时任务在夏令时那天跑了两次或零次：时区坑排查</a><time datetime="2027-01-17T01:15:00.000Z" title="发表于 2027-01-17 09:15:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/token-bucket-rate-limit-algorithm/" title="限流为什么用令牌桶：允许突发，又守住平均速率">限流为什么用令牌桶：允许突发，又守住平均速率</a><time datetime="2027-01-16T12:45:00.000Z" title="发表于 2027-01-16 20:45:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/python-gil-multiprocessing-cpu-bound/" title="Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程">Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程</a><time datetime="2027-01-16T06:30:00.000Z" title="发表于 2027-01-16 14:30:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/database-index-not-used-function-like/" title="索引建了却不走：函数包裹列和前导通配符是两大杀手">索引建了却不走：函数包裹列和前导通配符是两大杀手</a><time datetime="2027-01-16T01:15:00.000Z" title="发表于 2027-01-16 09:15:00">2027-01-16</time></div></div></div></div><div class="card-widget rec-card"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By mc-yzy15</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="/js/tw_cn.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><div class="js-pjax"></div><script src="/js/webinfo-stats.js"></script><script src="/js/content-loader.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

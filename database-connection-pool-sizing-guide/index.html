@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>数据库连接池不是越大越好：用并发量和耗时算出合理池大小 | Yzy15's Blog - 技术分享与生活记录</title><meta name="author" content="mc-yzy15"><meta name="copyright" content="mc-yzy15"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="连接池开太大拖垮数据库，开太小请求排队。本文用一个简单公式估算池大小，讲清等待超时、连接回收和多实例叠加的坑。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="数据库连接池不是越大越好：用并发量和耗时算出合理池大小">
+<meta property="og:url" content="https://blogs.yzy15.dpdns.org/database-connection-pool-sizing-guide/">
+<meta property="og:site_name" content="Yzy15&#39;s Blog - 技术分享与生活记录">
+<meta property="og:description" content="连接池开太大拖垮数据库，开太小请求排队。本文用一个简单公式估算池大小，讲清等待超时、连接回收和多实例叠加的坑。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blogs.yzy15.dpdns.org/img/butterfly-icon.png">
+<meta property="article:published_time" content="2027-01-08T12:45:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T04:44:51.669Z">
+<meta property="article:author" content="mc-yzy15">
+<meta property="article:tag" content="并发">
+<meta property="article:tag" content="性能调优">
+<meta property="article:tag" content="数据库">
+<meta property="article:tag" content="连接池">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blogs.yzy15.dpdns.org/img/favicon.ico">
+<meta name="twitter:site" content="@mc_yzy15"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "数据库连接池不是越大越好：用并发量和耗时算出合理池大小",
+  "url": "https://blogs.yzy15.dpdns.org/database-connection-pool-sizing-guide/",
+  "image": "https://blogs.yzy15.dpdns.org/img/butterfly-icon.png",
+  "datePublished": "2027-01-08T12:45:00.000Z",
+  "dateModified": "2027-01-01T04:44:51.669Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "mc-yzy15",
+      "url": "https://yzy15.dpdns.org"
+    }
+  ]
+}
+</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Yzy15's Blog - 技术分享与生活记录",
+      "item": "https://blogs.yzy15.dpdns.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "后端开发",
+      "item": "https://blogs.yzy15.dpdns.org/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "数据库连接池不是越大越好：用并发量和耗时算出合理池大小",
+      "item": "https://blogs.yzy15.dpdns.org/database-connection-pool-sizing-guide/"
+    }
+  ]
+}
+</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blogs.yzy15.dpdns.org/database-connection-pool-sizing-guide/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-HK1JGTYX4N"></script><script>window.dataLayer = window.dataLayer || []
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date())
+gtag('config', 'G-HK1JGTYX4N')
+btf.addGlobalFn('pjaxComplete', () => {
+  gtag('config', 'G-HK1JGTYX4N', {'page_path': window.location.pathname})
+}, 'google_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '数据库连接池不是越大越好：用并发量和耗时算出合理池大小',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/apple.css"><link rel="alternate" href="/atom.xml" title="Yzy15's Blog - 技术分享与生活记录" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yzy15's Blog - 技术分享与生活记录</span></a><a class="nav-page-title" href="/"><span class="site-name">数据库连接池不是越大越好：用并发量和耗时算出合理池大小</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">数据库连接池不是越大越好：用并发量和耗时算出合理池大小</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-08T12:45:00.000Z" title="发表于 2027-01-08 20:45:00">2027-01-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-01T04:44:51.669Z" title="更新于 2027-01-01 12:44:51">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E5%90%8E%E7%AB%AF%E5%BC%80%E5%8F%91/">后端开发</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>连接池参数常被当成「越大越快」来调，结果数据库连接数爆了、上下文切换吃掉 CPU，整体反而更慢。池大小本质是并发闸门，应该按业务的实际并发和单次查询耗时来算，而不是拍脑袋。</p>
+<h2 id="一个够用的估算公式"><a href="#一个够用的估算公式" class="headerlink" title="一个够用的估算公式"></a>一个够用的估算公式</h2><p>需要的连接数约等于「每秒请求数 × 单请求占用连接的秒数」。比如接口 200 QPS、每次查询占连接 50 毫秒：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">print</span>(<span class="number">200</span> * <span class="number">0.05</span>)  <span class="comment"># 10.0</span></span><br></pre></td></tr></table></figure>
+
+<p>本地算得 10，也就是池开 10 到 15 就够，留三到五成余量应对毛刺。开到 100 不会更快，只会让 100 个查询同时压数据库，把排队从应用层挪到数据库层，还更难观测。注意占用时间是连接被借走的整个时长，包括事务里夹着的业务逻辑——事务里发网络请求，占用时间直接翻几倍，公式立刻失效，这类代码要先改。</p>
+<h2 id="三个配套参数"><a href="#三个配套参数" class="headerlink" title="三个配套参数"></a>三个配套参数</h2><p>第一，等待超时：拿不到连接等多久就报错。设太长，请求全堆在等待里，超时雪崩；设太短，毛刺时误杀。按接口的整体超时预算切分，等待只占一小段。第二，连接最大存活时间：定期回收重建，避免用到已被数据库或中间件悄悄断掉的连接，表现为偶发报错。第三，最小空闲连接：保底几个，流量突增时不用现建连接，但别保太多空转。</p>
+<h2 id="多实例叠加的坑"><a href="#多实例叠加的坑" class="headerlink" title="多实例叠加的坑"></a>多实例叠加的坑</h2><p>池大小是单实例的数，总连接数等于池大小乘实例数，再乘每个实例的进程数。扩容时实例翻倍，数据库连接也翻倍，上限先爆。算池大小时把部署规模算进去，并在数据库侧看实际连接数验证。多个服务共用一个数据库时，更要给每个服务划额度，防止一个服务把连接吃光拖垮其他服务。</p>
+<p>调完用监控验证：连接池等待队列长度、拿连接耗时、数据库活跃连接数，三个指标一起看。等待队列长期为零、活跃连接在合理区间，池大小就是对的。</p>
+<p>延伸阅读：</p>
+<ul>
+<li><a href="https://blogs.yzy15.dpdns.org/postgresql-shared-buffers-tuning-myths/">PostgreSQL shared_buffers 调优误区</a></li>
+<li><a href="https://blogs.yzy15.dpdns.org/sqlite-wal-concurrent-writes-guide/">SQLite WAL 并发写入</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="https://yzy15.dpdns.org">mc-yzy15</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blogs.yzy15.dpdns.org/database-connection-pool-sizing-guide/">https://blogs.yzy15.dpdns.org/database-connection-pool-sizing-guide/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。<strong>禁止商用</strong>。转载请注明来源 <a href="https://blogs.yzy15.dpdns.org" target="_blank">Yzy15's Blog - 技术分享与生活记录</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a><a class="post-meta__tags" href="/tags/%E8%BF%9E%E6%8E%A5%E6%B1%A0/">连接池</a><a class="post-meta__tags" href="/tags/%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98/">性能调优</a><a class="post-meta__tags" href="/tags/%E5%B9%B6%E5%8F%91/">并发</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>感谢您的支持，您的赞赏是我持续创作的动力！</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" target="_blank"><img class="post-qr-code-img" src="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" alt="微信赞赏"/ loading='lazy'></a><div class="post-qr-code-desc">微信赞赏</div></li></ul></div></div><div class="rec-card ad-slot ad-placement"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/health-check-endpoint-design-guide/" title="健康检查接口别只返回 ok：存活、就绪、依赖三层分开"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">健康检查接口别只返回 ok：存活、就绪、依赖三层分开</div></div><div class="info-2"><div class="info-item-1">很多服务的健康检查接口永远返回 ok，哪怕数据库已经连不上了。负载均衡看着它健康，继续把流量打过来，用户看到的却是满屏报错。健康检查要分层设计，每层回答不同的问题。 存活与就绪是两回事存活检查回答「进程还活着吗」，失败的动作是重启进程。它应该极轻，只看进程本身能不能响应，绝不能依赖外部服务——数据库抖动时把所有实例都重启，只会雪上加霜。就绪检查回答「现在能接流量吗」，失败的动作是摘掉流量但不重启。依赖的数据库、缓存连不上，就绪检查失败，流量切到其他实例，等依赖恢复自动回来。把两者混成一个接口，是健康检查最常见的设计错误。 依赖检查的深度就绪检查里查依赖，查到什么程度有讲究。查连接能不能建立、发一条最轻的探活命令，够了；不要在健康检查里跑真实业务查询，流量大时检查本身就成了负载。聚合逻辑也要想清楚： 12345def healthy(checks):    return all(checks.values()), [k for k, v in checks.items() if not v]print(healthy(&#123;&quot;db&quot;: True, &quo...</div></div></div></a><a class="pagination-related" href="/python-tracemalloc-memory-leak-guide/" title="Python 内存越跑越大：用 tracemalloc 快照对比定位泄漏行"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Python 内存越跑越大：用 tracemalloc 快照对比定位泄漏行</div></div><div class="info-2"><div class="info-item-1">Python 服务跑几天内存翻倍，重启就好。先分清两种情况：内存涨到某个水位后稳定，多半是缓存或内存池的正常行为；持续单调上涨不回落，才是泄漏。确认是泄漏后，标准库的 tracemalloc 能直接告诉你哪一行在分配。 快照对比的基本用法123456import tracemalloctracemalloc.start()s1 = tracemalloc.take_snapshot()data = [bytearray(1024) for _ in range(1000)]  # 模拟泄漏分配s2 = tracemalloc.take_snapshot()print(s2.compare_to(s1, &quot;lineno&quot;)[0])  本地实测输出指向分配那一行：大小增加约 1064 KiB、对象数增加 2001，和代码里分配 1000 个 1KiB 的 bytearray 对得上。真实排查时，把两次快照隔开一段时间（比如跑完一轮业务流量），对比结果按增量排序，排第一的那一行就是重点嫌疑。 常见泄漏来源第一，全局缓存无上限：字典或列表只进不出，key 是用户 ID...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/sqlite-wal-concurrent-writes-guide/" title="SQLite 报 database is locked：WAL 模式和 busy_timeout 要一起配"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">SQLite 报 database is locked：WAL 模式和 busy_timeout 要一起配</div></div><div class="info-2"><div class="info-item-1">小服务用 SQLite 存数据，平时好好的，流量一上来日志里开始刷 database is locked，于是有人得出结论”SQLite 不能并发，该换数据库了”。多数情况下结论下早了：默认配置本来就没给并发留余地，两个开关打开之后，单机中小并发完全够用。 默认模式为什么容易锁SQLite 默认的回滚日志（rollback journal）模式下，写事务要拿排他锁，写的时候读者也进不来。更关键的是默认 busy_timeout 是 0：拿不到锁立刻报错，不等。于是两个请求同一毫秒写库，其中一个直接失败，看起来像”并发能力为零”，其实是”零等待”。 两个开关123PRAGMA journal_mode=WAL;PRAGMA busy_timeout=5000;PRAGMA synchronous=NORMAL;  WAL（Write-Ahead Logging）把写操作先追加到 -wal 文件，读者读主库加 WAL 的一致视图，读写可以同时进行；写者之间仍然串行，但排队而不是互斥报错。busy_timeout=5000 让拿不到写锁的连接最多等 5 秒再放弃，短事务排队基本都能等到...</div></div></div></a><a class="pagination-related" href="/cf-d1-sqlite-schema-migration/" title="边缘 SQLite 的 Schema 迁移：把 DDL 当作可回滚的发布流程"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-09-13</div><div class="info-item-2">边缘 SQLite 的 Schema 迁移：把 DDL 当作可回滚的发布流程</div></div><div class="info-2"><div class="info-item-1">边缘 SQLite 的 Schema 迁移：把 DDL 当作可回滚的发布流程应用代码可以灰度、可以回滚、可以同时跑两个版本，但数据库 schema 只有一个。在边缘 SQLite 场景下，这个矛盾会被放大：因为边缘应用是就近执行的，多个版本的 Worker 可能同时在线，它们会同时按自己的假设读写同一套表结构。本文讨论的是如何在这种约束下做 schema 迁移，而不是教 ALTER TABLE 的语法。 SQLite 的 DDL 特性如何约束迁移设计SQLite 有一个与其他数据库很不相同的特性：它的 ALTER TABLE 能力非常有限。长期以来它只能做「加列」「重命名表」「重命名列」这类操作，而改列类型、改约束、删列、调整主键这些需求，需要通过「建新表 → 复制数据 → 删旧表 → 重命名」这一整套重建流程来完成。这个流程本身是标准做法，但它有一个直接的工程后果：很多看似微小的 schema 变更，其实是一次数据搬运。 数据搬运在我们关心的环境里有三个代价。第一是行读写开销，复制整表意味着读一遍写一遍，这与按行计费的模型直接相关。第二是执行时长，大表的复制可能超出单次请求或单...</div></div></div></a><a class="pagination-related" href="/cursor-pagination-vs-offset-guide/" title="分页越翻越慢还重复：游标分页为什么比 OFFSET 稳"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-11</div><div class="info-item-2">分页越翻越慢还重复：游标分页为什么比 OFFSET 稳</div></div><div class="info-2"><div class="info-item-1">列表接口用 LIMIT 20 OFFSET 10000 翻到第 500 页时变慢，很多人第一反应是加索引。索引确实要加，但 OFFSET 本身有个结构问题：数据库必须先数出前面 10000 行再丢掉，翻得越深，丢得越多。另一个更隐蔽的问题是数据在翻页期间有插入时，同一条记录会在两页里重复出现，或者被直接跳过。 重复是怎么发生的用一列数字模拟：第一页取 1 到 5，期间有人插入了 0，第二页用 OFFSET 取到的就是 5 到 9，5 重复了。游标分页记住第一页最后一条的排序键，下一页从「大于 5」开始取，插入的数据在游标之前，不影响后面的页。 123456rows = list(range(1, 21))page1 = rows[:5]              # [1, 2, 3, 4, 5]rows.insert(0, 0)             # 翻页期间插入新数据page2_offset = rows[5:10]     # [5, 6, 7, 8, 9]，5 重复page2_cursor = [r for r in rows if r &gt; page1[-1]...</div></div></div></a><a class="pagination-related" href="/database-index-not-used-function-like/" title="索引建了却不走：函数包裹列和前导通配符是两大杀手"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-16</div><div class="info-item-2">索引建了却不走：函数包裹列和前导通配符是两大杀手</div></div><div class="info-2"><div class="info-item-1">慢查询排查时经常遇到这种困惑：字段上明明建了索引，EXPLAIN 一看还是全表扫描。索引不是建了就自动生效的，写法不对，优化器根本用不上。最常见的两个杀手：对列套函数、LIKE 前面带通配符。 实测对比我用 SQLite 建了 2 万行表，phone 列有索引，逐条看执行计划： 1234567CREATE INDEX idx_phone ON t(phone);EXPLAIN QUERY PLAN SELECT * FROM t WHERE phone=&#x27;13800000100&#x27;;-- SEARCH t USING INDEX idx_phone (phone=?)   走索引EXPLAIN QUERY PLAN SELECT * FROM t WHERE substr(phone,1,11)=&#x27;13800000100&#x27;;-- SCAN t                                      全表扫描EXPLAIN QUERY PLAN SELECT * FROM t WHERE phone LIKE &#x27;%1...</div></div></div></a><a class="pagination-related" href="/tcp-time-wait-ephemeral-port-exhaustion/" title="连接报 Cannot assign requested address：TIME_WAIT 把临时端口耗光了"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">连接报 Cannot assign requested address：TIME_WAIT 把临时端口耗光了</div></div><div class="info-2"><div class="info-item-1">服务调下游接口，偶尔报 Cannot assign requested address，下游明明是好的，重启本服务就恢复，过阵子又犯。这是本机临时端口（ephemeral port）被耗光的典型症状，元凶通常是大量 TIME_WAIT。 为什么端口会不够一条 TCP 连接由四元组唯一标识：源 IP、源端口、目的 IP、目的端口。客户端连同一个下游 IP:端口时，源端口只能从临时端口范围里取，Linux 默认 net.ipv4.ip_local_port_range 是 32768 到 60999，一共约 2.8 万个。主动关闭连接的一方要进入 TIME_WAIT，默认停留 60 秒（2MSL），期间这个四元组不能复用。 算笔账：每秒新建 500 条短连接、每条用完立刻关，60 秒窗口里就积压 3 万个 TIME_WAIT，超过端口总数，新连接无端口可用。不是下游扛不住，是本机先没号了。 先确认是不是这个问题123ss -tan state time-wait | wc -lss -tan dst &lt;下游IP&gt; state time-wait | wc -lsysctl...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">mc-yzy15</div><div class="author-info-description">Yzy15的个人博客 | 技术教程 · 编程经验 · 学习笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/mc-yzy15"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://yzy15.dpdns.org" target="_blank" title="个人主页"><i class="fas fa-home" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/mc-yzy15" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yingmoliuguang@yeah.net" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/1338637552" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00a1d6;"></i></a><a class="social-icon" href="https://t.me/ShuangXiang_Dddddavidd_bot" target="_blank" title="Telegram"><i class="fab fa-telegram" style="color: #0088cc;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #ff6600;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！AI 大模型、Agent 与编程教程，只写真实可用的方案。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E4%B8%AA%E5%A4%9F%E7%94%A8%E7%9A%84%E4%BC%B0%E7%AE%97%E5%85%AC%E5%BC%8F"><span class="toc-number">1.</span> <span class="toc-text">一个够用的估算公式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E4%B8%AA%E9%85%8D%E5%A5%97%E5%8F%82%E6%95%B0"><span class="toc-number">2.</span> <span class="toc-text">三个配套参数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E5%AE%9E%E4%BE%8B%E5%8F%A0%E5%8A%A0%E7%9A%84%E5%9D%91"><span class="toc-number">3.</span> <span class="toc-text">多实例叠加的坑</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/linux-umask-shared-directory-permissions/" title="共享目录总有人改不了文件：umask 和 setgid 一次讲清">共享目录总有人改不了文件：umask 和 setgid 一次讲清</a><time datetime="2027-01-17T06:30:00.000Z" title="发表于 2027-01-17 14:30:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/cron-timezone-dst-pitfalls/" title="定时任务在夏令时那天跑了两次或零次：时区坑排查">定时任务在夏令时那天跑了两次或零次：时区坑排查</a><time datetime="2027-01-17T01:15:00.000Z" title="发表于 2027-01-17 09:15:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/token-bucket-rate-limit-algorithm/" title="限流为什么用令牌桶：允许突发，又守住平均速率">限流为什么用令牌桶：允许突发，又守住平均速率</a><time datetime="2027-01-16T12:45:00.000Z" title="发表于 2027-01-16 20:45:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/python-gil-multiprocessing-cpu-bound/" title="Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程">Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程</a><time datetime="2027-01-16T06:30:00.000Z" title="发表于 2027-01-16 14:30:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/database-index-not-used-function-like/" title="索引建了却不走：函数包裹列和前导通配符是两大杀手">索引建了却不走：函数包裹列和前导通配符是两大杀手</a><time datetime="2027-01-16T01:15:00.000Z" title="发表于 2027-01-16 09:15:00">2027-01-16</time></div></div></div></div><div class="card-widget rec-card"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By mc-yzy15</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="/js/tw_cn.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><div class="js-pjax"></div><script src="/js/webinfo-stats.js"></script><script src="/js/content-loader.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

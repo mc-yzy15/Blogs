@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位 | Yzy15's Blog - 技术分享与生活记录</title><meta name="author" content="mc-yzy15"><meta name="copyright" content="mc-yzy15"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="目标机器在内网只能经跳板机访问，每次手动 ssh 两次又烦又容易错。用 ProxyJump 写进 ~&#x2F;.ssh&#x2F;config，一条命令直达，讲清用户、密钥和排障方法。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位">
+<meta property="og:url" content="https://blogs.yzy15.dpdns.org/ssh-proxyjump-bastion-config/">
+<meta property="og:site_name" content="Yzy15&#39;s Blog - 技术分享与生活记录">
+<meta property="og:description" content="目标机器在内网只能经跳板机访问，每次手动 ssh 两次又烦又容易错。用 ProxyJump 写进 ~&#x2F;.ssh&#x2F;config，一条命令直达，讲清用户、密钥和排障方法。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blogs.yzy15.dpdns.org/img/butterfly-icon.png">
+<meta property="article:published_time" content="2027-01-14T01:15:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T04:44:51.676Z">
+<meta property="article:author" content="mc-yzy15">
+<meta property="article:tag" content="ProxyJump">
+<meta property="article:tag" content="SSH">
+<meta property="article:tag" content="内网">
+<meta property="article:tag" content="跳板机">
+<meta property="article:tag" content="运维">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blogs.yzy15.dpdns.org/img/favicon.ico">
+<meta name="twitter:site" content="@mc_yzy15"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位",
+  "url": "https://blogs.yzy15.dpdns.org/ssh-proxyjump-bastion-config/",
+  "image": "https://blogs.yzy15.dpdns.org/img/butterfly-icon.png",
+  "datePublished": "2027-01-14T01:15:00.000Z",
+  "dateModified": "2027-01-01T04:44:51.676Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "mc-yzy15",
+      "url": "https://yzy15.dpdns.org"
+    }
+  ]
+}
+</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Yzy15's Blog - 技术分享与生活记录",
+      "item": "https://blogs.yzy15.dpdns.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "服务器运维",
+      "item": "https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位",
+      "item": "https://blogs.yzy15.dpdns.org/ssh-proxyjump-bastion-config/"
+    }
+  ]
+}
+</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blogs.yzy15.dpdns.org/ssh-proxyjump-bastion-config/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-HK1JGTYX4N"></script><script>window.dataLayer = window.dataLayer || []
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date())
+gtag('config', 'G-HK1JGTYX4N')
+btf.addGlobalFn('pjaxComplete', () => {
+  gtag('config', 'G-HK1JGTYX4N', {'page_path': window.location.pathname})
+}, 'google_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/apple.css"><link rel="alternate" href="/atom.xml" title="Yzy15's Blog - 技术分享与生活记录" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yzy15's Blog - 技术分享与生活记录</span></a><a class="nav-page-title" href="/"><span class="site-name">内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-14T01:15:00.000Z" title="发表于 2027-01-14 09:15:00">2027-01-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-01T04:44:51.676Z" title="更新于 2027-01-01 12:44:51">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/">服务器运维</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>很多生产环境的结构是：一台跳板机（堡垒机）有公网地址，真正的业务机器都在内网，只能从跳板机进去。手动操作就是先 ssh 到跳板机，再从跳板机 ssh 到目标机，传文件还要绕两道。SSH 自带的 ProxyJump 能把这件事收进配置文件，之后一条 <code>ssh inner</code> 直达，scp、rsync、VS Code 远程也都跟着受益。</p>
+<h2 id="配置怎么写"><a href="#配置怎么写" class="headerlink" title="配置怎么写"></a>配置怎么写</h2><p>在 <code>~/.ssh/config</code> 里给跳板机和目标机各写一段，目标机加一行 <code>ProxyJump</code> 指向跳板机：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Host bastion</span><br><span class="line">    HostName 203.0.113.10</span><br><span class="line">    User admin</span><br><span class="line">    IdentityFile ~/.ssh/id_ed25519</span><br><span class="line"></span><br><span class="line">Host inner</span><br><span class="line">    HostName 10.0.0.5</span><br><span class="line">    User admin</span><br><span class="line">    ProxyJump bastion</span><br><span class="line">    IdentityFile ~/.ssh/id_ed25519</span><br></pre></td></tr></table></figure>
+
+<p>之后 <code>ssh inner</code> 会自动先连 bastion，再通过它转发到 10.0.0.5。原理是 SSH 在跳板机上开一个 TCP 转发通道，本地客户端与目标机之间是端到端加密的，跳板机只转发加密流量，看不到会话内容——这点和”登录跳板机再二次 ssh”有本质区别，后者密码和密钥要经过跳板机，前者不用。所以目标机的密钥只放在你本地，不需要拷到跳板机上，这是安全上必须守住的底线。</p>
+<h2 id="实测时发现的一个坑"><a href="#实测时发现的一个坑" class="headerlink" title="实测时发现的一个坑"></a>实测时发现的一个坑</h2><p>我用 <code>ssh -F config -G inner</code> 验证配置解析（<code>-G</code> 只打印最终生效的配置，不真正连接，排障时非常好用）。第一次我只在 bastion 段写了 <code>User admin</code>，inner 段没写，结果解析出的 inner 用户是我本地的当前用户，而不是 admin。也就是说，跳板机的 User 不会传递给目标机，两段要各自写全 User、端口和密钥。把 inner 段补上 <code>User admin</code> 后，解析结果正确显示 <code>hostname 10.0.0.5</code>、<code>proxyjump bastion</code>、<code>user admin</code>。</p>
+<p>多级跳板也支持，<code>ProxyJump bastion1,bastion2</code> 按顺序逐级跳，或者在中间段里再写它自己的 ProxyJump。命令行临时用一次可以 <code>ssh -J bastion inner</code>，效果相同。</p>
+<h2 id="常见排障"><a href="#常见排障" class="headerlink" title="常见排障"></a>常见排障</h2><p>连不上时分段验证：先 <code>ssh bastion</code> 确认跳板机通，再在跳板机上 <code>ssh 10.0.0.5</code> 或 <code>nc -vz 10.0.0.5 22</code> 确认内网段通，最后用 <code>ssh -v inner</code> 看卡在哪一级。<code>Connection closed by UNKNOWN port 65535</code> 这类报错通常是跳板机到目标机的转发被拒，检查跳板机 sshd 的 <code>AllowTcpForwarding</code> 是否被关掉——有些堡垒机出于审计要求禁用转发，那就只能走它规定的登录方式，别硬绕。</p>
+<p>另外两个习惯：给每段配置起有意义的 Host 别名，半年后你会感谢自己；密钥文件权限保持 600，config 文件 600，权限太宽 SSH 会直接拒绝使用。</p>
+<p>配置文件写好之后，建议把常用目标机都登记进去并统一命名规则，比如按环境加前缀，生产、测试、内网各一组，避免连错机器。涉及生产的操作再加一层保险：在 config 里给生产主机单独指定不同的密钥文件，配合跳板机的审计日志，出了问题能追溯是谁在什么时候登的哪台。跳板机本身也要纳入监控和备份，它挂了等于所有内网机器一起失联，单点问题在设计时就要想到，至少准备第二条应急通道并定期验证可用。</p>
+<p>延伸阅读：</p>
+<ul>
+<li><a href="https://blogs.yzy15.dpdns.org/tcp-time-wait-ephemeral-port-exhaustion/">连接报 Cannot assign requested address：TIME_WAIT 把临时端口耗光了</a></li>
+<li><a href="https://blogs.yzy15.dpdns.org/systemd-service-restart-watchdog-guide/">systemd 服务老是假死：Restart 策略和 Watchdog 才是正解</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="https://yzy15.dpdns.org">mc-yzy15</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blogs.yzy15.dpdns.org/ssh-proxyjump-bastion-config/">https://blogs.yzy15.dpdns.org/ssh-proxyjump-bastion-config/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。<strong>禁止商用</strong>。转载请注明来源 <a href="https://blogs.yzy15.dpdns.org" target="_blank">Yzy15's Blog - 技术分享与生活记录</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E8%BF%90%E7%BB%B4/">运维</a><a class="post-meta__tags" href="/tags/SSH/">SSH</a><a class="post-meta__tags" href="/tags/%E8%B7%B3%E6%9D%BF%E6%9C%BA/">跳板机</a><a class="post-meta__tags" href="/tags/ProxyJump/">ProxyJump</a><a class="post-meta__tags" href="/tags/%E5%86%85%E7%BD%91/">内网</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>感谢您的支持，您的赞赏是我持续创作的动力！</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" target="_blank"><img class="post-qr-code-img" src="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" alt="微信赞赏"/ loading='lazy'></a><div class="post-qr-code-desc">微信赞赏</div></li></ul></div></div><div class="rec-card ad-slot ad-placement"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/git-worktree-parallel-branches/" title="改到一半要修线上 bug：git worktree 多目录并行开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">改到一半要修线上 bug：git worktree 多目录并行开发</div></div><div class="info-2"><div class="info-item-1">这个场景每个开发者都遇到过：功能分支改到一半，文件改了七八个还没提交，线上突然报 bug 要立刻修。常规操作是 git stash 把改动藏起来、切到主分支修 bug、再切回来 stash pop，祈祷别冲突。stash 堆多了还会忘记哪个是哪个。其实 Git 早就准备了更干净的办法：worktree，一个仓库同时检出多个工作目录，每个目录一个分支，互不干扰。 基本用法在仓库里执行一条命令，就能在旁边的目录里检出另一个分支： 12git worktree add ../repo-hotfix -b hotfix maincd ../repo-hotfix   # 在这里修 bug，提交，推送  -b hotfix 表示新建 hotfix 分支并检出到 ../repo-hotfix 目录；如果分支已存在，去掉 -b 直接写分支名。两个目录共享同一个 .git 对象库，提交、分支、远程都是同一套，在 hotfix 目录里提交的改动，主目录立刻能看到这个分支的更新，不用 fetch 同步。我实测了完整流程：添加 worktree 后 git worktree list 显示两个目录各挂...</div></div></div></a><a class="pagination-related" href="/linux-swap-swappiness-tuning-guide/" title="服务器该不该开 swap：swappiness 参数和内存压力的真相"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">服务器该不该开 swap：swappiness 参数和内存压力的真相</div></div><div class="info-2"><div class="info-item-1">“生产环境要关 swap”几乎成了运维圈的口头禅，理由是换页会让服务卡顿、延迟抖动。但真关了之后内存一吃紧，进程直接被 OOM 杀掉，又有人说还是开着好。两种说法都对了一半：swap 本身不是问题，不理解它什么时候被用、用到什么程度，才是问题。 swap 到底在干什么物理内存不够时，内核把暂时不用的内存页换出到磁盘的 swap 区，腾地方给正在用的程序。被换出的页再被访问时要换回来，磁盘比内存慢几个数量级，这就是卡顿来源。但注意被换出的通常是冷页——很久没访问过的数据。把冷页换出去、用物理内存装热数据，整体反而是赚的；真正有害的是”抖动”：内存严重不足，页刚换出又要换入，系统把时间全花在搬运上，业务几乎停滞。 我看了当前这台机器的状态：内存约 8GB、swap 1GB 已用 286MB，swappiness 的值是 1。这是个很典型的服务器配置：swap 开着兜底，但内核极不情愿用它。 swappiness 不是百分比vm.swappiness 取值 0 到 100（新内核可到 200），常被误解为”内存用到百分之多少开始换页”，其实它表达的是内核在回收内存时，对”换出匿名页”和...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/ssh-controlmaster-multiplexing-guide/" title="SSH 连接复用：ControlMaster 让跳板机不再慢"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-05</div><div class="info-item-2">SSH 连接复用：ControlMaster 让跳板机不再慢</div></div><div class="info-2"><div class="info-item-1">频繁连同一台服务器时，每次 ssh 都要走完 TCP 连接、密钥交换、认证，过跳板机还要多一跳，体感就是「连一次等两秒」。ControlMaster 把第一条连接留作主通道，后续 ssh、scp、rsync 直接复用，几乎瞬间打开，验证码也只需输一次。 配置写法写进 ~/.ssh/config，对需要复用的主机启用： 123456Host prod  HostName 192.0.2.10  User deploy  ControlMaster auto  ControlPath ~/.ssh/cm-%r@%h:%p  ControlPersist 10m  三个参数各管一件事：ControlMaster auto 表示有现成主连接就复用、没有就新建；ControlPath 是主连接的套接字文件路径，%r/%h/%p 分别展开为用户、主机、端口，避免不同目标撞名；ControlPersist 10m 让主连接在最后一个会话退出后再保持 10 分钟，短时间内重连不用重新认证。 本地已用 OpenSSH 9.6 实测解析结果，ssh -F ssh_config -G prod 输出确...</div></div></div></a><a class="pagination-related" href="/new-year-backup-restore-drill-checklist/" title="新年数据备份演练：备份显示成功不算数，能恢复出来才算"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-03</div><div class="info-item-2">新年数据备份演练：备份显示成功不算数，能恢复出来才算</div></div><div class="info-2"><div class="info-item-1">新年开工，服务器和业务都还沉浸在假期节奏里，正适合做一件平时总被排到最后的事：把备份真的恢复一次。很多团队的备份状态一直是绿的，直到出事那天才发现压缩包损坏、密钥找不到、恢复出来的数据库少了最后三天的表。备份任务显示”成功”，只证明写的过程没报错，不证明读得回来。演练的意义，就是在没出事的时候把这条链路完整走一遍。 演练前先定三件事第一，恢复到哪里。必须是一个隔离环境：临时目录、备用机器或独立容器，绝不能直接覆盖生产数据。演练把生产搞坏，是最讽刺的事故。第二，恢复哪一份。选最近一份完整备份，而不是随手挑一个最小的——要验证的就是出事时你真正会用的那份。第三，怎么算通过。提前写好判定标准，比如关键表行数对得上、抽查文件校验和一致、应用能启动并完成一次只读查询。没有判定标准的演练，最后只会得到一句”看起来没问题”。 一次最小演练长什么样核心动作只有三步：校验备份文件本身、解包恢复、比对恢复结果。下面这段脚本我实测过：打包一个数据目录、算 SHA256、恢复到隔离目录、逐字节比对恢复出的文件与原件，一致才算通过。 12345678910111213import hashlib, tar...</div></div></div></a><a class="pagination-related" href="/docker-log-rotation-disk-full-guide/" title="Docker 把磁盘写满的经典剧情：容器日志轮转要在建容器之前配"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">Docker 把磁盘写满的经典剧情：容器日志轮转要在建容器之前配</div></div><div class="info-2"><div class="info-item-1">磁盘告警，df -h 一看根分区 100%，du 一层层追下去，最后发现是 /var/lib/docker/containers/ 下面某个容器的 *-json.log 有几十 GB。这几乎是每个自建服务器的人都经历过一次的剧情，根源只有一句话：Docker 默认的 json-file 日志驱动不做轮转，容器活多久，日志长多久。 先算一笔账轮转参数就两个：max-size 是单个日志文件上限，max-file 是保留几个。最坏占用 &#x3D; 两者乘积。10m × 3 就是每个容器最多 30MB，二十个容器封顶 600MB，心里有数。反过来，不设上限时，一个每秒打十行日志的服务，一天就是几百 MB，几个月吃掉整块盘毫不奇怪。 两种配法，优先全局全局配法改 /etc/docker/daemon.json，之后新建的容器全部生效： 1234567&#123;  &quot;log-driver&quot;: &quot;json-file&quot;,  &quot;log-opts&quot;: &#123;    &quot;max-size&quot;: &quot;10m&...</div></div></div></a><a class="pagination-related" href="/sqlite-wal-concurrent-writes-guide/" title="SQLite 报 database is locked：WAL 模式和 busy_timeout 要一起配"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">SQLite 报 database is locked：WAL 模式和 busy_timeout 要一起配</div></div><div class="info-2"><div class="info-item-1">小服务用 SQLite 存数据，平时好好的，流量一上来日志里开始刷 database is locked，于是有人得出结论”SQLite 不能并发，该换数据库了”。多数情况下结论下早了：默认配置本来就没给并发留余地，两个开关打开之后，单机中小并发完全够用。 默认模式为什么容易锁SQLite 默认的回滚日志（rollback journal）模式下，写事务要拿排他锁，写的时候读者也进不来。更关键的是默认 busy_timeout 是 0：拿不到锁立刻报错，不等。于是两个请求同一毫秒写库，其中一个直接失败，看起来像”并发能力为零”，其实是”零等待”。 两个开关123PRAGMA journal_mode=WAL;PRAGMA busy_timeout=5000;PRAGMA synchronous=NORMAL;  WAL（Write-Ahead Logging）把写操作先追加到 -wal 文件，读者读主库加 WAL 的一致视图，读写可以同时进行；写者之间仍然串行，但排队而不是互斥报错。busy_timeout=5000 让拿不到写锁的连接最多等 5 秒再放弃，短事务排队基本都能等到...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">mc-yzy15</div><div class="author-info-description">Yzy15的个人博客 | 技术教程 · 编程经验 · 学习笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/mc-yzy15"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://yzy15.dpdns.org" target="_blank" title="个人主页"><i class="fas fa-home" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/mc-yzy15" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yingmoliuguang@yeah.net" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/1338637552" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00a1d6;"></i></a><a class="social-icon" href="https://t.me/ShuangXiang_Dddddavidd_bot" target="_blank" title="Telegram"><i class="fab fa-telegram" style="color: #0088cc;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #ff6600;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！AI 大模型、Agent 与编程教程，只写真实可用的方案。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%85%8D%E7%BD%AE%E6%80%8E%E4%B9%88%E5%86%99"><span class="toc-number">1.</span> <span class="toc-text">配置怎么写</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E6%B5%8B%E6%97%B6%E5%8F%91%E7%8E%B0%E7%9A%84%E4%B8%80%E4%B8%AA%E5%9D%91"><span class="toc-number">2.</span> <span class="toc-text">实测时发现的一个坑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E6%8E%92%E9%9A%9C"><span class="toc-number">3.</span> <span class="toc-text">常见排障</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/linux-umask-shared-directory-permissions/" title="共享目录总有人改不了文件：umask 和 setgid 一次讲清">共享目录总有人改不了文件：umask 和 setgid 一次讲清</a><time datetime="2027-01-17T06:30:00.000Z" title="发表于 2027-01-17 14:30:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/cron-timezone-dst-pitfalls/" title="定时任务在夏令时那天跑了两次或零次：时区坑排查">定时任务在夏令时那天跑了两次或零次：时区坑排查</a><time datetime="2027-01-17T01:15:00.000Z" title="发表于 2027-01-17 09:15:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/token-bucket-rate-limit-algorithm/" title="限流为什么用令牌桶：允许突发，又守住平均速率">限流为什么用令牌桶：允许突发，又守住平均速率</a><time datetime="2027-01-16T12:45:00.000Z" title="发表于 2027-01-16 20:45:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/python-gil-multiprocessing-cpu-bound/" title="Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程">Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程</a><time datetime="2027-01-16T06:30:00.000Z" title="发表于 2027-01-16 14:30:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/database-index-not-used-function-like/" title="索引建了却不走：函数包裹列和前导通配符是两大杀手">索引建了却不走：函数包裹列和前导通配符是两大杀手</a><time datetime="2027-01-16T01:15:00.000Z" title="发表于 2027-01-16 09:15:00">2027-01-16</time></div></div></div></div><div class="card-widget rec-card"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By mc-yzy15</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="/js/tw_cn.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><div class="js-pjax"></div><script src="/js/webinfo-stats.js"></script><script src="/js/content-loader.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>新年数据备份演练：备份显示成功不算数，能恢复出来才算 | Yzy15's Blog - 技术分享与生活记录</title><meta name="author" content="mc-yzy15"><meta name="copyright" content="mc-yzy15"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="新年开工先做一次备份恢复演练。讲清为什么备份任务成功不等于能恢复，给出一套可照做的演练清单：校验和、隔离恢复、应用级验证和演练记录。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="新年数据备份演练：备份显示成功不算数，能恢复出来才算">
+<meta property="og:url" content="https://blogs.yzy15.dpdns.org/new-year-backup-restore-drill-checklist/">
+<meta property="og:site_name" content="Yzy15&#39;s Blog - 技术分享与生活记录">
+<meta property="og:description" content="新年开工先做一次备份恢复演练。讲清为什么备份任务成功不等于能恢复，给出一套可照做的演练清单：校验和、隔离恢复、应用级验证和演练记录。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blogs.yzy15.dpdns.org/img/butterfly-icon.png">
+<meta property="article:published_time" content="2027-01-03T12:45:00.000Z">
+<meta property="article:modified_time" content="2027-01-01T04:44:51.674Z">
+<meta property="article:author" content="mc-yzy15">
+<meta property="article:tag" content="备份">
+<meta property="article:tag" content="恢复演练">
+<meta property="article:tag" content="数据安全">
+<meta property="article:tag" content="新年">
+<meta property="article:tag" content="运维">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blogs.yzy15.dpdns.org/img/favicon.ico">
+<meta name="twitter:site" content="@mc_yzy15"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "新年数据备份演练：备份显示成功不算数，能恢复出来才算",
+  "url": "https://blogs.yzy15.dpdns.org/new-year-backup-restore-drill-checklist/",
+  "image": "https://blogs.yzy15.dpdns.org/img/butterfly-icon.png",
+  "datePublished": "2027-01-03T12:45:00.000Z",
+  "dateModified": "2027-01-01T04:44:51.674Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "mc-yzy15",
+      "url": "https://yzy15.dpdns.org"
+    }
+  ]
+}
+</script><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Yzy15's Blog - 技术分享与生活记录",
+      "item": "https://blogs.yzy15.dpdns.org/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "服务器运维",
+      "item": "https://blogs.yzy15.dpdns.org/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "新年数据备份演练：备份显示成功不算数，能恢复出来才算",
+      "item": "https://blogs.yzy15.dpdns.org/new-year-backup-restore-drill-checklist/"
+    }
+  ]
+}
+</script><link rel="shortcut icon" href="/img/favicon.ico"><link rel="canonical" href="https://blogs.yzy15.dpdns.org/new-year-backup-restore-drill-checklist/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//www.google-analytics.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.min.css" media="print" onload="this.media='all'"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const activateDarkMode = () => {
+        document.documentElement.setAttribute('data-theme', 'dark')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.setAttribute('data-theme', 'light')
+        if (document.querySelector('meta[name="theme-color"]') !== null) {
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          const mediaQueryDark = window.matchMedia('(prefers-color-scheme: dark)')
+          const mediaQueryLight = window.matchMedia('(prefers-color-scheme: light)')
+
+          if (theme === undefined) {
+            if (mediaQueryLight.matches) activateLightMode()
+            else if (mediaQueryDark.matches) activateDarkMode()
+            else {
+              const hour = new Date().getHours()
+              const isNight = hour <= 6 || hour >= 18
+              isNight ? activateDarkMode() : activateLightMode()
+            }
+            mediaQueryDark.addEventListener('change', () => {
+              if (saveToLocal.get('theme') === undefined) {
+                e.matches ? activateDarkMode() : activateLightMode()
+              }
+            })
+          } else {
+            theme === 'light' ? activateLightMode() : activateDarkMode()
+          }
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-HK1JGTYX4N"></script><script>window.dataLayer = window.dataLayer || []
+function gtag(){dataLayer.push(arguments)}
+gtag('js', new Date())
+gtag('config', 'G-HK1JGTYX4N')
+btf.addGlobalFn('pjaxComplete', () => {
+  gtag('config', 'G-HK1JGTYX4N', {'page_path': window.location.pathname})
+}, 'google_analytics')
+</script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: undefined,
+  translate: {"defaultEncoding":2,"translateDelay":0,"msgToTraditionalChinese":"繁","msgToSimplifiedChinese":"簡"},
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.0/dist/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: true
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '新年数据备份演练：备份显示成功不算数，能恢复出来才算',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/css/apple.css"><link rel="alternate" href="/atom.xml" title="Yzy15's Blog - 技术分享与生活记录" type="application/atom+xml">
+</head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">Yzy15's Blog - 技术分享与生活记录</span></a><a class="nav-page-title" href="/"><span class="site-name">新年数据备份演练：备份显示成功不算数，能恢复出来才算</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> Home</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> Archives</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> Tags</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder"></i><span> Categories</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> Link</span></a></div><div class="menus_item"><a class="site-page" href="/homepage/"><i class="fa-fw fas fa-globe"></i><span> Homepage</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fas fa-user"></i><span> About</span></a></div><div class="menus_item"><a class="site-page" href="/stats/"><i class="fa-fw fas fa-chart-bar"></i><span> Stats</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">新年数据备份演练：备份显示成功不算数，能恢复出来才算</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2027-01-03T12:45:00.000Z" title="发表于 2027-01-03 20:45:00">2027-01-03</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2027-01-01T04:44:51.674Z" title="更新于 2027-01-01 12:44:51">2027-01-01</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4/">服务器运维</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><p>新年开工，服务器和业务都还沉浸在假期节奏里，正适合做一件平时总被排到最后的事：把备份真的恢复一次。很多团队的备份状态一直是绿的，直到出事那天才发现压缩包损坏、密钥找不到、恢复出来的数据库少了最后三天的表。备份任务显示”成功”，只证明写的过程没报错，不证明读得回来。演练的意义，就是在没出事的时候把这条链路完整走一遍。</p>
+<h2 id="演练前先定三件事"><a href="#演练前先定三件事" class="headerlink" title="演练前先定三件事"></a>演练前先定三件事</h2><p>第一，恢复到哪里。必须是一个隔离环境：临时目录、备用机器或独立容器，绝不能直接覆盖生产数据。演练把生产搞坏，是最讽刺的事故。第二，恢复哪一份。选最近一份完整备份，而不是随手挑一个最小的——要验证的就是出事时你真正会用的那份。第三，怎么算通过。提前写好判定标准，比如关键表行数对得上、抽查文件校验和一致、应用能启动并完成一次只读查询。没有判定标准的演练，最后只会得到一句”看起来没问题”。</p>
+<h2 id="一次最小演练长什么样"><a href="#一次最小演练长什么样" class="headerlink" title="一次最小演练长什么样"></a>一次最小演练长什么样</h2><p>核心动作只有三步：校验备份文件本身、解包恢复、比对恢复结果。下面这段脚本我实测过：打包一个数据目录、算 SHA256、恢复到隔离目录、逐字节比对恢复出的文件与原件，一致才算通过。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> hashlib, tarfile, pathlib</span><br><span class="line"></span><br><span class="line">backup = pathlib.Path(<span class="string">&quot;backup.tar.gz&quot;</span>)</span><br><span class="line">digest = hashlib.sha256(backup.read_bytes()).hexdigest()</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;sha256:&quot;</span>, digest)  <span class="comment"># 与备份时记录的校验和比对</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> tarfile.<span class="built_in">open</span>(backup) <span class="keyword">as</span> t:</span><br><span class="line">    t.extractall(<span class="string">&quot;restore-drill&quot;</span>, <span class="built_in">filter</span>=<span class="string">&quot;data&quot;</span>)</span><br><span class="line"></span><br><span class="line">restored = pathlib.Path(<span class="string">&quot;restore-drill/data/app.db&quot;</span>).read_bytes()</span><br><span class="line">original = pathlib.Path(<span class="string">&quot;data/app.db&quot;</span>).read_bytes()</span><br><span class="line"><span class="keyword">assert</span> restored == original, <span class="string">&quot;恢复内容与原件不一致&quot;</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;restore drill passed&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>校验和这一步别省。备份文件在存储和传输中可能被静默损坏，校验和对不上，说明这份备份已经不可信，要立刻查同批次的其他副本，而不是等出事时再发现。<code>filter=&quot;data&quot;</code> 是 Python 3.12 起推荐的安全解包方式，能挡住路径穿越类恶意条目，恢复来历不明的包时尤其重要。</p>
+<h2 id="文件对了还不够，要验应用层"><a href="#文件对了还不够，要验应用层" class="headerlink" title="文件对了还不够，要验应用层"></a>文件对了还不够，要验应用层</h2><p>文件逐字节一致，只证明备份没坏；业务能不能跑，还要再验一层。数据库恢复后跑一次完整性检查（比如 SQLite 的 <code>PRAGMA integrity_check</code>、PostgreSQL 的只读查询抽查），确认表结构和关键数据都在；配置文件恢复后确认它指向的是演练环境而不是生产地址，避免演练应用误连生产库写数据；依赖的密钥、证书、环境变量是否齐全，也要在演练里暴露出来——这些东西平时散落在各处，出事时最容易缺的就是它们。</p>
+<p>还要计时。从决定恢复到应用可用花了多久，这个数字就是你的真实恢复时间。老板问”出事多久能恢复”，答案应该来自演练记录，而不是备份工具宣传页上的数字。</p>
+<h2 id="演练记录和节奏"><a href="#演练记录和节奏" class="headerlink" title="演练记录和节奏"></a>演练记录和节奏</h2><p>每次演练留一份简短记录：日期、备份时间点、恢复耗时、校验结果、发现的问题、谁负责修。新年这次演练如果发现问题，正好排进一季度的运维计划里。节奏上，核心业务建议每季度至少一次完整恢复演练，备份校验和比对可以自动化每天跑。演练发现的问题要在下一次演练前修完并复验，否则记录只是摆设。</p>
+<p>最后提醒一句：演练环境里恢复出的数据同样敏感，演练结束要按流程清理，别让一份生产数据副本躺在临时目录里过年。</p>
+<p>延伸阅读：</p>
+<ul>
+<li><a href="https://blogs.yzy15.dpdns.org/docker-log-rotation-disk-full-guide/">Docker 把磁盘写满的经典剧情：容器日志轮转要在建容器之前配</a></li>
+<li><a href="https://blogs.yzy15.dpdns.org/tls-certificate-expiry-monitoring-guide/">证书过期才发现续期失败：TLS 到期监控要查线上而不是查文件</a></li>
+</ul>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a target="_blank" rel="noopener" href="https://yzy15.dpdns.org">mc-yzy15</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://blogs.yzy15.dpdns.org/new-year-backup-restore-drill-checklist/">https://blogs.yzy15.dpdns.org/new-year-backup-restore-drill-checklist/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。<strong>禁止商用</strong>。转载请注明来源 <a href="https://blogs.yzy15.dpdns.org" target="_blank">Yzy15's Blog - 技术分享与生活记录</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E6%96%B0%E5%B9%B4/">新年</a><a class="post-meta__tags" href="/tags/%E8%BF%90%E7%BB%B4/">运维</a><a class="post-meta__tags" href="/tags/%E5%A4%87%E4%BB%BD/">备份</a><a class="post-meta__tags" href="/tags/%E6%81%A2%E5%A4%8D%E6%BC%94%E7%BB%83/">恢复演练</a><a class="post-meta__tags" href="/tags/%E6%95%B0%E6%8D%AE%E5%AE%89%E5%85%A8/">数据安全</a></div><div class="post-share"><div class="social-share" data-image="/img/butterfly-icon.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><div class="post-reward"><div class="reward-button"><i class="fas fa-qrcode"></i>感谢您的支持，您的赞赏是我持续创作的动力！</div><div class="reward-main"><ul class="reward-all"><li class="reward-item"><a href="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" target="_blank"><img class="post-qr-code-img" src="https://img.cdn1.vip/i/69ed1d29274a9_1777147177.webp" alt="微信赞赏"/ loading='lazy'></a><div class="post-qr-code-desc">微信赞赏</div></li></ul></div></div><div class="rec-card ad-slot ad-placement"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/new-year-open-source-contribution-guide/" title="新年给开源项目做贡献：先复现，再改代码，最后才提 PR"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">新年给开源项目做贡献：先复现，再改代码，最后才提 PR</div></div><div class="info-2"><div class="info-item-1">新年立 flag 的时候，「给开源项目提一个 PR」经常出现在清单里。真正动手时，多数人卡住的不是代码写不出来，而是顺序错了：一头扎进源码改了半天，才发现 issue 早被别人认领，或者改的是一个自己都没复现出来的问题。维护者每天要看几十个 PR，一个能被快速验证的 PR，比一个改动很大的 PR 更容易被合并。 第一步：选一个能复现的 issue优先挑带 good first issue 或 help wanted 标签、且描述里有明确报错或输入输出的 issue。先在 issue 下面留言认领，说明你打算怎么修，避免和别人撞车。没有回复也不要干等太久，小项目维护者可能几天才看一次；但认领留言能证明你不是提完就消失的人。 第二步：先写复现脚本，再碰源码比如一个版本号比较的 bug：1.10 被判得比 1.9 小，因为代码在按字符串比较。先写一个独立脚本把错误钉死： 12345def parse_version(v):    return tuple(int(x) for x in v.lstrip(&#x27;v&#x27;).split(&#x27;.&#x27;))asser...</div></div></div></a><a class="pagination-related" href="/cross-year-log-timestamp-timezone-guide/" title="跨年日志与时间处理：年份边界、ISO 周和时区，三个坑一次说清"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">跨年日志与时间处理：年份边界、ISO 周和时区，三个坑一次说清</div></div><div class="info-2"><div class="info-item-1">每年跨年夜，总有系统的日志、报表或定时任务出点小状况，原因不在流量，而在时间代码里埋了一年的边界问题。三个最常见的坑，趁新年一次说清。 坑一：ISO 周年不是日历年用「年第几周」做报表分区时，%Y 是日历年，%V 是 ISO 周数，两者拼在一起会在跨年周出错：某天明明属于上一年的第 53 周，却被标成新年的第 53 周，或者周数倒退。我本地实测： 12345import datetimed = datetime.date(2026, 12, 28)print(d.isocalendar())            # IsoCalendarDate(year=2026, week=53, weekday=1)print(d.strftime(&quot;%Y-%W&quot;))        # 2026-52，不同口径print(datetime.date(2027, 1, 1).strftime(&quot;%G-W%V&quot;))  # 2026-W53  注意最后一行：2027 年 1 月 1 日的 ISO 周年是 2026。规则很简单：要 ISO 周，就用 %G-...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/rsync-incremental-sync-guide/" title="rsync 增量同步：--delete 用对了是备份，用错了是删库"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-06</div><div class="info-item-2">rsync 增量同步：--delete 用对了是备份，用错了是删库</div></div><div class="info-2"><div class="info-item-1">同步两台机器的文件，rsync 几乎是默认答案：它只传输变化的部分，断了能续，权限和时间戳都能保留。但它有两个细节年年有人踩坑——尾随斜杠和 --delete，用错一次，备份就变成删库。 基本用法与尾随斜杠12rsync -a src/ dst/    # 同步 src 的内容到 dstrsync -a src dst/     # 把 src 目录本身同步到 dst/src  源路径带斜杠表示「目录里的内容」，不带表示「目录本身」。这一字之差决定目标端多一层还是少一层，写脚本时务必统一风格。-a 是归档模式，递归并保留权限、时间、软链接；跨机器用 rsync -a src/ user@host:/path/，走 SSH 通道。 本地已实测（rsync 3.2.7）： 123mkdir -p src dst &amp;&amp; echo hello &gt; src/a.txtrsync -a --delete src/ dst/ &amp;&amp; cat dst/a.txt   # hellorsync -a --delete --dry-run --itemize-ch...</div></div></div></a><a class="pagination-related" href="/sqlite-wal-concurrent-writes-guide/" title="SQLite 报 database is locked：WAL 模式和 busy_timeout 要一起配"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-01</div><div class="info-item-2">SQLite 报 database is locked：WAL 模式和 busy_timeout 要一起配</div></div><div class="info-2"><div class="info-item-1">小服务用 SQLite 存数据，平时好好的，流量一上来日志里开始刷 database is locked，于是有人得出结论”SQLite 不能并发，该换数据库了”。多数情况下结论下早了：默认配置本来就没给并发留余地，两个开关打开之后，单机中小并发完全够用。 默认模式为什么容易锁SQLite 默认的回滚日志（rollback journal）模式下，写事务要拿排他锁，写的时候读者也进不来。更关键的是默认 busy_timeout 是 0：拿不到锁立刻报错，不等。于是两个请求同一毫秒写库，其中一个直接失败，看起来像”并发能力为零”，其实是”零等待”。 两个开关123PRAGMA journal_mode=WAL;PRAGMA busy_timeout=5000;PRAGMA synchronous=NORMAL;  WAL（Write-Ahead Logging）把写操作先追加到 -wal 文件，读者读主库加 WAL 的一致视图，读写可以同时进行；写者之间仍然串行，但排队而不是互斥报错。busy_timeout=5000 让拿不到写锁的连接最多等 5 秒再放弃，短事务排队基本都能等到...</div></div></div></a><a class="pagination-related" href="/ai-tool-selection-principles-2027/" title="2027 年 AI 工具选型原则：先算总账，再看演示"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-04</div><div class="info-item-2">2027 年 AI 工具选型原则：先算总账，再看演示</div></div><div class="info-2"><div class="info-item-1">新年是换工具的高峰期：预算刚批、旧合同到期、各家又在发新版本。最常见的选型错误，是拿厂商演示的最好结果，去对自己日常任务的平均表现。演示挑的是模型最擅长的题，你的业务里全是边角情况。2027 年选 AI 工具，建议把顺序反过来：先定自己的考卷，再让工具来考试。 原则一：用自己的任务集打分，不看榜单榜单分数只能筛掉明显不行的，筛不出适合你的。准备 30 到 50 条真实任务，覆盖高频场景和最痛的失败场景，每条有明确的对错标准。换工具、换模型、换提示词，都跑同一套题。没有这套题，选型讨论就会变成谁的体感更强，体感最不可靠。 原则二：算总账，不算单价单价便宜不等于总成本低。一次任务的真实成本是：调用费乘以平均尝试次数，加上失败后人工接管的时间，再加上为适配它写的胶水代码维护。成功率 80% 的便宜工具，和成功率 95% 的贵工具比，前者多出的重试和人工往往把差价吃光还倒贴。把这笔账算进评分表： 12345678weights = &#123;&quot;quality&quot;: 0.4, &quot;cost&quot;: 0.25, &quot;latency&quot;: 0....</div></div></div></a><a class="pagination-related" href="/new-year-server-inspection-checklist/" title="新年服务器巡检清单：元旦假期前把磁盘、证书、备份、账号过一遍"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-03</div><div class="info-item-2">新年服务器巡检清单：元旦假期前把磁盘、证书、备份、账号过一遍</div></div><div class="info-2"><div class="info-item-1">元旦假期的运维风险不是流量大，而是人不在：平时半小时能处理的小问题，假期里能拖成三天。巡检的目的是把「假期中会自己恶化」的东西提前找出来，逐项过一遍，每项都要有明确的合格线，而不是看一眼觉得没事。 一、磁盘：看容量，也看 inode12df -h /df -i /  容量用到 85% 以上就要处理，假期日志只涨不跌；inode 用满同样写不了文件，小文件多的机器（缓存、会话文件）尤其要看第二行。只看 df -h 是最常见的漏项。想脚本化巡检，Python 一行就能拿到使用率，我本地实测返回使用率和剩余空间都正常： 123import shutilu = shutil.disk_usage(&quot;/&quot;)print(round(u.used / u.total * 100, 1), round(u.free / 2**30, 1), &quot;GB free&quot;)  二、证书：剩余天数要覆盖假期加缓冲证书过期是假期故障的经典款：自动续期平时好好的，某次续期失败没人看告警，假期里到期。巡检时逐个域名查剩余天数，少于 21 天的当场处理，不要指望自动续期「应该会...</div></div></div></a><a class="pagination-related" href="/ssh-proxyjump-bastion-config/" title="内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2027-01-14</div><div class="info-item-2">内网机器连不上？用 SSH ProxyJump 跳板机配置一次到位</div></div><div class="info-2"><div class="info-item-1">很多生产环境的结构是：一台跳板机（堡垒机）有公网地址，真正的业务机器都在内网，只能从跳板机进去。手动操作就是先 ssh 到跳板机，再从跳板机 ssh 到目标机，传文件还要绕两道。SSH 自带的 ProxyJump 能把这件事收进配置文件，之后一条 ssh inner 直达，scp、rsync、VS Code 远程也都跟着受益。 配置怎么写在 ~/.ssh/config 里给跳板机和目标机各写一段，目标机加一行 ProxyJump 指向跳板机： 12345678910Host bastion    HostName 203.0.113.10    User admin    IdentityFile ~/.ssh/id_ed25519Host inner    HostName 10.0.0.5    User admin    ProxyJump bastion    IdentityFile ~/.ssh/id_ed25519  之后 ssh inner 会自动先连 bastion，再通过它转发到 10.0.0.5。原理是 SSH 在跳板机上开一个 TCP 转发通道，本地客户端...</div></div></div></a><a class="pagination-related" href="/docker-log-rotation-disk-full-guide/" title="Docker 把磁盘写满的经典剧情：容器日志轮转要在建容器之前配"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-31</div><div class="info-item-2">Docker 把磁盘写满的经典剧情：容器日志轮转要在建容器之前配</div></div><div class="info-2"><div class="info-item-1">磁盘告警，df -h 一看根分区 100%，du 一层层追下去，最后发现是 /var/lib/docker/containers/ 下面某个容器的 *-json.log 有几十 GB。这几乎是每个自建服务器的人都经历过一次的剧情，根源只有一句话：Docker 默认的 json-file 日志驱动不做轮转，容器活多久，日志长多久。 先算一笔账轮转参数就两个：max-size 是单个日志文件上限，max-file 是保留几个。最坏占用 &#x3D; 两者乘积。10m × 3 就是每个容器最多 30MB，二十个容器封顶 600MB，心里有数。反过来，不设上限时，一个每秒打十行日志的服务，一天就是几百 MB，几个月吃掉整块盘毫不奇怪。 两种配法，优先全局全局配法改 /etc/docker/daemon.json，之后新建的容器全部生效： 1234567&#123;  &quot;log-driver&quot;: &quot;json-file&quot;,  &quot;log-opts&quot;: &#123;    &quot;max-size&quot;: &quot;10m&...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/butterfly-icon.png" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">mc-yzy15</div><div class="author-info-description">Yzy15的个人博客 | 技术教程 · 编程经验 · 学习笔记</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">321</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">730</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">32</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/mc-yzy15"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://yzy15.dpdns.org" target="_blank" title="个人主页"><i class="fas fa-home" style="color: #ff6600;"></i></a><a class="social-icon" href="https://github.com/mc-yzy15" target="_blank" title="Github"><i class="fab fa-github" style="color: #24292e;"></i></a><a class="social-icon" href="mailto:yingmoliuguang@yeah.net" target="_blank" title="Email"><i class="fas fa-envelope" style="color: #4a7dbe;"></i></a><a class="social-icon" href="https://space.bilibili.com/1338637552" target="_blank" title="Bilibili"><i class="fab fa-bilibili" style="color: #00a1d6;"></i></a><a class="social-icon" href="https://t.me/ShuangXiang_Dddddavidd_bot" target="_blank" title="Telegram"><i class="fab fa-telegram" style="color: #0088cc;"></i></a><a class="social-icon" href="/atom.xml" target="_blank" title="RSS"><i class="fas fa-rss" style="color: #ff6600;"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">欢迎来到我的博客！AI 大模型、Agent 与编程教程，只写真实可用的方案。</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BC%94%E7%BB%83%E5%89%8D%E5%85%88%E5%AE%9A%E4%B8%89%E4%BB%B6%E4%BA%8B"><span class="toc-number">1.</span> <span class="toc-text">演练前先定三件事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E6%AC%A1%E6%9C%80%E5%B0%8F%E6%BC%94%E7%BB%83%E9%95%BF%E4%BB%80%E4%B9%88%E6%A0%B7"><span class="toc-number">2.</span> <span class="toc-text">一次最小演练长什么样</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%87%E4%BB%B6%E5%AF%B9%E4%BA%86%E8%BF%98%E4%B8%8D%E5%A4%9F%EF%BC%8C%E8%A6%81%E9%AA%8C%E5%BA%94%E7%94%A8%E5%B1%82"><span class="toc-number">3.</span> <span class="toc-text">文件对了还不够，要验应用层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BC%94%E7%BB%83%E8%AE%B0%E5%BD%95%E5%92%8C%E8%8A%82%E5%A5%8F"><span class="toc-number">4.</span> <span class="toc-text">演练记录和节奏</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/linux-umask-shared-directory-permissions/" title="共享目录总有人改不了文件：umask 和 setgid 一次讲清">共享目录总有人改不了文件：umask 和 setgid 一次讲清</a><time datetime="2027-01-17T06:30:00.000Z" title="发表于 2027-01-17 14:30:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/cron-timezone-dst-pitfalls/" title="定时任务在夏令时那天跑了两次或零次：时区坑排查">定时任务在夏令时那天跑了两次或零次：时区坑排查</a><time datetime="2027-01-17T01:15:00.000Z" title="发表于 2027-01-17 09:15:00">2027-01-17</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/token-bucket-rate-limit-algorithm/" title="限流为什么用令牌桶：允许突发，又守住平均速率">限流为什么用令牌桶：允许突发，又守住平均速率</a><time datetime="2027-01-16T12:45:00.000Z" title="发表于 2027-01-16 20:45:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/python-gil-multiprocessing-cpu-bound/" title="Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程">Python 多线程跑不满 CPU：GIL 之下计算密集任务该用多进程</a><time datetime="2027-01-16T06:30:00.000Z" title="发表于 2027-01-16 14:30:00">2027-01-16</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/database-index-not-used-function-like/" title="索引建了却不走：函数包裹列和前导通配符是两大杀手">索引建了却不走：函数包裹列和前导通配符是两大杀手</a><time datetime="2027-01-16T01:15:00.000Z" title="发表于 2027-01-16 09:15:00">2027-01-16</time></div></div></div></div><div class="card-widget rec-card"><a class="ad-slot-card" href="/link/" aria-label="广告位招租，查看投放方式"><span class="ad-label">广告</span><span class="ad-title">广告位招租</span><span class="ad-desc">首页 · 侧边栏 · 文章页位置可选</span><span class="ad-cta">联系投放</span></a></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2027 By mc-yzy15</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.5.4</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="translateLink" type="button" title="简繁转换">繁</button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="/js/tw_cn.js?v=5.5.4"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@6.1.9/dist/fancybox/fancybox.umd.min.js"></script><script src="https://cdn.jsdelivr.net/npm/instant.page@5.2.0/instantpage.min.js" type="module"></script><div class="js-pjax"></div><script src="/js/webinfo-stats.js"></script><script src="/js/content-loader.js"></script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></body></html>
